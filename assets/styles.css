@@ -121,3 +121,69 @@ footer p{margin:0}
 .lesson-body details{border:3px solid var(--ink);background:var(--card);padding:1rem 1.2rem;margin:.8rem 0}
 .lesson-body summary{font-weight:700;cursor:pointer;font-family:Inter,system-ui,sans-serif}
 .lesson-body .further{font-family:Inter,system-ui,sans-serif;font-size:.98rem;border-left:6px solid var(--forest);padding-left:1rem}
+
+/* Responsive : téléphone d’abord, aucun défilement horizontal */
+html,body{overflow-x:hidden}
+img,svg,video{max-width:100%;height:auto}
+.lesson-body table{display:block;overflow-x:auto;max-width:100%}
+.lesson-body pre{max-width:100%}
+.lesson-body code{overflow-wrap:anywhere}
+.lesson-body a{overflow-wrap:anywhere}
+
+@media (max-width:900px){
+  .hero{padding:2.6rem 0 2rem}
+  .section{padding:2rem 0}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr))}
+  .lesson{padding:2rem 0 2.5rem}
+}
+
+@media (max-width:640px){
+  .topbar{flex-wrap:wrap;padding:.7rem 1rem;row-gap:.55rem}
+  .brand{font-size:1rem}
+  .mark{width:1.9rem;height:1.9rem}
+  nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:.25rem;gap:1.1rem;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{display:inline-block;white-space:nowrap}
+  nav a:not(:last-of-type){display:inline-block}
+  #theme-toggle{order:2;margin-left:auto;flex:none}
+  main{padding:0 1rem}
+  .hero{padding:2rem 0 1.4rem}
+  h1{font-size:2.15rem;max-width:none}
+  .course-hero h1{max-width:none}
+  h2{font-size:1.65rem}
+  .lede{font-size:1.15rem}
+  .hero-actions{display:grid;gap:.8rem}
+  .hero-actions .button{text-align:center}
+  .hero-facts li{font-size:.82rem;padding:.4rem .65rem}
+  .section{padding:1.7rem 0}
+  .grid{grid-template-columns:1fr}
+  .card{padding:1.1rem}
+  .path li{gap:.8rem;padding:1rem}
+  .step{font-size:1.25rem;padding:.05rem .45rem}
+  .lesson-row{flex-wrap:wrap;gap:.6rem;padding:.85rem}
+  .lesson-row a{flex:1 1 calc(100% - 3rem)}
+  .lesson-duration{margin-left:2.2rem}
+  .lesson h1{font-size:1.85rem}
+  .lesson-body{font-size:1.06rem;line-height:1.7}
+  .lesson-body h2{font-size:1.45rem}
+  .lesson-body h3{font-size:1.18rem}
+  .lesson-body pre{padding:.9rem;box-shadow:4px 4px 0 var(--ink)}
+  .lesson-body pre code{font-size:.84rem}
+  .objectives-box,.exercise,.quiz{padding:1rem;box-shadow:4px 4px 0 var(--ink)}
+  .lesson-figure{box-shadow:4px 4px 0 var(--ink)}
+  .lesson-figure figcaption{font-size:.88rem;padding:.65rem .8rem}
+  .quiz-option{padding:.8rem;min-height:3rem}
+  .done-button{width:100%;text-align:center}
+  .lesson-nav{display:grid;gap:.8rem}
+  .lesson-nav .button{text-align:center}
+  .callout{padding:1.2rem;box-shadow:4px 4px 0 var(--ink)}
+  footer{flex-direction:column;padding:1.5rem 1rem}
+}
+
+@media (max-width:400px){
+  h1{font-size:1.85rem}
+  .brand span:last-child{font-size:.95rem}
+  .hero-facts{display:grid;grid-template-columns:1fr 1fr}
+  .path li{flex-direction:column}
+  .objectives{padding-left:1.1rem}
+}
