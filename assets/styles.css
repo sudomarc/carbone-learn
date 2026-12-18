@@ -203,9 +203,9 @@ img,svg,video{max-width:100%;height:auto}
 #code-editor{width:100%;min-height:22rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;line-height:1.55;padding:1rem;border:3px solid var(--ink);background:#161613;color:#f4efe3;resize:vertical;box-sizing:border-box}
 #preview{width:100%;min-height:18rem;border:3px solid var(--ink);background:#fff;box-sizing:border-box}
 .test-list{list-style:none;padding:0;display:grid;gap:.45rem;font-family:Inter,system-ui,sans-serif}
-.test-list li{border:2px solid var(--ink);padding:.55rem .8rem;background:var(--paper)}
-.test-list li.pass{background:#dff2d8;border-color:var(--forest)}
-.test-list li.fail{background:#fbe3e0}
+.test-list li{border:2px solid var(--ink);padding:.55rem .8rem;background:var(--paper);color:var(--ink);font-weight:600}
+.test-list li.pass{background:#1e5c3a;border-color:#1e5c3a;color:#ffffff;font-weight:800}
+.test-list li.fail{background:#b3261e;border-color:#b3261e;color:#ffffff;font-weight:800}
 .workshop-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
 .hint{border-left:6px solid var(--pop);padding:.6rem .9rem;background:var(--paper);font-family:Inter,system-ui,sans-serif}
 .next-challenge{margin-top:1rem}
@@ -237,3 +237,6 @@ img,svg,video{max-width:100%;height:auto}
 .done-button:disabled{opacity:.55;cursor:not-allowed}
 @media (max-width:900px){.workshop-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.inline-challenge{padding:1rem;box-shadow:4px 4px 0 var(--ink)}}
+
+html[data-theme="dark"] .challenge-feedback.not-found{color:#ff9d94}
+html[data-theme="dark"] .challenge-feedback.found{color:#8fd694}
