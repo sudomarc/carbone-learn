@@ -101,6 +101,40 @@
     writeLocal(CHALLENGE_KEY, merge(readLocal(CHALLENGE_KEY), user.challenges || []));
   }
 
+
+  /* Le fichier-base dans le code : data/base.json, chargé au démarrage.
+     Les comptes qu'il contient sont fusionnés dans la base locale,
+     qui se met ensuite à jour directement à chaque progrès. */
+  function loadSeedFile() {
+    var script = document.querySelector('script[src*="assets/db.js"]');
+    var base = script ? script.getAttribute("src").replace(/assets\/db\.js.*$/, "") : "";
+    return fetch(base + "data/base.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.users)) return;
+        return Promise.all(data.users.map(function (seedUser) {
+          if (!seedUser.email) return null;
+          return getUser(seedUser.email).then(function (existing) {
+            if (!existing) return putUser(seedUser);
+            existing.lessons = merge(existing.lessons || [], seedUser.lessons || []);
+            existing.challenges = merge(existing.challenges || [], seedUser.challenges || []);
+            return putUser(existing);
+          });
+        }));
+      })
+      .catch(function () { /* hors ligne ou fichier absent : la base locale suffit */ });
+  }
+  loadSeedFile();
+
+  function allUsers() {
+    return tx("readonly", function (store) {
+      var holder = {};
+      var req = store.getAll();
+      req.onsuccess = function () { holder._value = req.result || []; };
+      return holder;
+    });
+  }
+
   window.CARBONE_DB = {
     currentEmail: currentEmail,
     syncProgress: syncProgress,
@@ -150,6 +184,17 @@
       var email = currentEmail();
       if (!email) return Promise.resolve(null);
       return getUser(email);
+    },
+
+    exportBaseFile: function () {
+      return allUsers().then(function (users) {
+        return JSON.stringify({
+          app: "carbone-learn",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          users: users
+        }, null, 2);
+      });
     },
 
     exportAccount: function () {

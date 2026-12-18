@@ -1,0 +1,6 @@
+{
+  "app": "carbone-learn",
+  "version": 1,
+  "description": "Base de données CARBONE Learn, dans le code. Le site la charge au démarrage et la met à jour directement dans le navigateur de l'élève (IndexedDB). L'export depuis la page Mon compte produit ce même fichier à jour.",
+  "users": []
+}

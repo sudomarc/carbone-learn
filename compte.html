@@ -57,10 +57,11 @@
 
       <section class="section callout">
         <h2>Comment ça marche, honnêtement</h2>
-        <p>Ton compte vit dans <strong>une base de données locale, dans ton navigateur</strong> (IndexedDB). Chaque défi trouvé et chaque leçon terminée la met à jour directement, sans rien envoyer sur internet. Ton mot de passe n’est jamais enregistré en clair : seule son empreinte chiffrée est gardée.</p>
+        <p>Ton compte vit dans <strong>le fichier base du code</strong> (<code>data/base.json</code>), chargé au démarrage et mis à jour directement dans ton navigateur (IndexedDB) à chaque progrès. Chaque défi trouvé et chaque leçon terminée la met à jour directement, sans rien envoyer sur internet. Ton mot de passe n’est jamais enregistré en clair : seule son empreinte chiffrée est gardée.</p>
         <p>La limite, dite franchement : ce compte existe <strong>sur cet appareil et ce navigateur</strong>. Si tu changes de téléphone, exporte ta sauvegarde ci-dessous et importe-la sur le nouvel appareil. Le jour où Learn aura son serveur, les comptes passeront en ligne et te suivront partout.</p>
         <div class="workshop-actions">
           <button class="button" id="export-btn" type="button">Exporter ma sauvegarde</button>
+          <button class="button" id="export-base-btn" type="button">Télécharger le fichier base à jour</button>
           <label class="button" for="import-file">Importer une sauvegarde</label>
           <input id="import-file" type="file" accept="application/json" hidden>
           <button class="button" id="logout-btn" type="button">Se déconnecter</button>
@@ -147,6 +148,20 @@
       }).catch(function (err) {
         fb.className = "challenge-feedback not-found";
         fb.textContent = "✗ " + err.message;
+      });
+    });
+
+    document.getElementById("export-base-btn").addEventListener("click", function () {
+      var fb = document.getElementById("backup-feedback");
+      window.CARBONE_DB.exportBaseFile().then(function (json) {
+        var blob = new Blob([json], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "base.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        fb.className = "challenge-feedback found";
+        fb.textContent = "✓ Fichier base.json téléchargé, à jour avec les comptes de cet appareil.";
       });
     });
 
