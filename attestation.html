@@ -61,7 +61,19 @@
         encodeURIComponent("Je viens de terminer le cours gratuit HTML et CSS de CARBONE Learn, en français, sur téléphone : http://learn.carbone-tech.online/") +
         '">Partager sur WhatsApp</a></p>';
     }
-    if (window.CARBONE_DB) {
+    if (window.CARBONE_DB && window.CARBONE_DB.isCloudConnected()) {
+      window.CARBONE_DB.apiCall("/api/attestation", { method: "POST", body: {} })
+        .then(function (data) {
+          render(data.name);
+          var zone2 = document.getElementById("attestation-zone");
+          zone2.insertAdjacentHTML("beforeend",
+            '<p class="callout"><strong>Code de vérification : ' + data.code + "</strong><br>" +
+            'N’importe qui peut vérifier cette attestation sur <a href="verification.html?code=' + data.code + '">la page de vérification</a>.</p>');
+        })
+        .catch(function () {
+          window.CARBONE_DB.me().then(function (u) { render(u ? u.name : "Élève CARBONE Learn"); });
+        });
+    } else if (window.CARBONE_DB) {
       window.CARBONE_DB.me().then(function (u) { render(u ? u.name : "Élève CARBONE Learn"); });
     } else render("Élève CARBONE Learn");
   });

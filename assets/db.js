@@ -85,6 +85,7 @@
   /* Enregistre la progression locale dans le compte connecté.
      Appelé automatiquement à chaque défi réussi et leçon terminée. */
   function syncProgress() {
+    cloudSync();
     var email = currentEmail();
     if (!email) return Promise.resolve(false);
     return getUser(email).then(function (user) {
@@ -135,11 +136,81 @@
     });
   }
 
+
+  /* --- Serveur gratuit Cloudflare (Worker + D1) : comptes synchronisés.
+     Le local reste la copie de travail hors-ligne ; le serveur suit
+     l'élève sur n'importe quel appareil. --- */
+  var API = "https://carbone-learn-api.elom-karl-patrick.workers.dev";
+  var TOKEN_KEY = "carbone-learn-cloud-token";
+  function cloudToken() { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
+  function apiCall(path, options) {
+    options = options || {};
+    var headers = { "Content-Type": "application/json" };
+    var t = cloudToken();
+    if (t) headers.Authorization = "Bearer " + t;
+    return fetch(API + path, {
+      method: options.method || "GET", headers: headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    }).then(function (r) {
+      return r.json().then(function (data) {
+        if (!r.ok) throw new Error(data.error || "Erreur serveur.");
+        return data;
+      });
+    });
+  }
+  function applyCloudProgress(progress) {
+    if (!progress) return;
+    writeLocal(PROGRESS_KEY, merge(readLocal(PROGRESS_KEY), progress.lessons || []));
+    writeLocal(CHALLENGE_KEY, merge(readLocal(CHALLENGE_KEY), progress.challenges || []));
+    try {
+      var notes = JSON.parse(localStorage.getItem("carbone-learn-notes") || "{}");
+      Object.assign(notes, progress.notes || {});
+      localStorage.setItem("carbone-learn-notes", JSON.stringify(notes));
+      var favs = JSON.parse(localStorage.getItem("carbone-learn-favorites") || "[]");
+      localStorage.setItem("carbone-learn-favorites",
+        JSON.stringify(merge(favs, progress.favorites || [])));
+    } catch (e) {}
+  }
+  function cloudSync() {
+    if (!cloudToken()) return Promise.resolve(false);
+    var notes = {}, favs = [];
+    try {
+      notes = JSON.parse(localStorage.getItem("carbone-learn-notes") || "{}");
+      favs = JSON.parse(localStorage.getItem("carbone-learn-favorites") || "[]");
+    } catch (e) {}
+    return apiCall("/api/progress", { method: "POST", body: {
+      lessons: readLocal(PROGRESS_KEY), challenges: readLocal(CHALLENGE_KEY),
+      notes: notes, favorites: favs
+    }}).then(function (data) { applyCloudProgress(data.progress); return true; })
+      .catch(function () { return false; });
+  }
+
   window.CARBONE_DB = {
     currentEmail: currentEmail,
     syncProgress: syncProgress,
 
     signup: function (name, email, password) {
+      email = email.trim().toLowerCase();
+      var localSignup = this._localSignup.bind(this);
+      return apiCall("/api/signup", { method: "POST", body: {
+        name: name, email: email, password: password,
+        lessons: readLocal(PROGRESS_KEY), challenges: readLocal(CHALLENGE_KEY)
+      }}).then(function (data) {
+        try {
+          localStorage.setItem(TOKEN_KEY, data.token);
+          localStorage.setItem(SESSION_KEY, email);
+        } catch (e) {}
+        applyCloudProgress(data.progress);
+        return localSignup(name, email, password).catch(function () {
+          return { name: data.user.name, email: data.user.email };
+        });
+      }).catch(function (err) {
+        if (/existe déjà/.test(err.message)) throw err;
+        return localSignup(name, email, password);
+      });
+    },
+
+    _localSignup: function (name, email, password) {
       email = email.trim().toLowerCase();
       return getUser(email).then(function (existing) {
         if (existing) throw new Error("Un compte existe déjà avec cet email sur cet appareil. Connecte-toi.");
@@ -165,6 +236,28 @@
 
     login: function (email, password) {
       email = email.trim().toLowerCase();
+      var localLogin = this._localLogin.bind(this);
+      return apiCall("/api/login", { method: "POST", body: { email: email, password: password } })
+        .then(function (data) {
+          try {
+            localStorage.setItem(TOKEN_KEY, data.token);
+            localStorage.setItem(SESSION_KEY, email);
+          } catch (e) {}
+          applyCloudProgress(data.progress);
+          return cloudSync().then(function () {
+            return { name: data.user.name, email: data.user.email };
+          });
+        })
+        .catch(function (err) {
+          if (/incorrect|Aucun compte/.test(err.message)) {
+            return localLogin(email, password).catch(function () { throw err; });
+          }
+          return localLogin(email, password);
+        });
+    },
+
+    _localLogin: function (email, password) {
+      email = email.trim().toLowerCase();
       return getUser(email).then(function (user) {
         if (!user) throw new Error("Aucun compte avec cet email sur cet appareil. Crée ton compte d’abord.");
         return hashPassword(password, user.salt).then(function (hash) {
@@ -177,8 +270,15 @@
     },
 
     logout: function () {
-      try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+      try {
+        localStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(TOKEN_KEY);
+      } catch (e) {}
     },
+
+    cloudSync: cloudSync,
+    apiCall: apiCall,
+    isCloudConnected: function () { return !!cloudToken(); },
 
     me: function () {
       var email = currentEmail();

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vérifier une attestation — CARBONE Learn</title>
+  <meta name="description" content="Aide CARBONE Learn : gratuit, compte, progression perdue, hors-ligne, attestation, débuter sans ordinateur.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218-tests">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="mark">C</span><span>CARBONE <strong>Learn</strong></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="./#cours">Cours</a>
+      <a href="tableau-de-bord.html">Mon apprentissage</a>
+      <a href="compte.html">Mon compte</a>
+      <a href="aide.html">Aide</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero"><p class="eyebrow">Vérification</p><h1>Vérifier une attestation</h1>
+    <p class="lede">Entre le code écrit sur l’attestation (exemple : CL-1A2B3C4D). On te dit à qui elle appartient et quel cours a été terminé.</p></section>
+    <section class="section">
+      <p><label for="verify-code"><strong>Code de l’attestation</strong></label><br>
+      <input id="verify-code" type="text" placeholder="CL-XXXXXXXX" style="width:100%;padding:.8rem;text-transform:uppercase"></p>
+      <p><button class="button primary" id="verify-btn" type="button">Vérifier</button></p>
+      <div id="verify-result" role="status"></div>
+    </section>
+
+  </main>
+  <footer><p><strong>CARBONE Learn</strong> — cours en ligne gratuits, en français.</p>
+  <p><a href="a-propos.html">Qui fait CARBONE ?</a> · <a href="aide.html">Aide</a></p></footer>
+  <script src="assets/db.js?v=20261218-compte" defer></script>
+  <script src="assets/platform.js?v=20261218-plateforme" defer></script>
+  <script src="assets/app.js?v=20261218-interactif" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var input = document.getElementById("verify-code");
+    var params = new URLSearchParams(location.search);
+    if (params.get("code")) input.value = params.get("code");
+    function check() {
+      var code = input.value.trim().toUpperCase();
+      var zone = document.getElementById("verify-result");
+      if (!code) { zone.textContent = "Entre un code d’abord."; return; }
+      zone.textContent = "Vérification en cours…";
+      window.CARBONE_DB.apiCall("/api/attestation/" + encodeURIComponent(code))
+        .then(function (data) {
+          zone.innerHTML = '<div class="callout"><h2>✓ Attestation authentique</h2>' +
+            "<p><strong>" + data.name.replace(/</g,"&lt;") + "</strong> a terminé le cours <strong>" +
+            data.course + "</strong>.</p><p>Code : " + data.code + " · Délivrée le " + data.issued_at + " (UTC).</p>" +
+            "<p><em>" + data.note + "</em></p></div>";
+        })
+        .catch(function (err) {
+          zone.innerHTML = '<div class="callout"><h2>✗ ' + err.message + "</h2></div>";
+        });
+    }
+    document.getElementById("verify-btn").addEventListener("click", check);
+    if (params.get("code")) check();
+  });
+  </script>
+</body>
+</html>
