@@ -1,0 +1,14 @@
+{
+  "name": "CARBONE Learn — Cours en ligne gratuits en français",
+  "short_name": "CARBONE Learn",
+  "description": "Apprends le développement web pas à pas, gratuitement, en français, même hors-ligne après la première visite.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5ec",
+  "theme_color": "#1e5c3a",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

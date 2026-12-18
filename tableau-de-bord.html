@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon apprentissage — CARBONE Learn</title>
+  <meta name="description" content="Ton tableau de bord CARBONE Learn : reprise, progression, objectif de la semaine, badges, révision, notes et favoris.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218-tests">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="mark">C</span><span>CARBONE <strong>Learn</strong></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="./#cours">Cours</a>
+      <a href="tableau-de-bord.html">Mon apprentissage</a>
+      <a href="compte.html">Mon compte</a>
+      <a href="aide.html">Aide</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+  <main>
+
+    <section class="hero">
+      <p class="eyebrow">Tableau de bord</p>
+      <h1 id="dash-hello">Mon apprentissage</h1>
+      <p class="lede">Où tu en es, et quoi faire ensuite. Une seule prochaine action, claire.</p>
+    </section>
+    <section class="section" id="dash-resume"></section>
+    <section class="section callout" id="dash-week"></section>
+    <section class="section" id="dash-skills"></section>
+    <section class="section callout" id="dash-revision"></section>
+    <section class="section" id="dash-notes"></section>
+    <section class="section callout">
+      <h2>On commence par quoi, 5 minutes ?</h2>
+      <p>Pas besoin d’une heure. Une étape, un défi, et tu as avancé pour de vrai.</p>
+      <p id="dash-cta"></p>
+    </section>
+
+  </main>
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits, en français.</p>
+    <p><a href="a-propos.html">Qui fait CARBONE ?</a> · <a href="aide.html">Aide</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="assets/db.js?v=20261218-compte" defer></script>
+  <script src="assets/platform.js?v=20261218-plateforme" defer></script>
+  <script src="assets/app.js?v=20261218-interactif" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var P = window.CARBONE_PLATFORM;
+    var done = P.done(), nx = P.nextStep(), week = P.weekInfo();
+    if (window.CARBONE_DB) window.CARBONE_DB.me().then(function (u) {
+      if (u) document.getElementById("dash-hello").textContent = "Bonjour " + u.name + " 👋";
+    });
+    var pct = Math.round(done.length / P.steps.length * 100);
+    document.getElementById("dash-resume").innerHTML =
+      '<div class="callout resume-card"><h2>' + (nx ? "Prochaine étape : " + nx.title : "🎉 Cours HTML et CSS terminé !") + "</h2>" +
+      '<div class="progress-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></div>' +
+      "<p><strong>" + done.length + " / " + P.steps.length + " étapes</strong> terminées (" + pct + " %). " +
+      P.challenges().length + " défi(s) interactif(s) trouvé(s).</p>" +
+      (nx ? '<p><a class="button primary resume-btn" href="cours/html-css/' + nx.slug + '.html">▶ Reprendre maintenant</a></p>'
+          : '<p><a class="button primary resume-btn" href="attestation.html">Voir mon attestation</a></p>') + "</div>";
+    document.getElementById("dash-cta").innerHTML = nx
+      ? '<a class="button primary" href="cours/html-css/' + nx.slug + '.html">Faire la prochaine étape</a>'
+      : '<a class="button primary" href="./#cours">Voir la suite du parcours</a>';
+    document.getElementById("dash-week").innerHTML =
+      "<h2>Mon objectif de la semaine</h2><p>Tu t’es fixé <strong>" + week.goal + " jour(s) d’apprentissage</strong> cette semaine. " +
+      "Jours actifs : <strong>" + week.activeDays + "</strong>. " +
+      (week.reached ? "Objectif atteint, bravo ! 🎉" : "Il reste " + (week.goal - week.activeDays) + " jour(s) — sans culpabilité, à ton rythme. Un jour sans connexion n’est pas un échec.") + "</p>" +
+      '<p><label>Changer mon objectif : <select id="goal-select">' +
+      [1,2,3,4,5].map(function(n){ return '<option value="'+n+'"'+(n===week.goal?' selected':'')+'>'+n+' jour(s) / semaine</option>'; }).join("") +
+      "</select></label></p>";
+    document.getElementById("goal-select").addEventListener("change", function (e) {
+      P.write("carbone-learn-weekly-goal", parseInt(e.target.value, 10)); location.reload();
+    });
+    var won = P.challenges();
+    document.getElementById("dash-skills").innerHTML = "<h2>Mes compétences</h2><p>Un badge = un savoir-faire démontré dans un défi, pas juste une présence.</p>" +
+      '<ul class="badge-grid">' + P.badges.map(function (b) {
+        var ok = won.indexOf(b[0]) !== -1;
+        return '<li class="' + (ok ? "badge-won" : "badge-locked") + '">' + (ok ? "🏅 " : "🔒 ") + b[1] + "</li>";
+      }).join("") + "</ul>";
+    var notes = P.read("carbone-learn-notes", {}), favs = P.read("carbone-learn-favorites", []);
+    var noteItems = Object.keys(notes).filter(function(k){return notes[k].trim();});
+    document.getElementById("dash-notes").innerHTML = "<h2>Mes notes et favoris</h2>" +
+      (favs.length ? "<p><strong>Favoris :</strong> " + favs.map(function(f){
+          var s = P.steps.filter(function(x){return x[0]===f;})[0];
+          return s ? '<a href="cours/html-css/'+f+'.html">'+s[1]+"</a>" : f; }).join(" · ") + "</p>"
+        : "<p>Aucun favori pour l’instant. L’étoile ☆ en bas de chaque leçon sert à retrouver une étape vite.</p>") +
+      (noteItems.length ? "<ul>" + noteItems.map(function(k){
+          var s = P.steps.filter(function(x){return x[0]===k;})[0];
+          return "<li><strong>" + (s ? s[1] : k) + " :</strong> " + notes[k].replace(/</g,"&lt;") + "</li>"; }).join("") + "</ul>"
+        : "<p>Aucune note pour l’instant. Chaque leçon a un champ « Ma note » en bas de page.</p>");
+    var rev = P.revision, dayIdx = Math.floor(Date.now() / 86400000);
+    var todays = [0,1,2].map(function(i){ return rev[(dayIdx + i) % rev.length]; });
+    document.getElementById("dash-revision").innerHTML = "<h2>Révision du jour · 3 questions, 2 minutes</h2>" +
+      "<p>Revoir un peu, souvent, c’est ce qui fait retenir durablement. Sans note, sans punition.</p>" +
+      todays.map(function (q, qi) {
+        return '<div class="revision-q"><p><strong>' + (qi+1) + ". " + q[0] + "</strong></p>" +
+          q[1].map(function (opt, oi) {
+            return '<p><button class="button revision-opt" data-q="'+qi+'" data-o="'+oi+'" type="button">' + opt.replace(/</g,"&lt;") + "</button></p>";
+          }).join("") + '<p class="revision-feedback" id="rev-fb-'+qi+'" role="status"></p></div>';
+      }).join("");
+    document.querySelectorAll(".revision-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var q = todays[parseInt(btn.getAttribute("data-q"),10)];
+        var ok = parseInt(btn.getAttribute("data-o"),10) === q[2];
+        var fb = document.getElementById("rev-fb-" + btn.getAttribute("data-q"));
+        fb.textContent = (ok ? "✓ Exact. " : "✗ Pas tout à fait. ") + q[3];
+        fb.className = "revision-feedback " + (ok ? "found" : "not-found");
+      });
+    });
+  });
+  </script>
+</body>
+</html>

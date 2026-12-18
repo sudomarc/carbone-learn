@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon attestation — CARBONE Learn</title>
+  <meta name="description" content="Attestation de fin de cours CARBONE Learn, honnête : compétences et projet, pas un diplôme d’État.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218-tests">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="mark">C</span><span>CARBONE <strong>Learn</strong></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="./#cours">Cours</a>
+      <a href="tableau-de-bord.html">Mon apprentissage</a>
+      <a href="compte.html">Mon compte</a>
+      <a href="aide.html">Aide</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+  <main>
+
+    <section class="hero"><p class="eyebrow">Fin de cours</p><h1>Mon attestation</h1></section>
+    <section class="section" id="attestation-zone"></section>
+
+  </main>
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits, en français.</p>
+    <p><a href="a-propos.html">Qui fait CARBONE ?</a> · <a href="aide.html">Aide</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="assets/db.js?v=20261218-compte" defer></script>
+  <script src="assets/platform.js?v=20261218-plateforme" defer></script>
+  <script src="assets/app.js?v=20261218-interactif" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var P = window.CARBONE_PLATFORM, zone = document.getElementById("attestation-zone");
+    var done = P.done(), won = P.challenges();
+    if (done.length < P.steps.length) {
+      var nx = P.nextStep();
+      zone.innerHTML = '<div class="callout"><h2>Pas encore, mais tu es en route</h2><p>Tu as terminé <strong>' +
+        done.length + " / " + P.steps.length + "</strong> étapes. L’attestation arrive quand le cours est fini, projet compris.</p>" +
+        '<p><a class="button primary" href="cours/html-css/' + nx.slug + '.html">Continuer : ' + nx.title + "</a></p></div>";
+      return;
+    }
+    function render(name) {
+      var date = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+      var skills = P.badges.filter(function(b){ return won.indexOf(b[0]) !== -1; })
+        .map(function(b){ return "<li>🏅 " + b[1] + "</li>"; }).join("");
+      zone.innerHTML = '<div class="callout attestation-card"><p class="eyebrow">CARBONE Learn · Conakry, Guinée</p>' +
+        "<h2>Attestation de fin de cours</h2>" +
+        "<p>Cette attestation confirme que <strong>" + name.replace(/</g,"&lt;") + "</strong> a terminé le cours gratuit " +
+        "<strong>« HTML et CSS : créer tes premières pages web »</strong> (" + P.steps.length + " étapes, défis interactifs et projet guidé compris), le " + date + ".</p>" +
+        "<h3>Compétences démontrées</h3><ul>" + skills + "</ul>" +
+        "<p><strong>Projet réalisé :</strong> le site complet d’un café (structure, menu, horaires, style, formulaire de réservation) et une page personnelle.</p>" +
+        "<p><em>Ce document atteste un parcours d’apprentissage terminé. Ce n’est pas un diplôme d’État. La meilleure preuve reste le projet construit, à montrer.</em></p></div>" +
+        '<p><button class="button primary" type="button" onclick="window.print()">Imprimer / enregistrer en PDF</button> ' +
+        '<a class="button" target="_blank" rel="noopener" href="https://wa.me/?text=' +
+        encodeURIComponent("Je viens de terminer le cours gratuit HTML et CSS de CARBONE Learn, en français, sur téléphone : http://learn.carbone-tech.online/") +
+        '">Partager sur WhatsApp</a></p>';
+    }
+    if (window.CARBONE_DB) {
+      window.CARBONE_DB.me().then(function (u) { render(u ? u.name : "Élève CARBONE Learn"); });
+    } else render("Élève CARBONE Learn");
+  });
+  </script>
+</body>
+</html>

@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/styles.css?v=20261218-tests">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"CARBONE Learn","url":"https://learn.carbone-tech.online/","inLanguage":"fr","publisher":{"@type":"Organization","name":"CARBONE","url":"https://carbone-tech.online/","email":"contact@carbone-tech.online"}}
@@ -31,7 +32,9 @@
     <nav aria-label="Navigation principale">
       <a href="#cours">Cours</a>
       <a href="#methode">Méthode</a>
+      <a href="tableau-de-bord.html">Mon apprentissage</a>
       <a href="compte.html">Mon compte</a>
+      <a href="aide.html">Aide</a>
       <a href="https://carbone-tech.online/">Studio</a>
       <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
     </nav>
@@ -53,6 +56,20 @@
       </ul>
     </section>
 
+    <div id="resume-slot"></div>
+
+    <section class="section callout" id="onboarding">
+      <h2>Par où commencer ? 3 questions, 20 secondes</h2>
+      <p><label>Tu as déjà utilisé un ordinateur ou un téléphone pour apprendre ?<br>
+      <select id="onb-exp"><option value="jamais">Jamais ou presque</option><option value="unpeu">Un peu</option><option value="souvent">Souvent</option></select></label></p>
+      <p><label>Tu veux créer quoi en premier ?<br>
+      <select id="onb-goal"><option value="site">Mon premier site</option><option value="commerce">Un site pour un commerce</option><option value="metier">Apprendre un métier du web</option></select></label></p>
+      <p><label>Combien de jours par semaine peux-tu apprendre ?<br>
+      <select id="onb-days"><option value="1">1 jour</option><option value="2" selected>2 jours</option><option value="3">3 jours</option><option value="5">5 jours</option></select></label></p>
+      <p><button class="button primary" id="onb-go" type="button">Me montrer mon point de départ</button></p>
+      <p id="onb-result" role="status"></p>
+    </section>
+
     <section id="cours" class="section" aria-labelledby="cours-title">
       <div class="section-head">
         <p class="eyebrow">Catalogue</p>
@@ -60,43 +77,52 @@
         <p>Chaque cours est complet avant d’être publié : programme, leçons, exercices et projet final. Les cours annoncés « bientôt » sont en préparation, sans fausses leçons.</p>
       </div>
 
+      <p><label for="catalog-search"><strong>Rechercher un cours</strong></label><br>
+      <input id="catalog-search" type="search" placeholder="Exemple : HTML, JavaScript, sécurité…" style="width:100%;padding:.8rem"></p>
+      <p class="filter-row" role="group" aria-label="Filtrer les cours">
+        <button class="button primary" type="button" data-filter="tous">Tous</button>
+        <button class="button" type="button" data-filter="disponible">Disponibles maintenant</button>
+        <button class="button" type="button" data-filter="débutant">Débutant</button>
+        <button class="button" type="button" data-filter="bientot">En préparation</button>
+      </p>
+      <p id="catalog-empty" hidden>Aucun cours ne correspond. Essaie un autre mot, ou commence par le cours HTML et CSS : c’est la porte d’entrée.</p>
       <div class="grid">
-        <article class="card">
+        <article class="card" data-level="débutant" data-available="oui">
           <p class="meta">Débutant · leçon 0 + 8 leçons + projet guidé · ≈ 10 h</p>
           <h3><a href="cours/html-css/">HTML et CSS : créer tes premières pages web</a></h3>
           <p>Pars de zéro, même sans jamais avoir touché un ordinateur : la leçon 0 prépare ton espace de travail pas à pas. Puis structure d’une page, textes, liens, images, couleurs, mise en page avec Flexbox et affichage sur téléphone. Projet guidé étape par étape : le site complet d’un café, avec menu, horaires et formulaire de réservation. Puis ta page personnelle en ligne.</p>
           <span class="card-link">Commencer le cours →</span>
         </article>
 
-        <article class="card soon">
+        <article class="card soon" data-level="débutant" data-available="non">
           <p class="meta">Bientôt · Débutant</p>
           <h3>JavaScript : rendre tes pages interactives</h3>
           <p>Variables, conditions, boucles, boutons qui réagissent et premiers petits programmes dans le navigateur.</p>
           <span class="card-link">En préparation</span>
         </article>
 
-        <article class="card soon">
+        <article class="card soon" data-level="débutant" data-available="non">
           <p class="meta">Bientôt · Débutant</p>
           <h3>Git et GitHub : travailler en équipe sans se marcher dessus</h3>
           <p>Branches, commits, Pull Requests et conflits de fusion, avec les commandes exactes et des exercices guidés.</p>
           <span class="card-link">En préparation</span>
         </article>
 
-        <article class="card soon">
+        <article class="card soon" data-level="débutant" data-available="non">
           <p class="meta">Bientôt · Tous niveaux</p>
           <h3>Cybersécurité pour débutants</h3>
           <p>Mots de passe, mises à jour, arnaques courantes et gestes simples pour protéger ton téléphone et ton ordinateur.</p>
           <span class="card-link">En préparation</span>
         </article>
 
-        <article class="card soon">
+        <article class="card soon" data-level="débutant" data-available="non">
           <p class="meta">Bientôt · Débutant</p>
           <h3>Coder avec l’IA sans se perdre</h3>
           <p>Décrire ce que tu veux, lire le code produit, vérifier avant de faire confiance et avancer par petites étapes.</p>
           <span class="card-link">En préparation</span>
         </article>
 
-        <article class="card soon">
+        <article class="card soon" data-level="débutant" data-available="non">
           <p class="meta">Bientôt · Intermédiaire</p>
           <h3>Créer un site professionnel pour un commerce</h3>
           <p>De la page d’accueil au formulaire de contact : construire un site qu’un vrai client peut utiliser.</p>
@@ -159,7 +185,25 @@
     </p>
   </footer>
 
+  <script src="assets/platform.js?v=20261218-plateforme" defer></script>
   <script src="assets/db.js?v=20261218-compte" defer></script>
   <script src="assets/app.js?v=20261218-responsive" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.getElementById("onb-go");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var exp = document.getElementById("onb-exp").value;
+      var days = parseInt(document.getElementById("onb-days").value, 10);
+      if (window.CARBONE_PLATFORM) window.CARBONE_PLATFORM.write("carbone-learn-weekly-goal", days);
+      var start = exp === "jamais"
+        ? { href: "cours/html-css/lecon-0-preparer-ton-espace-de-travail.html", label: "Commencer par la leçon 0, tranquillement" }
+        : { href: "cours/html-css/lecon-1-decouvrir-le-web.html", label: "Commencer par la leçon 1" };
+      document.getElementById("onb-result").innerHTML =
+        "Ton plan : objectif <strong>" + days + " jour(s) par semaine</strong>, sans deadline punitive. " +
+        '<a class="button primary" href="' + start.href + '">' + start.label + "</a>";
+    });
+  });
+  </script>
 </body>
 </html>

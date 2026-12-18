@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossaire — CARBONE Learn</title>
+  <meta name="description" content="Glossaire CARBONE Learn : les mots du web expliqués en français simple.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218-tests">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="mark">C</span><span>CARBONE <strong>Learn</strong></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="./#cours">Cours</a>
+      <a href="tableau-de-bord.html">Mon apprentissage</a>
+      <a href="compte.html">Mon compte</a>
+      <a href="aide.html">Aide</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+  <main>
+
+    <section class="hero"><p class="eyebrow">Glossaire</p><h1>Les mots du web, en français simple</h1>
+    <p class="lede">Cherche un mot, lis la définition en une phrase, avec un exemple.</p></section>
+    <section class="section">
+      <p><label for="gloss-search"><strong>Chercher un mot</strong></label><br>
+      <input id="gloss-search" type="search" placeholder="Exemple : balise, fichier, serveur…" style="width:100%;padding:.8rem"></p>
+      <dl id="gloss-list"></dl>
+      <p id="gloss-empty" hidden>Aucun mot trouvé. Écris-nous à contact@carbone-tech.online, on l’ajoutera.</p>
+    </section>
+
+  </main>
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits, en français.</p>
+    <p><a href="a-propos.html">Qui fait CARBONE ?</a> · <a href="aide.html">Aide</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="assets/db.js?v=20261218-compte" defer></script>
+  <script src="assets/platform.js?v=20261218-plateforme" defer></script>
+  <script src="assets/app.js?v=20261218-interactif" defer></script>
+  <script>
+  var GLOSS = [
+    ["Navigateur", "Le programme qui affiche les sites web : Chrome, Firefox, Safari. C’est ta fenêtre sur le web."],
+    ["Fichier", "Un document rangé dans l’appareil : une photo, un texte, une page web. Il a un nom et une extension."],
+    ["Extension", "La fin du nom d’un fichier, après le point : .html, .css, .jpg. Elle dit de quel type de fichier il s’agit."],
+    ["Dossier", "Une boîte qui range des fichiers, comme une pochette dans un classeur."],
+    ["Balise", "Un mot entre chevrons qui dit au navigateur quoi afficher : <h1> pour un grand titre, <p> pour un paragraphe."],
+    ["HTML", "Le langage qui structure une page web : titres, textes, liens, images, formulaires."],
+    ["CSS", "Le langage qui habille la page : couleurs, tailles, espacements, mise en page."],
+    ["JavaScript", "Le langage qui rend la page interactive : boutons qui réagissent, calculs, animations."],
+    ["Lien", "Un texte ou une image cliquable qui t’emmène vers une autre page. Son adresse est dans l’attribut href."],
+    ["Serveur", "Un ordinateur allumé en permanence qui envoie les pages web aux visiteurs qui les demandent."],
+    ["Hébergement", "Le service qui garde les fichiers d’un site sur un serveur, pour qu’il soit visible sur internet."],
+    ["Responsive", "Un site responsive s’adapte à la taille de l’écran : lisible sur téléphone comme sur ordinateur."],
+    ["Flexbox", "Un outil CSS pour aligner des éléments en ligne ou en colonne, et les répartir proprement."],
+    ["Formulaire", "La partie d’une page où l’on remplit des champs : nom, téléphone, date… puis on envoie."],
+    ["Éditeur de code", "Le programme où l’on écrit le code, comme VS Code. Il colore le code pour aider à le lire."],
+    ["Code source", "Le texte du programme, tel que le développeur l’a écrit, avant que le navigateur l’affiche."]
+  ];
+  document.addEventListener("DOMContentLoaded", function () {
+    var list = document.getElementById("gloss-list"), search = document.getElementById("gloss-search");
+    function render(q) {
+      var items = GLOSS.filter(function (g) { return !q || (g[0] + " " + g[1]).toLowerCase().indexOf(q) !== -1; });
+      list.innerHTML = items.map(function (g) {
+        return "<dt><strong>" + g[0] + "</strong></dt><dd>" + g[1].replace(/</g, "&lt;") + "</dd>";
+      }).join("");
+      document.getElementById("gloss-empty").hidden = items.length !== 0;
+    }
+    render("");
+    search.addEventListener("input", function () { render(search.value.trim().toLowerCase()); });
+  });
+  </script>
+</body>
+</html>
