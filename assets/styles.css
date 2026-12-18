@@ -240,3 +240,5 @@ img,svg,video{max-width:100%;height:auto}
 
 html[data-theme="dark"] .challenge-feedback.not-found{color:#ff9d94}
 html[data-theme="dark"] .challenge-feedback.found{color:#8fd694}
+.inline-challenge input[type="text"],.inline-challenge input[type="email"],.inline-challenge input[type="password"]{width:100%;padding:.8rem;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;box-sizing:border-box;margin-top:.35rem}
+.inline-challenge label{font-weight:700}

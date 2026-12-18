@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon compte — CARBONE Learn</title>
+  <meta name="description" content="Crée ton compte CARBONE Learn : ta progression est enregistrée directement dans la base de données de ton navigateur, sans serveur séparé.">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218-tests">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231e5c3a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f2f5ec' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#compte">Aller au compte</a>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="mark">C</span><span>CARBONE <strong>Learn</strong></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="./#catalogue">Cours</a>
+      <a href="cours/html-css/">HTML et CSS</a>
+      <a href="compte.html" aria-current="page">Mon compte</a>
+      <a href="https://carbone-tech.online">Carbone</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">CARBONE Learn</p>
+      <h1>Mon compte</h1>
+      <p class="lede">Crée ton compte en 30 secondes. Ta progression — leçons terminées, défis trouvés — est enregistrée directement dans la base de données de ton navigateur, et se met à jour toute seule à chaque progrès. Pas de serveur séparé, pas d’attente.</p>
+    </section>
+
+    <section class="section" id="compte">
+      <div id="account-status" class="callout" hidden></div>
+
+      <div class="workshop-grid">
+        <form class="inline-challenge" id="signup-form">
+          <h2>Créer mon compte</h2>
+          <p><label for="signup-name">Ton prénom</label><br>
+          <input id="signup-name" name="name" type="text" autocomplete="name" required></p>
+          <p><label for="signup-email">Ton email</label><br>
+          <input id="signup-email" name="email" type="email" autocomplete="email" required></p>
+          <p><label for="signup-password">Choisis un mot de passe (6 caractères minimum)</label><br>
+          <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="6" required></p>
+          <p><button class="button primary" type="submit">Créer mon compte</button></p>
+          <p class="challenge-feedback" id="signup-feedback" role="status"></p>
+        </form>
+
+        <form class="inline-challenge" id="login-form">
+          <h2>Je me connecte</h2>
+          <p><label for="login-email">Ton email</label><br>
+          <input id="login-email" name="email" type="email" autocomplete="email" required></p>
+          <p><label for="login-password">Ton mot de passe</label><br>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required></p>
+          <p><button class="button primary" type="submit">Se connecter</button></p>
+          <p class="challenge-feedback" id="login-feedback" role="status"></p>
+        </form>
+      </div>
+
+      <section class="section callout">
+        <h2>Comment ça marche, honnêtement</h2>
+        <p>Ton compte vit dans <strong>une base de données locale, dans ton navigateur</strong> (IndexedDB). Chaque défi trouvé et chaque leçon terminée la met à jour directement, sans rien envoyer sur internet. Ton mot de passe n’est jamais enregistré en clair : seule son empreinte chiffrée est gardée.</p>
+        <p>La limite, dite franchement : ce compte existe <strong>sur cet appareil et ce navigateur</strong>. Si tu changes de téléphone, exporte ta sauvegarde ci-dessous et importe-la sur le nouvel appareil. Le jour où Learn aura son serveur, les comptes passeront en ligne et te suivront partout.</p>
+        <div class="workshop-actions">
+          <button class="button" id="export-btn" type="button">Exporter ma sauvegarde</button>
+          <label class="button" for="import-file">Importer une sauvegarde</label>
+          <input id="import-file" type="file" accept="application/json" hidden>
+          <button class="button" id="logout-btn" type="button">Se déconnecter</button>
+        </div>
+        <p class="challenge-feedback" id="backup-feedback" role="status"></p>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits, en français.</p>
+    <p><a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+
+  <script src="assets/db.js?v=20261218-compte" defer></script>
+  <script src="assets/app.js?v=20261218-interactif" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var status = document.getElementById("account-status");
+    function refreshStatus() {
+      window.CARBONE_DB.me().then(function (user) {
+        if (user) {
+          status.hidden = false;
+          status.innerHTML = "<h2>Bonjour " + user.name + " 👋</h2><p>Tu es connecté avec <strong>" + user.email + "</strong>. Progression enregistrée dans ta base : <strong>" +
+            (user.lessons || []).length + " leçon(s) terminée(s)</strong>, <strong>" + (user.challenges || []).length + " défi(s) trouvé(s)</strong>. Elle se met à jour directement à chaque progrès.</p>" +
+            '<p><a class="button primary" href="cours/html-css/">Continuer le cours HTML et CSS</a></p>';
+        } else {
+          status.hidden = true;
+        }
+      });
+    }
+    refreshStatus();
+
+    document.getElementById("signup-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fb = document.getElementById("signup-feedback");
+      window.CARBONE_DB.signup(
+        document.getElementById("signup-name").value,
+        document.getElementById("signup-email").value,
+        document.getElementById("signup-password").value
+      ).then(function (user) {
+        fb.className = "challenge-feedback found";
+        fb.textContent = "✓ Compte créé, bienvenue " + user.name + " ! Ta progression actuelle est déjà enregistrée dedans.";
+        refreshStatus();
+      }).catch(function (err) {
+        fb.className = "challenge-feedback not-found";
+        fb.textContent = "✗ " + err.message;
+      });
+    });
+
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fb = document.getElementById("login-feedback");
+      window.CARBONE_DB.login(
+        document.getElementById("login-email").value,
+        document.getElementById("login-password").value
+      ).then(function (user) {
+        fb.className = "challenge-feedback found";
+        fb.textContent = "✓ Content de te revoir, " + user.name + " ! Ta progression est restaurée.";
+        refreshStatus();
+      }).catch(function (err) {
+        fb.className = "challenge-feedback not-found";
+        fb.textContent = "✗ " + err.message;
+      });
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", function () {
+      window.CARBONE_DB.logout();
+      refreshStatus();
+      document.getElementById("backup-feedback").textContent = "Tu es déconnecté. Ton compte et ta progression restent enregistrés sur cet appareil.";
+    });
+
+    document.getElementById("export-btn").addEventListener("click", function () {
+      var fb = document.getElementById("backup-feedback");
+      window.CARBONE_DB.exportAccount().then(function (json) {
+        var blob = new Blob([json], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "carbone-learn-compte.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        fb.className = "challenge-feedback found";
+        fb.textContent = "✓ Sauvegarde téléchargée : carbone-learn-compte.json. Garde-la précieusement.";
+      }).catch(function (err) {
+        fb.className = "challenge-feedback not-found";
+        fb.textContent = "✗ " + err.message;
+      });
+    });
+
+    document.getElementById("import-file").addEventListener("change", function (e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var fb = document.getElementById("backup-feedback");
+      file.text().then(function (text) {
+        return window.CARBONE_DB.importAccount(text);
+      }).then(function (user) {
+        fb.className = "challenge-feedback found";
+        fb.textContent = "✓ Compte de " + user.name + " importé. Connecte-toi avec ton email et ton mot de passe pour restaurer ta progression.";
+      }).catch(function (err) {
+        fb.className = "challenge-feedback not-found";
+        fb.textContent = "✗ " + err.message;
+      });
+    });
+  });
+  </script>
+</body>
+</html>

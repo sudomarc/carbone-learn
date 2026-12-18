@@ -1,0 +1,176 @@
+/* CARBONE Learn — base de données locale.
+   Un seul fichier-base, dans le navigateur de l'élève (IndexedDB),
+   qui se met à jour directement à chaque inscription, connexion et progrès.
+   Aucun serveur séparé. Le compte vit sur cet appareil et ce navigateur ;
+   l'export JSON permet de sauvegarder et de transférer son compte. */
+(function () {
+  var DB_NAME = "carbone-learn-db";
+  var STORE = "users";
+  var SESSION_KEY = "carbone-learn-session";
+  var PROGRESS_KEY = "carbone-learn-progress-html-css";
+  var CHALLENGE_KEY = "carbone-learn-atelier";
+
+  function openDB() {
+    return new Promise(function (resolve, reject) {
+      var req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(STORE)) {
+          db.createObjectStore(STORE, { keyPath: "email" });
+        }
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+    });
+  }
+
+  function tx(mode, fn) {
+    return openDB().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var t = db.transaction(STORE, mode);
+        var store = t.objectStore(STORE);
+        var out = fn(store);
+        t.oncomplete = function () { resolve(out && out._value); };
+        t.onerror = function () { reject(t.error); };
+      });
+    });
+  }
+
+  function getUser(email) {
+    return tx("readonly", function (store) {
+      var holder = {};
+      var req = store.get(email);
+      req.onsuccess = function () { holder._value = req.result || null; };
+      return holder;
+    });
+  }
+
+  function putUser(user) {
+    return tx("readwrite", function (store) { store.put(user); return { _value: user }; });
+  }
+
+  function hashPassword(password, salt) {
+    var data = new TextEncoder().encode(salt + "::" + password);
+    return crypto.subtle.digest("SHA-256", data).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return b.toString(16).padStart(2, "0");
+      }).join("");
+    });
+  }
+
+  function randomSalt() {
+    var arr = new Uint8Array(16);
+    crypto.getRandomValues(arr);
+    return Array.prototype.map.call(arr, function (b) {
+      return b.toString(16).padStart(2, "0");
+    }).join("");
+  }
+
+  function readLocal(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; }
+  }
+  function writeLocal(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+  }
+  function merge(a, b) {
+    var out = a.slice();
+    b.forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); });
+    return out;
+  }
+
+  function currentEmail() {
+    try { return localStorage.getItem(SESSION_KEY); } catch (e) { return null; }
+  }
+
+  /* Enregistre la progression locale dans le compte connecté.
+     Appelé automatiquement à chaque défi réussi et leçon terminée. */
+  function syncProgress() {
+    var email = currentEmail();
+    if (!email) return Promise.resolve(false);
+    return getUser(email).then(function (user) {
+      if (!user) return false;
+      user.lessons = merge(user.lessons || [], readLocal(PROGRESS_KEY));
+      user.challenges = merge(user.challenges || [], readLocal(CHALLENGE_KEY));
+      user.updatedAt = new Date().toISOString();
+      return putUser(user).then(function () { return true; });
+    });
+  }
+
+  function applyToLocal(user) {
+    writeLocal(PROGRESS_KEY, merge(readLocal(PROGRESS_KEY), user.lessons || []));
+    writeLocal(CHALLENGE_KEY, merge(readLocal(CHALLENGE_KEY), user.challenges || []));
+  }
+
+  window.CARBONE_DB = {
+    currentEmail: currentEmail,
+    syncProgress: syncProgress,
+
+    signup: function (name, email, password) {
+      email = email.trim().toLowerCase();
+      return getUser(email).then(function (existing) {
+        if (existing) throw new Error("Un compte existe déjà avec cet email sur cet appareil. Connecte-toi.");
+        var salt = randomSalt();
+        return hashPassword(password, salt).then(function (hash) {
+          var user = {
+            email: email,
+            name: name.trim(),
+            salt: salt,
+            passwordHash: hash,
+            lessons: readLocal(PROGRESS_KEY),
+            challenges: readLocal(CHALLENGE_KEY),
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          };
+          return putUser(user).then(function () {
+            try { localStorage.setItem(SESSION_KEY, email); } catch (e) {}
+            return user;
+          });
+        });
+      });
+    },
+
+    login: function (email, password) {
+      email = email.trim().toLowerCase();
+      return getUser(email).then(function (user) {
+        if (!user) throw new Error("Aucun compte avec cet email sur cet appareil. Crée ton compte d’abord.");
+        return hashPassword(password, user.salt).then(function (hash) {
+          if (hash !== user.passwordHash) throw new Error("Mot de passe incorrect. Réessaie doucement.");
+          try { localStorage.setItem(SESSION_KEY, email); } catch (e) {}
+          applyToLocal(user);
+          return syncProgress().then(function () { return user; });
+        });
+      });
+    },
+
+    logout: function () {
+      try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    },
+
+    me: function () {
+      var email = currentEmail();
+      if (!email) return Promise.resolve(null);
+      return getUser(email);
+    },
+
+    exportAccount: function () {
+      return this.me().then(function (user) {
+        if (!user) throw new Error("Connecte-toi d’abord pour exporter ton compte.");
+        return JSON.stringify(user, null, 2);
+      });
+    },
+
+    importAccount: function (json) {
+      var user;
+      try { user = JSON.parse(json); } catch (e) { throw new Error("Ce fichier n’est pas une sauvegarde CARBONE Learn valide."); }
+      if (!user.email || !user.passwordHash || !user.salt) {
+        throw new Error("Ce fichier n’est pas une sauvegarde CARBONE Learn valide.");
+      }
+      return putUser(user).then(function () { return user; });
+    }
+  };
+
+  /* Mise à jour directe du fichier-base à chaque progrès */
+  document.addEventListener("carbone-challenge-passed", function () {
+    setTimeout(syncProgress, 100);
+  });
+})();

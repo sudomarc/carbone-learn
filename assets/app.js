@@ -22,6 +22,7 @@
   }
   function writeProgress(list) {
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+    if (window.CARBONE_DB) window.CARBONE_DB.syncProgress();
   }
 
   // Course page: progress bar + lesson checkmarks
