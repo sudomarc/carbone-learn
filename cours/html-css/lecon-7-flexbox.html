@@ -105,8 +105,21 @@
 
       </div>
       <section class="exercise" aria-labelledby="exercice-7">
-        <h2 id="exercice-7">À toi de jouer</h2>
-        <p>Construis un en-tête avec ton nom à gauche et un menu à droite grâce à space-between, puis une rangée de trois cartes qui passent à la ligne sur petit écran.</p>
+        <h2 id="exercice-7">À toi de jouer, pas à pas</h2>
+        
+<p><strong>Objectif :</strong> un en-tête nom à gauche / menu à droite, et trois cartes qui passent à la ligne.</p>
+<ol>
+<li>Dans ton <code>header</code>, mets deux éléments : ton nom dans un <code>&lt;p class="logo"&gt;</code> et un menu <code>&lt;nav&gt;</code> avec trois liens d’ancre vers tes sections. Donne des <code>id</code> à tes sections pour que les ancres fonctionnent.</li>
+<li>Dans le CSS : <code>header { display: flex; justify-content: space-between; align-items: center; }</code>. Enregistre, recharge. <strong>Tu dois voir</strong> le nom collé à gauche, le menu collé à droite, alignés verticalement.</li>
+<li>Teste les valeurs : remplace <code>space-between</code> par <code>center</code>, recharge, observe. Puis <code>flex-end</code>, recharge. Remets <code>space-between</code>. Tu sais maintenant ce que fait justify-content.</li>
+<li>Crée la rangée de cartes : dans une section, un conteneur <code>&lt;div class="cartes"&gt;</code> avec trois <code>&lt;article class="carte"&gt;</code> contenant chacune un <code>h3</code> et un paragraphe court, par exemple tes trois compétences visées.</li>
+<li>CSS du conteneur : <code>.cartes { display: flex; flex-wrap: wrap; gap: 1rem; }</code> et pour les cartes : <code>.cartes .carte { flex: 1 1 12rem; }</code>.</li>
+<li>Recharge en fenêtre large : <strong>tu dois voir</strong> trois cartes côte à côte, même largeur. Rétrécis lentement la fenêtre : les cartes passent à la ligne une par une, sans jamais déborder. C’est flex-wrap au travail.</li>
+<li>Clique sur chaque lien du menu : la page doit sauter à la bonne section.</li>
+</ol>
+<p><strong>Si ça bloque :</strong> les cartes restent empilées même en large → <code>display: flex</code> est sur les cartes au lieu du conteneur, c’est le parent qui décide. Le menu ne va pas à droite → le header contient plus de deux enfants, ou justify-content est mal orthographié.</p>
+<p><strong>Réussi quand :</strong> en-tête réparti aux deux bouts, trois cartes alignées qui se replient proprement, ancres fonctionnelles.</p>
+
       </section>
       <section class="quiz" aria-labelledby="quiz-7">
         <h2 id="quiz-7">Quiz de fin de leçon</h2>

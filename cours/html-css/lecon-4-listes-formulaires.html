@@ -110,8 +110,23 @@
 
       </div>
       <section class="exercise" aria-labelledby="exercice-4">
-        <h2 id="exercice-4">À toi de jouer</h2>
-        <p>Ajoute à ta page une liste de tes trois matières préférées et un formulaire de contact complet avec étiquettes reliées aux champs.</p>
+        <h2 id="exercice-4">À toi de jouer, pas à pas</h2>
+        
+<p><strong>Objectif :</strong> ajouter une liste et un formulaire de contact complet, étiquettes reliées aux champs.</p>
+<ol>
+<li>Dans ta deuxième section, ajoute une liste de tes trois matières ou sujets préférés : <code>&lt;ul&gt;</code>, puis trois <code>&lt;li&gt;...&lt;/li&gt;</code>, puis <code>&lt;/ul&gt;</code>. Enregistre, recharge : <strong>tu dois voir</strong> trois puces.</li>
+<li>Crée une nouvelle section <code>&lt;h2&gt;Me contacter&lt;/h2&gt;</code>, puis ouvre le formulaire : <code>&lt;form&gt;</code> ... <code>&lt;/form&gt;</code>.</li>
+<li>Premier champ, le nom : écris l’étiquette <code>&lt;label for="nom"&gt;Ton nom&lt;/label&gt;</code> puis le champ <code>&lt;input id="nom" name="nom" type="text" required&gt;</code>. Le <code>for</code> et le <code>id</code> doivent être identiques, c’est ce qui les relie.</li>
+<li>Deuxième champ, le téléphone : <code>&lt;label for="telephone"&gt;Ton téléphone&lt;/label&gt;</code> et <code>&lt;input id="telephone" name="telephone" type="tel" required&gt;</code>.</li>
+<li>Troisième champ, le message : <code>&lt;label for="message"&gt;Ton message&lt;/label&gt;</code> et <code>&lt;textarea id="message" name="message" rows="4"&gt;&lt;/textarea&gt;</code>.</li>
+<li>Termine par le bouton : <code>&lt;button type="submit"&gt;Envoyer&lt;/button&gt;</code>. Enregistre, recharge.</li>
+<li>Test 1, les étiquettes : clique sur le texte « Ton nom ». <strong>Tu dois voir</strong> le curseur entrer tout seul dans le champ : l’étiquette est bien reliée.</li>
+<li>Test 2, la validation : laisse le nom vide et clique sur Envoyer. <strong>Tu dois voir</strong> le navigateur refuser et montrer le champ manquant, grâce à <code>required</code>.</li>
+<li>Test 3, le clavier mobile si tu peux : ouvre la page sur un téléphone et touche le champ téléphone. Le clavier doit proposer les chiffres, grâce à <code>type="tel"</code>.</li>
+</ol>
+<p><strong>Si ça bloque :</strong> cliquer l’étiquette ne fait rien → le <code>for</code> et le <code>id</code> diffèrent, même d’une lettre. Le formulaire « envoie » et recharge la page → c’est normal pour l’instant, il n’est branché à aucun serveur, comme expliqué dans la leçon.</p>
+<p><strong>Réussi quand :</strong> la liste s’affiche, les trois étiquettes activent leurs champs, et l’envoi vide est refusé par le navigateur.</p>
+
       </section>
       <section class="quiz" aria-labelledby="quiz-4">
         <h2 id="quiz-4">Quiz de fin de leçon</h2>

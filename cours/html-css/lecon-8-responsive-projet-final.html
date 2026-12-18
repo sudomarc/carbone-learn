@@ -106,8 +106,22 @@
 
       </div>
       <section class="exercise" aria-labelledby="exercice-8">
-        <h2 id="exercice-8">À toi de jouer</h2>
-        <p>Construis ta page personnelle complète avec les sept éléments du projet final, puis vérifie-la sur une fenêtre étroite et une fenêtre large.</p>
+        <h2 id="exercice-8">À toi de jouer, pas à pas</h2>
+        
+<p><strong>Objectif :</strong> construire ta page personnelle complète et la prouver sur petit et grand écran.</p>
+<ol>
+<li>Pars de ta page actuelle et vérifie les sept éléments du projet final, un par un, en cochant mentalement : 1) en-tête avec ton nom et un menu, 2) section de présentation avec photo et alt, 3) liste de compétences ou matières, 4) trois cartes de projets ou objectifs, 5) formulaire de contact avec étiquettes, 6) pied de page avec ton nom et l’année, 7) styles complets dans styles.css.</li>
+<li>Ajoute ce qui manque, élément par élément, en enregistrant et rechargeant après chacun. Ne fais pas tout d’un coup : un élément, une vérification.</li>
+<li>Ajoute la balise viewport dans le head si elle n’y est pas : <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>. Sans elle, le téléphone affiche la page en miniature.</li>
+<li>Ajoute une media query dans ton CSS : <code>@media (max-width: 640px) { h1 { font-size: 1.8rem; } header { flex-direction: column; gap: 0.5rem; } }</code>.</li>
+<li>Test petit écran : rétrécis la fenêtre du navigateur au maximum, ou ouvre la page sur ton téléphone. Vérifie dans l’ordre : aucun défilement horizontal, le menu reste utilisable, les cartes sont empilées, le formulaire tient dans l’écran, le texte se lit sans zoomer.</li>
+<li>Test grand écran : fenêtre pleine largeur. Le contenu doit rester centré avec une largeur de lecture raisonnable, les cartes côte à côte.</li>
+<li>Corrige ce qui déborde, un problème à la fois, en rechargeant après chaque correction. Note dans <code>notes.txt</code> chaque problème trouvé et sa solution : c’est ton journal de débogage.</li>
+<li>Dernière preuve : montre ta page à quelqu’un, sur ton téléphone, sans expliquer. Si la personne comprend qui tu es et peut te contacter via le formulaire, le projet est réussi.</li>
+</ol>
+<p><strong>Si ça bloque :</strong> défilement horizontal sur mobile → un élément a une largeur fixe trop grande ou une image sans <code>max-width: 100%</code>. Ajoute <code>img { max-width: 100%; height: auto; }</code> et cherche les largeurs en pixels dans ton CSS.</p>
+<p><strong>Réussi quand :</strong> les sept éléments sont là, la page tient sur téléphone et ordinateur, et une autre personne la comprend sans aide.</p>
+
       </section>
       <section class="quiz" aria-labelledby="quiz-8">
         <h2 id="quiz-8">Quiz de fin de leçon</h2>

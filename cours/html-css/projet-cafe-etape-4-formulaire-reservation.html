@@ -137,8 +137,22 @@
 
       </div>
       <section class="exercise" aria-labelledby="exercice-12">
-        <h2 id="exercice-12">À toi de jouer</h2>
-        <p>Ajoute un champ « Terrasse ou intérieur ? » avec un menu déroulant select et deux options, étiquette comprise, puis teste l’envoi avec un champ obligatoire vide.</p>
+        <h2 id="exercice-12">À toi de jouer, pas à pas</h2>
+        
+<p><strong>Objectif :</strong> ajouter un champ « Terrasse ou intérieur ? » et prouver la validation du formulaire.</p>
+<ol>
+<li>Ouvre <code>index.html</code>, repère le formulaire de réservation et observe un champ existant complet : étiquette, puis champ, avec for/id identiques.</li>
+<li>Juste avant le bouton d’envoi, ajoute l’étiquette : <code>&lt;label for="emplacement"&gt;Terrasse ou intérieur ?&lt;/label&gt;</code>.</li>
+<li>Ajoute le menu déroulant : <code>&lt;select id="emplacement" name="emplacement"&gt;</code>, puis deux options <code>&lt;option value="terrasse"&gt;Terrasse&lt;/option&gt;</code> et <code>&lt;option value="interieur"&gt;Intérieur&lt;/option&gt;</code>, puis <code>&lt;/select&gt;</code>.</li>
+<li>Enregistre, recharge. <strong>Tu dois voir</strong> le nouveau champ dans le formulaire, avec une flèche pour ouvrir les choix. Clique l’étiquette : le champ doit réagir, preuve que for/id sont reliés.</li>
+<li>Choisis « Terrasse », puis « Intérieur » : les deux options doivent être sélectionnables.</li>
+<li>Test de validation : vide un champ obligatoire, par exemple le nom, et clique sur le bouton de réservation. <strong>Tu dois voir</strong> le navigateur refuser l’envoi et pointer le champ vide.</li>
+<li>Remplis tout correctement et envoie. La page se recharge : c’est attendu, le formulaire n’est pas encore branché à un serveur, comme expliqué dans l’étape. Note dans <code>notes.txt</code> ce qu’il faudrait pour recevoir vraiment les réservations.</li>
+<li>Vérifie le formulaire en fenêtre étroite : chaque champ doit tenir dans l’écran, étiquette au-dessus du champ, bouton facile à toucher.</li>
+</ol>
+<p><strong>Si ça bloque :</strong> le menu déroulant est vide → les <code>option</code> sont en dehors du <code>select</code>. Le champ n’a pas le style des autres → ajoute <code>select</code> à la règle CSS qui stylise les champs du formulaire.</p>
+<p><strong>Réussi quand :</strong> le champ emplacement fonctionne avec son étiquette, la validation bloque l’envoi incomplet, et le formulaire tient sur mobile.</p>
+
       </section>
       <section class="quiz" aria-labelledby="quiz-12">
         <h2 id="quiz-12">Quiz de fin de leçon</h2>

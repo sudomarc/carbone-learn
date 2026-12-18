@@ -100,8 +100,21 @@
 
       </div>
       <section class="exercise" aria-labelledby="exercice-6">
-        <h2 id="exercice-6">À toi de jouer</h2>
-        <p>Transforme une section de ta page en carte : fond coloré, bordure, padding généreux. Centre ensuite ton main avec max-width et margin auto.</p>
+        <h2 id="exercice-6">À toi de jouer, pas à pas</h2>
+        
+<p><strong>Objectif :</strong> transformer une section en carte et centrer ton contenu.</p>
+<ol>
+<li>Dans <code>index.html</code>, donne une classe à ta première section : <code>&lt;section class="carte"&gt;</code>.</li>
+<li>Dans <code>styles.css</code>, crée la règle <code>.carte { background: #fffaf0; }</code>. Enregistre, recharge : <strong>tu dois voir</strong> le fond de la section changer, collé au texte.</li>
+<li>Ajoute l’air intérieur : <code>padding: 1.5rem;</code> dans la même règle. Recharge : le texte respire, loin des bords. C’est le padding, l’intérieur de la boîte.</li>
+<li>Ajoute la bordure : <code>border: 3px solid #161613;</code>. Recharge : la carte est maintenant délimitée.</li>
+<li>Ajoute l’air extérieur : <code>margin: 1.5rem 0;</code>. Recharge : la carte s’éloigne des éléments au-dessus et en dessous. Compare avec le padding : l’un pousse dedans, l’autre dehors.</li>
+<li>Centre tout le contenu : ajoute la règle <code>main { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }</code>. Recharge, puis élargis et rétrécis la fenêtre du navigateur. <strong>Tu dois voir</strong> le contenu rester centré, avec des marges qui grandissent sur grand écran.</li>
+<li>Expérience : change <code>max-width</code> en <code>30rem</code>, recharge, observe. Remets <code>44rem</code> ensuite. Tu contrôles la largeur de lecture.</li>
+</ol>
+<p><strong>Si ça bloque :</strong> le centrage ne marche pas → il manque <code>max-width</code> (sans limite, margin auto n’a rien à répartir) ou la règle vise <code>.main</code> avec un point alors que main est une balise, sans point.</p>
+<p><strong>Réussi quand :</strong> ta section est une vraie carte avec fond, padding, bordure et margin, et le contenu est centré à toutes les largeurs.</p>
+
       </section>
       <section class="quiz" aria-labelledby="quiz-6">
         <h2 id="quiz-6">Quiz de fin de leçon</h2>

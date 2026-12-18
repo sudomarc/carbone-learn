@@ -101,8 +101,21 @@ p {
 
       </div>
       <section class="exercise" aria-labelledby="exercice-5">
-        <h2 id="exercice-5">À toi de jouer</h2>
-        <p>Crée styles.css, relie-le à ta page, puis donne à ton h1 une couleur, à tes paragraphes un line-height de 1.6, et crée une classe .important appliquée à un seul élément.</p>
+        <h2 id="exercice-5">À toi de jouer, pas à pas</h2>
+        
+<p><strong>Objectif :</strong> créer ta première feuille de style et l’appliquer à ta page.</p>
+<ol>
+<li>Dans l’éditeur, crée un nouveau fichier dans le même dossier que <code>index.html</code>, nommé exactement <code>styles.css</code>.</li>
+<li>Relie-le à ta page : dans le <code>head</code> de <code>index.html</code>, ajoute <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>. Enregistre les deux fichiers.</li>
+<li>Preuve que le lien fonctionne : dans <code>styles.css</code>, écris <code>body { background: #ffd23f; }</code>, enregistre, recharge le navigateur. <strong>Tu dois voir</strong> toute la page devenir jaune. Si rien ne change, le lien est cassé : vérifie le nom du fichier et l’endroit du <code>link</code>.</li>
+<li>Remplace le jaune par un fond doux, par exemple <code>#f4efe3</code>, et ajoute une couleur de texte : <code>color: #161613;</code> dans la même règle.</li>
+<li>Stylise le grand titre : <code>h1 { color: #1e5c3a; }</code>. Enregistre, recharge : le titre devient vert forêt.</li>
+<li>Améliore la lecture : <code>p { line-height: 1.6; }</code>. Compare avant/après en rechargeant : les lignes respirent.</li>
+<li>Crée ta première classe : dans le CSS, <code>.important { background: #ffd23f; padding: 0.2rem 0.4rem; }</code>. Dans le HTML, applique-la à un seul élément, par exemple ton mot en <code>strong</code> : <code>&lt;strong class="important"&gt;</code>. Enregistre les deux fichiers, recharge : <strong>tu dois voir</strong> un seul élément surligné, pas tous.</li>
+</ol>
+<p><strong>Si ça bloque :</strong> aucun style ne s’applique → le fichier s’appelle peut-être <code>styles.css.txt</code>, ou le <code>link</code> est dans le body au lieu du head. Un seul style casse tout → cherche un point-virgule ou une accolade manquante dans la règle juste au-dessus.</p>
+<p><strong>Réussi quand :</strong> fond, titre coloré, paragraphes aérés et un seul élément en classe .important sont visibles.</p>
+
       </section>
       <section class="quiz" aria-labelledby="quiz-5">
         <h2 id="quiz-5">Quiz de fin de leçon</h2>

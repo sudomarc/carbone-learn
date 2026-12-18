@@ -187,3 +187,6 @@ img,svg,video{max-width:100%;height:auto}
   .path li{flex-direction:column}
   .objectives{padding-left:1.1rem}
 }
+.exercise ol{padding-left:1.4rem;display:grid;gap:.7rem}
+.exercise li{line-height:1.65}
+.exercise code{overflow-wrap:anywhere}
