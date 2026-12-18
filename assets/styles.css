@@ -190,3 +190,34 @@ img,svg,video{max-width:100%;height:auto}
 .exercise ol{padding-left:1.4rem;display:grid;gap:.7rem}
 .exercise li{line-height:1.65}
 .exercise code{overflow-wrap:anywhere}
+
+/* Atelier interactif */
+.challenge-picker{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 1.5rem}
+.challenge-chip{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:.88rem;padding:.55rem .8rem;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.challenge-chip.active{background:var(--forest);color:#f4efe3}
+.challenge-chip.done{border-color:var(--forest)}
+.workshop{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
+.workshop-panel{border:3px solid var(--ink);background:var(--card);padding:1.2rem;box-shadow:var(--shadow)}
+.workshop-instructions{grid-row:span 2}
+.workshop-label{font-family:Inter,system-ui,sans-serif;font-weight:800;margin:0 0 .6rem;display:block}
+#code-editor{width:100%;min-height:22rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;line-height:1.55;padding:1rem;border:3px solid var(--ink);background:#161613;color:#f4efe3;resize:vertical;box-sizing:border-box}
+#preview{width:100%;min-height:18rem;border:3px solid var(--ink);background:#fff;box-sizing:border-box}
+.test-list{list-style:none;padding:0;display:grid;gap:.45rem;font-family:Inter,system-ui,sans-serif}
+.test-list li{border:2px solid var(--ink);padding:.55rem .8rem;background:var(--paper)}
+.test-list li.pass{background:#dff2d8;border-color:var(--forest)}
+.test-list li.fail{background:#fbe3e0}
+.workshop-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
+.hint{border-left:6px solid var(--pop);padding:.6rem .9rem;background:var(--paper);font-family:Inter,system-ui,sans-serif}
+.next-challenge{margin-top:1rem}
+@media (max-width:900px){
+  .workshop{grid-template-columns:1fr}
+  .workshop-instructions{grid-row:auto}
+  #code-editor{min-height:16rem}
+  #preview{min-height:14rem}
+}
+@media (max-width:640px){
+  .workshop-panel{padding:1rem;box-shadow:4px 4px 0 var(--ink)}
+  .workshop-actions{display:grid}
+  .workshop-actions .button{text-align:center}
+  .challenge-chip{font-size:.82rem}
+}

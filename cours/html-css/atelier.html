@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier interactif HTML et CSS — CARBONE Learn</title>
+  <meta name="description" content="12 défis interactifs HTML et CSS : écris ton code dans le navigateur, vois le résultat en direct, et fais vérifier tes réponses automatiquement.">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261218-responsive">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231e5c3a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f4efe3' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#defi">Aller au défi</a>
+  <header class="topbar">
+    <a class="brand" href="../../"><span class="mark">C</span><span>CARBONE <strong>Learn</strong></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#catalogue">Cours</a>
+      <a href="./">HTML et CSS</a>
+      <a href="atelier.html" aria-current="page">Atelier interactif</a>
+      <a href="https://carbone-tech.online">Carbone</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+  </header>
+
+  <main>
+    <section class="hero course-hero">
+      <p class="eyebrow">Cours HTML et CSS · Pratique</p>
+      <h1>Atelier interactif</h1>
+      <p class="lede">Comme sur freeCodeCamp : tu écris ton code directement ici, tu vois le résultat en direct, et la machine vérifie tes réponses. 12 défis, du premier titre jusqu’à ta page personnelle complète. Aucune installation nécessaire.</p>
+      <ul class="hero-facts">
+        <li>12 défis</li>
+        <li>Correction automatique</li>
+        <li>Indices progressifs</li>
+        <li>Progression sur ton appareil</li>
+      </ul>
+      <div class="progress-wrap">
+        <p id="atelier-progress-text">0 défi réussi sur 12</p>
+        <div class="progress-bar" role="progressbar" aria-label="Défis réussis"><span id="atelier-progress-bar" style="width:0%"></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="defi" aria-labelledby="defi-title">
+      <div class="challenge-picker" id="challenge-picker" aria-label="Choisir un défi"></div>
+
+      <div class="workshop">
+        <div class="workshop-panel workshop-instructions">
+          <p class="eyebrow" id="challenge-step">Défi 1 sur 12</p>
+          <h2 id="defi-title">Chargement…</h2>
+          <div id="challenge-text"></div>
+          <h3>Tests à réussir</h3>
+          <ul class="test-list" id="test-list"></ul>
+          <p class="quiz-feedback" id="challenge-feedback" role="status"></p>
+          <div class="workshop-actions">
+            <button class="button primary" id="check-btn" type="button">Vérifier mon code</button>
+            <button class="button" id="hint-btn" type="button">Indice</button>
+            <button class="button" id="reset-btn" type="button">Recommencer</button>
+            <button class="button" id="solution-btn" type="button">Voir la solution</button>
+          </div>
+          <div id="hint-box"></div>
+          <button class="button primary next-challenge" id="next-btn" type="button" hidden>Défi suivant →</button>
+        </div>
+
+        <div class="workshop-panel">
+          <label class="workshop-label" for="code-editor">Ton code</label>
+          <textarea id="code-editor" spellcheck="false" aria-label="Éditeur de code"></textarea>
+        </div>
+
+        <div class="workshop-panel">
+          <p class="workshop-label">Aperçu en direct</p>
+          <iframe id="preview" title="Aperçu de ton code" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section callout">
+      <h2>Comment ça marche</h2>
+      <p>Chaque défi te donne un code de départ et une consigne précise. Modifie le code, regarde l’aperçu changer en direct, puis clique « Vérifier mon code ». Les tests deviennent verts un par un. Bloqué ? Demande un indice, ils arrivent du plus léger au plus précis. La solution n’apparaît que si tu la demandes vraiment.</p>
+      <p>Cet atelier complète les leçons : lis d’abord la leçon, puis viens prouver ici que tu sais le faire. <a href="./">Retour au programme du cours</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits, en français.</p>
+    <p><a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+
+  <script src="../../assets/app.js?v=20261218-responsive"></script>
+  <script>
+const CHALLENGES = [
+{
+  id: "titre", lesson: "lecon-1-decouvrir-le-web.html", title: "Ton premier titre",
+  text: "<p>Une page web commence par un grand titre, avec la balise <code>&lt;h1&gt;</code>, et un paragraphe avec <code>&lt;p&gt;</code>.</p><p><strong>Ta mission :</strong> remplace le texte du titre par ton prénom, et écris un paragraphe qui dit ta ville.</p>",
+  starter: "<h1>Écris ton prénom ici</h1>\n<p>Écris ta ville ici.</p>",
+  tests: [
+    ["Il y a un titre h1 avec du texte", d => { const h = d.querySelector("h1"); return !!h && h.textContent.trim().length >= 2 && !/Écris ton prénom/.test(h.textContent); }],
+    ["Il y a un paragraphe avec du texte", d => { const p = d.querySelector("p"); return !!p && p.textContent.trim().length >= 5 && !/Écris ta ville/.test(p.textContent); }]
+  ],
+  hints: ["Clique dans le code, entre <h1> et </h1>, et tape ton prénom à la place du texte.", "Exemple : <h1>Bonjour, je suis Aïcha</h1> puis <p>Je vis à Conakry.</p>"],
+  solution: "<h1>Bonjour, je suis Aïcha</h1>\n<p>Je vis à Conakry, en Guinée.</p>"
+},
+{
+  id: "structure", lesson: "lecon-2-structure-html.html", title: "La structure d’une page",
+  text: "<p>Une vraie page est organisée : un <code>&lt;header&gt;</code> en haut, un <code>&lt;main&gt;</code> au centre, un <code>&lt;footer&gt;</code> en bas.</p><p><strong>Ta mission :</strong> entoure le titre avec un header, le paragraphe avec un main, et ajoute un footer avec ton nom.</p>",
+  starter: "<h1>Ma page</h1>\n<p>Bienvenue sur ma page personnelle.</p>\n<!-- Ajoute header, main et footer -->",
+  tests: [
+    ["Il y a un header qui contient le h1", d => !!d.querySelector("header h1")],
+    ["Il y a un main qui contient un paragraphe", d => !!d.querySelector("main p")],
+    ["Il y a un footer avec du texte", d => { const f = d.querySelector("footer"); return !!f && f.textContent.trim().length >= 3; }]
+  ],
+  hints: ["Écris <header> juste avant <h1> et </header> juste après </h1>.", "Même principe pour main autour du paragraphe, puis <footer><p>Page créée par ton prénom</p></footer> à la fin."],
+  solution: "<header>\n  <h1>Ma page</h1>\n</header>\n<main>\n  <p>Bienvenue sur ma page personnelle.</p>\n</main>\n<footer>\n  <p>Page créée par Aïcha — 2026</p>\n</footer>"
+},
+{
+  id: "lien-image", lesson: "lecon-3-textes-liens-images.html", title: "Un lien et une image",
+  text: "<p>Un lien se crée avec <code>&lt;a href=\"adresse\"&gt;texte&lt;/a&gt;</code>. Une image avec <code>&lt;img src=\"...\" alt=\"description\"&gt;</code> — le <code>alt</code> décrit l’image à ceux qui ne la voient pas.</p><p><strong>Ta mission :</strong> ajoute un lien vers un site que tu aimes, avec un texte descriptif, et une image avec un vrai texte alternatif.</p>",
+  starter: "<h1>Mes liens</h1>\n<!-- Ajoute un lien et une image ici -->",
+  tests: [
+    ["Il y a un lien avec une adresse https", d => { const a = d.querySelector("a[href]"); return !!a && /^https:\/\//.test(a.getAttribute("href")); }],
+    ["Le texte du lien est descriptif (pas « cliquez ici »)", d => { const a = d.querySelector("a"); return !!a && a.textContent.trim().length >= 4 && !/cliquez ici/i.test(a.textContent); }],
+    ["Il y a une image avec un alt descriptif", d => { const i = d.querySelector("img"); return !!i && (i.getAttribute("alt") || "").trim().length >= 10; }]
+  ],
+  hints: ["Exemple de lien : <a href=\"https://developer.mozilla.org/fr/\">la documentation MDN</a>", "Pour l’image, tu peux utiliser cette adresse : https://picsum.photos/400/250 avec un alt comme « Photo d’illustration de ma page »."],
+  solution: "<h1>Mes liens</h1>\n<p>Je m’entraîne avec <a href=\"https://developer.mozilla.org/fr/\">la documentation MDN en français</a>.</p>\n<img src=\"https://picsum.photos/400/250\" alt=\"Photo d’illustration choisie pour ma page personnelle\">"
+},
+{
+  id: "liste", lesson: "lecon-4-listes-formulaires.html", title: "Une liste de tes sujets",
+  text: "<p>Une liste à puces : <code>&lt;ul&gt;</code> contient des <code>&lt;li&gt;</code>, un par élément.</p><p><strong>Ta mission :</strong> crée une liste de trois choses que tu veux apprendre.</p>",
+  starter: "<h2>Ce que je veux apprendre</h2>\n<!-- Crée ta liste ici -->",
+  tests: [
+    ["Il y a une liste ul", d => !!d.querySelector("ul")],
+    ["La liste contient au moins 3 éléments li avec du texte", d => [...d.querySelectorAll("ul li")].filter(li => li.textContent.trim().length >= 2).length >= 3]
+  ],
+  hints: ["Commence par <ul>, puis un <li>...</li> par sujet, puis </ul>.", "Exemple : <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>"],
+  solution: "<h2>Ce que je veux apprendre</h2>\n<ul>\n  <li>Créer des pages HTML</li>\n  <li>Styliser avec CSS</li>\n  <li>Publier un site en ligne</li>\n</ul>"
+},
+{
+  id: "formulaire", lesson: "lecon-4-listes-formulaires.html", title: "Un formulaire qui se valide",
+  text: "<p>Chaque champ a une étiquette <code>&lt;label for=\"nom\"&gt;</code> reliée par le même nom dans <code>id=\"nom\"</code>. L’attribut <code>required</code> rend le champ obligatoire.</p><p><strong>Ta mission :</strong> complète le formulaire : étiquette et champ nom obligatoire, champ téléphone de type tel, bouton d’envoi.</p>",
+  starter: "<form>\n  <!-- Étiquette + champ nom (obligatoire) -->\n  <!-- Étiquette + champ téléphone (type tel) -->\n  <!-- Bouton d’envoi -->\n</form>",
+  tests: [
+    ["Il y a un champ nom obligatoire", d => { const i = d.querySelector("input[required]"); return !!i; }],
+    ["Une étiquette est reliée à un champ (for = id)", d => [...d.querySelectorAll("label[for]")].some(l => d.getElementById(l.getAttribute("for")))],
+    ["Il y a un champ téléphone de type tel", d => !!d.querySelector("input[type='tel']")],
+    ["Il y a un bouton d’envoi", d => !!d.querySelector("button[type='submit'], input[type='submit']")]
+  ],
+  hints: ["Champ nom : <label for=\"nom\">Ton nom</label> <input id=\"nom\" name=\"nom\" type=\"text\" required>", "Téléphone : même principe avec type=\"tel\". Bouton : <button type=\"submit\">Envoyer</button>"],
+  solution: "<form>\n  <label for=\"nom\">Ton nom</label>\n  <input id=\"nom\" name=\"nom\" type=\"text\" required>\n  <label for=\"telephone\">Ton téléphone</label>\n  <input id=\"telephone\" name=\"telephone\" type=\"tel\" required>\n  <button type=\"submit\">Envoyer</button>\n</form>"
+},
+{
+  id: "css-couleurs", lesson: "lecon-5-premiers-styles-css.html", title: "Tes premières couleurs CSS",
+  text: "<p>Le CSS vit dans une balise <code>&lt;style&gt;</code> : un sélecteur, puis des propriétés entre accolades.</p><p><strong>Ta mission :</strong> donne au titre une couleur, et au paragraphe une hauteur de ligne de 1.6 pour bien respirer.</p>",
+  starter: "<style>\n  /* Écris tes règles ici */\n</style>\n<h1>Ma page en couleurs</h1>\n<p>Ce paragraphe doit devenir facile à lire, avec des lignes bien espacées.</p>",
+  tests: [
+    ["Le titre a une couleur personnalisée", (d, w) => { const h = d.querySelector("h1"); return !!h && getComputedStyle(h).color !== "rgb(0, 0, 0)"; }],
+    ["Le paragraphe a un line-height de 1.6", d => { const p = d.querySelector("p"); if (!p) return false; const lh = parseFloat(getComputedStyle(p).lineHeight), fs = parseFloat(getComputedStyle(p).fontSize); return Math.abs(lh / fs - 1.6) < 0.05; }]
+  ],
+  hints: ["Règle du titre : h1 { color: #1e5c3a; }", "Règle du paragraphe : p { line-height: 1.6; }"],
+  solution: "<style>\n  h1 { color: #1e5c3a; }\n  p { line-height: 1.6; }\n</style>\n<h1>Ma page en couleurs</h1>\n<p>Ce paragraphe doit devenir facile à lire, avec des lignes bien espacées.</p>"
+},
+{
+  id: "boite", lesson: "lecon-6-modele-de-boite.html", title: "La carte et le modèle de boîte",
+  text: "<p>Chaque élément est une boîte : contenu, <code>padding</code> (air intérieur), <code>border</code>, <code>margin</code> (air extérieur).</p><p><strong>Ta mission :</strong> transforme la section en carte : fond coloré, padding généreux, bordure visible.</p>",
+  starter: "<style>\n  .carte {\n    /* fond, padding, bordure */\n  }\n</style>\n<section class=\"carte\">\n  <h2>Mon projet</h2>\n  <p>Je construis le site d’un commerce de mon quartier.</p>\n</section>",
+  tests: [
+    ["La carte a un fond coloré", d => { const c = d.querySelector(".carte"); return !!c && getComputedStyle(c).backgroundColor !== "rgba(0, 0, 0, 0)"; }],
+    ["La carte a un padding d’au moins 12px", d => { const c = d.querySelector(".carte"); return !!c && parseFloat(getComputedStyle(c).paddingTop) >= 12; }],
+    ["La carte a une bordure visible", d => { const c = d.querySelector(".carte"); return !!c && parseFloat(getComputedStyle(c).borderTopWidth) >= 1; }]
+  ],
+  hints: ["Dans .carte, ajoute background: #fffaf0;", "Puis padding: 1.5rem; et border: 3px solid #161613;"],
+  solution: "<style>\n  .carte {\n    background: #fffaf0;\n    padding: 1.5rem;\n    border: 3px solid #161613;\n  }\n</style>\n<section class=\"carte\">\n  <h2>Mon projet</h2>\n  <p>Je construis le site d’un commerce de mon quartier.</p>\n</section>"
+},
+{
+  id: "flexbox", lesson: "lecon-7-flexbox.html", title: "Flexbox : nom à gauche, menu à droite",
+  text: "<p><code>display: flex</code> aligne les enfants d’un conteneur. <code>justify-content: space-between</code> les pousse aux deux extrémités.</p><p><strong>Ta mission :</strong> mets le nom du site à gauche et le menu à droite, dans l’en-tête.</p>",
+  starter: "<style>\n  header {\n    /* flex ici */\n  }\n</style>\n<header>\n  <p><strong>Café Baobab</strong></p>\n  <nav>Menu · Horaires · Réserver</nav>\n</header>",
+  tests: [
+    ["L’en-tête est en display flex", d => { const h = d.querySelector("header"); return !!h && getComputedStyle(h).display === "flex"; }],
+    ["Les éléments sont répartis aux extrémités (space-between)", d => { const h = d.querySelector("header"); return !!h && getComputedStyle(h).justifyContent === "space-between"; }]
+  ],
+  hints: ["Dans header, écris display: flex;", "Ajoute justify-content: space-between; et align-items: center;"],
+  solution: "<style>\n  header {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n  }\n</style>\n<header>\n  <p><strong>Café Baobab</strong></p>\n  <nav>Menu · Horaires · Réserver</nav>\n</header>"
+},
+{
+  id: "cartes", lesson: "projet-cafe-etape-2-menu-horaires.html", title: "Le menu du café en cartes",
+  text: "<p>Le menu d’un café, ce sont des cartes alignées qui passent à la ligne quand l’écran rétrécit : <code>flex-wrap: wrap</code>.</p><p><strong>Ta mission :</strong> aligne les trois produits en cartes flexibles, avec un espace entre elles.</p>",
+  starter: "<style>\n  .menu { /* flex + wrap + gap */ }\n  .produit { border: 3px solid #161613; padding: 1rem; /* flex: 1 1 10rem */ }\n</style>\n<div class=\"menu\">\n  <article class=\"produit\"><h3>Café serré</h3><p>10 000 GNF</p></article>\n  <article class=\"produit\"><h3>Jus frais</h3><p>15 000 GNF</p></article>\n  <article class=\"produit\"><h3>Croissant</h3><p>12 000 GNF</p></article>\n</div>",
+  tests: [
+    ["Le menu est en display flex", d => { const m = d.querySelector(".menu"); return !!m && getComputedStyle(m).display === "flex"; }],
+    ["Les cartes passent à la ligne (flex-wrap)", d => { const m = d.querySelector(".menu"); return !!m && getComputedStyle(m).flexWrap === "wrap"; }],
+    ["Il y a un espace entre les cartes (gap)", d => { const m = d.querySelector(".menu"); return !!m && parseFloat(getComputedStyle(m).columnGap) > 0; }]
+  ],
+  hints: ["Dans .menu : display: flex; flex-wrap: wrap; gap: 1rem;", "Dans .produit, ajoute flex: 1 1 10rem; pour des cartes de même largeur."],
+  solution: "<style>\n  .menu { display: flex; flex-wrap: wrap; gap: 1rem; }\n  .produit { border: 3px solid #161613; padding: 1rem; flex: 1 1 10rem; }\n</style>\n<div class=\"menu\">\n  <article class=\"produit\"><h3>Café serré</h3><p>10 000 GNF</p></article>\n  <article class=\"produit\"><h3>Jus frais</h3><p>15 000 GNF</p></article>\n  <article class=\"produit\"><h3>Croissant</h3><p>12 000 GNF</p></article>\n</div>"
+},
+{
+  id: "responsive", lesson: "lecon-8-responsive-projet-final.html", title: "Responsive : le téléphone d’abord",
+  text: "<p>Sur téléphone, une image ne doit jamais dépasser l’écran : <code>max-width: 100%</code>. Et une <code>@media</code> query adapte les styles aux petits écrans.</p><p><strong>Ta mission :</strong> rends l’image fluide et réduis la taille du titre sur les écrans de 640px maximum.</p>",
+  starter: "<style>\n  h1 { font-size: 2.5rem; }\n  /* image fluide + media query */\n</style>\n<h1>Le café de quartier</h1>\n<img src=\"https://picsum.photos/800/400\" alt=\"Photo d’illustration du café\">",
+  tests: [
+    ["L’image est fluide (max-width 100%)", (d, w, code) => /img\s*{[^}]*max-width\s*:\s*100%/.test(code)],
+    ["Il y a une media query pour petits écrans", (d, w, code) => /@media\s*\(\s*max-width\s*:/.test(code)],
+    ["Dans la media query, le titre rétrécit", (d, w, code) => { const m = code.match(/@media[^{]*{([\s\S]*?)}\s*}/); return !!m && /h1\s*{[^}]*font-size/.test(m[1]); }]
+  ],
+  hints: ["Image fluide : img { max-width: 100%; height: auto; }", "Media query : @media (max-width: 640px) { h1 { font-size: 1.8rem; } }"],
+  solution: "<style>\n  h1 { font-size: 2.5rem; }\n  img { max-width: 100%; height: auto; }\n  @media (max-width: 640px) {\n    h1 { font-size: 1.8rem; }\n  }\n</style>\n<h1>Le café de quartier</h1>\n<img src=\"https://picsum.photos/800/400\" alt=\"Photo d’illustration du café\">"
+},
+{
+  id: "reservation", lesson: "projet-cafe-etape-4-formulaire-reservation.html", title: "La réservation complète",
+  text: "<p>Le formulaire du café, champ par champ : nom, téléphone, date, nombre de personnes, emplacement.</p><p><strong>Ta mission :</strong> construis le formulaire complet, chaque champ avec son étiquette reliée.</p>",
+  starter: "<h2>Réserver une table</h2>\n<form>\n  <!-- nom (text, required) -->\n  <!-- téléphone (tel, required) -->\n  <!-- date (date, required) -->\n  <!-- personnes (number, min 1, max 12) -->\n  <!-- emplacement (select : terrasse / intérieur) -->\n  <!-- bouton Réserver -->\n</form>",
+  tests: [
+    ["Champ nom obligatoire avec étiquette reliée", d => { const i = d.querySelector("input[type='text'][required]"); return !!i && !!d.querySelector("label[for='" + i.id + "']"); }],
+    ["Champ téléphone de type tel", d => !!d.querySelector("input[type='tel']")],
+    ["Champ date de type date", d => !!d.querySelector("input[type='date']")],
+    ["Nombre de personnes borné (min et max)", d => { const i = d.querySelector("input[type='number']"); return !!i && i.hasAttribute("min") && i.hasAttribute("max"); }],
+    ["Menu déroulant avec au moins 2 options", d => { const s = d.querySelector("select"); return !!s && s.querySelectorAll("option").length >= 2; }],
+    ["Bouton de réservation", d => !!d.querySelector("button[type='submit'], input[type='submit']")]
+  ],
+  hints: ["Chaque champ suit le même modèle : <label for=\"x\">Texte</label> <input id=\"x\" name=\"x\" type=\"...\">", "Personnes : type=\"number\" min=\"1\" max=\"12\". Emplacement : <select> avec deux <option>."],
+  solution: "<h2>Réserver une table</h2>\n<form>\n  <label for=\"nom\">Ton nom</label>\n  <input id=\"nom\" name=\"nom\" type=\"text\" required>\n  <label for=\"telephone\">Ton téléphone</label>\n  <input id=\"telephone\" name=\"telephone\" type=\"tel\" required>\n  <label for=\"date\">Date</label>\n  <input id=\"date\" name=\"date\" type=\"date\" required>\n  <label for=\"personnes\">Nombre de personnes</label>\n  <input id=\"personnes\" name=\"personnes\" type=\"number\" min=\"1\" max=\"12\" required>\n  <label for=\"emplacement\">Terrasse ou intérieur ?</label>\n  <select id=\"emplacement\" name=\"emplacement\">\n    <option value=\"terrasse\">Terrasse</option>\n    <option value=\"interieur\">Intérieur</option>\n  </select>\n  <button type=\"submit\">Réserver</button>\n</form>"
+},
+{
+  id: "page-finale", lesson: "lecon-8-responsive-projet-final.html", title: "Défi final : ta page personnelle",
+  text: "<p>Tout ce que tu as appris, dans une seule page : structure, titre, image décrite, liste, cartes flex, formulaire, styles et responsive.</p><p><strong>Ta mission :</strong> construis ta page personnelle complète. Les 8 tests doivent passer.</p>",
+  starter: "<style>\n  /* tes styles */\n</style>\n<!-- header avec h1, main avec image + liste + cartes + formulaire, footer -->",
+  tests: [
+    ["Structure complète : header, main, footer", d => !!d.querySelector("header") && !!d.querySelector("main") && !!d.querySelector("footer")],
+    ["Un titre h1 avec ton nom", d => { const h = d.querySelector("h1"); return !!h && h.textContent.trim().length >= 3; }],
+    ["Une image avec un vrai alt", d => { const i = d.querySelector("img"); return !!i && (i.getAttribute("alt") || "").trim().length >= 10; }],
+    ["Une liste d’au moins 3 éléments", d => d.querySelectorAll("li").length >= 3],
+    ["Des cartes ou une rangée en flex", (d, w, code) => /display\s*:\s*flex/.test(code)],
+    ["Un formulaire avec étiquette reliée et champ obligatoire", d => !!d.querySelector("form input[required]") && [...d.querySelectorAll("label[for]")].some(l => d.getElementById(l.getAttribute("for")))],
+    ["Des styles personnalisés (couleur ou fond)", (d, w, code) => /(color|background)\s*:/.test(code)],
+    ["Du responsive (media query ou image fluide)", (d, w, code) => /@media/.test(code) || /max-width\s*:\s*100%/.test(code)]
+  ],
+  hints: ["Reprends les morceaux des défis précédents : structure, puis image, liste, cartes, formulaire.", "Pour les styles, commence par body { font-family: sans-serif; } h1 { color: #1e5c3a; } img { max-width: 100%; }"],
+  solution: "<style>\n  body { font-family: sans-serif; line-height: 1.6; }\n  h1 { color: #1e5c3a; }\n  img { max-width: 100%; height: auto; }\n  .cartes { display: flex; flex-wrap: wrap; gap: 1rem; }\n  .carte { border: 3px solid #161613; padding: 1rem; flex: 1 1 10rem; }\n  @media (max-width: 640px) { h1 { font-size: 1.8rem; } }\n</style>\n<header><h1>Bonjour, je suis Aïcha</h1></header>\n<main>\n  <img src=\"https://picsum.photos/600/300\" alt=\"Photo d’illustration de ma page personnelle\">\n  <h2>Ce que j’apprends</h2>\n  <ul><li>HTML</li><li>CSS</li><li>Publier un site</li></ul>\n  <div class=\"cartes\">\n    <article class=\"carte\"><h3>Projet 1</h3><p>Le site d’un café.</p></article>\n    <article class=\"carte\"><h3>Projet 2</h3><p>Ma page personnelle.</p></article>\n  </div>\n  <form>\n    <label for=\"nom\">Ton nom</label>\n    <input id=\"nom\" name=\"nom\" type=\"text\" required>\n    <button type=\"submit\">Me contacter</button>\n  </form>\n</main>\n<footer><p>Page créée par Aïcha — 2026</p></footer>"
+}
+];
+
+const editor = document.getElementById("code-editor");
+const preview = document.getElementById("preview");
+const picker = document.getElementById("challenge-picker");
+let current = 0;
+let hintIndex = 0;
+const KEY = "carbone-learn-atelier";
+let done = [];
+try { done = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { done = []; }
+
+function saveDone() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+
+function renderPicker() {
+  picker.innerHTML = "";
+  CHALLENGES.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "challenge-chip" + (i === current ? " active" : "") + (done.includes(c.id) ? " done" : "");
+    b.textContent = (done.includes(c.id) ? "✓ " : "") + (i + 1) + ". " + c.title;
+    b.addEventListener("click", () => loadChallenge(i));
+    picker.appendChild(b);
+  });
+  document.getElementById("atelier-progress-text").textContent = done.length + " défi" + (done.length > 1 ? "s" : "") + " réussi" + (done.length > 1 ? "s" : "") + " sur " + CHALLENGES.length;
+  document.getElementById("atelier-progress-bar").style.width = (done.length / CHALLENGES.length * 100) + "%";
+}
+
+function updatePreview() {
+  preview.srcdoc = "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:system-ui,sans-serif;padding:1rem;color:#161613}</style></head><body>" + editor.value + "</body></html>";
+}
+
+function loadChallenge(i) {
+  current = i;
+  hintIndex = 0;
+  const c = CHALLENGES[i];
+  document.getElementById("challenge-step").textContent = "Défi " + (i + 1) + " sur " + CHALLENGES.length;
+  document.getElementById("defi-title").textContent = c.title;
+  document.getElementById("challenge-text").innerHTML = c.text + "<p><a href=\"" + c.lesson + "\">Relire la leçon correspondante</a></p>";
+  editor.value = c.starter;
+  document.getElementById("hint-box").innerHTML = "";
+  document.getElementById("challenge-feedback").textContent = "";
+  document.getElementById("next-btn").hidden = true;
+  const list = document.getElementById("test-list");
+  list.innerHTML = "";
+  c.tests.forEach(t => {
+    const li = document.createElement("li");
+    li.textContent = t[0];
+    list.appendChild(li);
+  });
+  renderPicker();
+  updatePreview();
+}
+
+document.getElementById("check-btn").addEventListener("click", () => {
+  updatePreview();
+  setTimeout(runTests, 400);
+});
+
+function runTests() {
+  const c = CHALLENGES[current];
+  const doc = preview.contentDocument;
+  const items = document.querySelectorAll("#test-list li");
+  let passed = 0;
+  c.tests.forEach((t, i) => {
+    let ok = false;
+    try { ok = !!t[1](doc, preview.contentWindow, editor.value); } catch (e) { ok = false; }
+    items[i].className = ok ? "pass" : "fail";
+    items[i].textContent = (ok ? "✓ " : "✗ ") + t[0];
+    if (ok) passed++;
+  });
+  const fb = document.getElementById("challenge-feedback");
+  if (passed === c.tests.length) {
+    fb.textContent = "Bravo ! Tous les tests passent. Défi réussi.";
+    if (!done.includes(c.id)) { done.push(c.id); saveDone(); }
+    renderPicker();
+    if (current < CHALLENGES.length - 1) document.getElementById("next-btn").hidden = false;
+    else fb.textContent = "Bravo ! Tu as terminé les 12 défis de l’atelier. Ta page personnelle est prête à montrer.";
+  } else {
+    fb.textContent = passed + " test" + (passed > 1 ? "s" : "") + " sur " + c.tests.length + " réussi" + (passed > 1 ? "s" : "") + ". Regarde les tests en rouge, corrige, puis revérifie. Un indice peut t’aider.";
+  }
+}
+
+document.getElementById("hint-btn").addEventListener("click", () => {
+  const c = CHALLENGES[current];
+  const box = document.getElementById("hint-box");
+  if (hintIndex < c.hints.length) {
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = "Indice " + (hintIndex + 1) + " : " + c.hints[hintIndex];
+    box.appendChild(p);
+    hintIndex++;
+  } else {
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = "Tu as tous les indices. Relis la leçon, ou regarde la solution puis réécris-la toi-même sans copier.";
+    box.appendChild(p);
+  }
+});
+
+document.getElementById("reset-btn").addEventListener("click", () => loadChallenge(current));
+
+document.getElementById("solution-btn").addEventListener("click", () => {
+  if (confirm("Voir la solution ? Essaie d’abord avec les indices, tu apprendras plus.")) {
+    editor.value = CHALLENGES[current].solution;
+    updatePreview();
+    document.getElementById("challenge-feedback").textContent = "Voici une solution possible. Lis-la, comprends chaque ligne, puis clique Recommencer et réécris-la toi-même.";
+  }
+});
+
+document.getElementById("next-btn").addEventListener("click", () => {
+  if (current < CHALLENGES.length - 1) {
+    loadChallenge(current + 1);
+    document.getElementById("defi").scrollIntoView({ behavior: "smooth" });
+  }
+});
+
+let timer = null;
+editor.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(updatePreview, 300); });
+editor.addEventListener("keydown", e => {
+  if (e.key === "Tab") {
+    e.preventDefault();
+    const s = editor.selectionStart;
+    editor.setRangeText("  ", s, editor.selectionEnd, "end");
+    updatePreview();
+  }
+});
+
+const startId = location.hash.replace("#", "");
+const startIndex = CHALLENGES.findIndex(c => c.id === startId);
+loadChallenge(startIndex >= 0 ? startIndex : 0);
+  </script>
+</body>
+</html>
