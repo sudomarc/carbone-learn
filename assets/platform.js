@@ -134,6 +134,39 @@
       });
     }
 
+
+    /* Lecteur de leçon : barre fixe étape x/13, sommaire, taille du texte */
+    var article = document.querySelector("article.lesson[data-lesson]");
+    if (article) {
+      var slugNow = article.getAttribute("data-lesson");
+      var idx = STEPS.map(function (x) { return x[0]; }).indexOf(slugNow);
+      var bar = document.createElement("div");
+      bar.className = "lesson-bar";
+      var sommaire = STEPS.map(function (st, i) {
+        var isDone = done().indexOf(st[0]) !== -1;
+        return '<li><a href="' + st[0] + '.html">' + (isDone ? "✓ " : "") + st[1] + "</a></li>";
+      }).join("");
+      bar.innerHTML = "<span><strong>Étape " + (idx + 1) + " / " + STEPS.length + "</strong></span>" +
+        '<details class="sommaire"><summary>Sommaire du cours</summary><ol>' + sommaire + "</ol></details>" +
+        '<span class="text-size"><button type="button" id="text-minus" aria-label="Texte plus petit">A-</button>' +
+        '<button type="button" id="text-plus" aria-label="Texte plus grand">A+</button></span>' +
+        '<span id="offline-badge">' + (navigator.onLine ? "" : "📴 Hors-ligne : le cours reste disponible") + "</span>";
+      article.insertBefore(bar, article.firstChild);
+      var size = read("carbone-learn-text-size", 100);
+      function applySize() { document.documentElement.style.fontSize = size + "%"; write("carbone-learn-text-size", size); }
+      applySize();
+      bar.querySelector("#text-minus").addEventListener("click", function () { size = Math.max(90, size - 10); applySize(); });
+      bar.querySelector("#text-plus").addEventListener("click", function () { size = Math.min(140, size + 10); applySize(); });
+      window.addEventListener("offline", function () {
+        var b = document.getElementById("offline-badge");
+        if (b) b.textContent = "📴 Hors-ligne : le cours reste disponible";
+      });
+      window.addEventListener("online", function () {
+        var b = document.getElementById("offline-badge");
+        if (b) b.textContent = "";
+      });
+    }
+
     /* Note personnelle + favori sur chaque leçon */
     var lessonMain = document.querySelector("article.lesson[data-lesson]");
     if (lessonMain) {

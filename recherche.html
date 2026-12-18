@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rechercher dans les leçons — CARBONE Learn</title>
+  <meta name="description" content="Aide CARBONE Learn : gratuit, compte, progression perdue, hors-ligne, attestation, débuter sans ordinateur.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=20261218-tests">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="mark">C</span><span>CARBONE <strong>Learn</strong></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="./#cours">Cours</a>
+      <a href="tableau-de-bord.html">Mon apprentissage</a>
+      <a href="compte.html">Mon compte</a>
+      <a href="aide.html">Aide</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero"><p class="eyebrow">Recherche</p><h1>Rechercher dans les leçons</h1>
+    <p class="lede">Tape un mot : couleur, menu, formulaire, téléphone… On te montre l’étape qui l’explique. Ça marche aussi hors-ligne.</p></section>
+    <section class="section">
+      <p><label for="lesson-search"><strong>Que cherches-tu ?</strong></label><br>
+      <input id="lesson-search" type="search" placeholder="Exemple : couleur" style="width:100%;padding:.8rem"></p>
+      <ul id="lesson-results"></ul>
+      <p id="lesson-empty" hidden>Rien trouvé avec ce mot. Essaie « css », « formulaire » ou regarde le <a href="glossaire.html">glossaire</a>.</p>
+    </section>
+
+  </main>
+  <footer><p><strong>CARBONE Learn</strong> — cours en ligne gratuits, en français.</p>
+  <p><a href="a-propos.html">Qui fait CARBONE ?</a> · <a href="aide.html">Aide</a> · <a href="glossaire.html">Glossaire</a></p></footer>
+  <script src="assets/db.js?v=20261218-compte" defer></script>
+  <script src="assets/platform.js?v=20261218-plateforme" defer></script>
+  <script src="assets/app.js?v=20261218-interactif" defer></script>
+  <script>
+  var INDEX = [
+    ["Leçon 0 · Préparer ton espace de travail","lecon-0-preparer-ton-espace-de-travail","ordinateur fichier dossier navigateur vscode installer débutant jamais touché"],
+    ["Leçon 1 · Découvrir le web","lecon-1-decouvrir-le-web","web navigateur serveur site page outils"],
+    ["Leçon 2 · Structure HTML","lecon-2-structure-html","html balise structure head body titre paragraphe"],
+    ["Leçon 3 · Textes, liens et images","lecon-3-textes-liens-images","lien href image img alt texte gras italique"],
+    ["Leçon 4 · Listes, tableaux et formulaires","lecon-4-listes-formulaires","liste ul ol tableau formulaire champ input required"],
+    ["Leçon 5 · Premiers styles CSS","lecon-5-premiers-styles-css","css couleur police style sélecteur fond"],
+    ["Leçon 6 · Modèle de boîte","lecon-6-modele-de-boite","boîte padding margin bordure espace taille"],
+    ["Leçon 7 · Flexbox","lecon-7-flexbox","flexbox aligner menu ligne colonne gap wrap"],
+    ["Leçon 8 · Responsive et page personnelle","lecon-8-responsive-projet-final","responsive téléphone mobile media query publier page personnelle"],
+    ["Projet café · Structure","projet-cafe-etape-1-structure","café projet structure navigation ancres"],
+    ["Projet café · Menu et horaires","projet-cafe-etape-2-menu-horaires","café menu cartes prix horaires tableau"],
+    ["Projet café · Style","projet-cafe-etape-3-style-css","café style css couleurs flexbox cartes"],
+    ["Projet café · Réservation","projet-cafe-etape-4-formulaire-reservation","café réservation formulaire téléphone date validation"]
+  ];
+  document.addEventListener("DOMContentLoaded", function () {
+    var input = document.getElementById("lesson-search"), list = document.getElementById("lesson-results");
+    function render(q) {
+      var items = INDEX.filter(function (x) { return !q || (x[0] + " " + x[2]).toLowerCase().indexOf(q) !== -1; });
+      list.innerHTML = items.map(function (x) {
+        return '<li><a href="cours/html-css/' + x[1] + '.html">' + x[0] + "</a></li>";
+      }).join("");
+      document.getElementById("lesson-empty").hidden = items.length !== 0;
+    }
+    render("");
+    input.addEventListener("input", function () { render(input.value.trim().toLowerCase()); });
+  });
+  </script>
+</body>
+</html>

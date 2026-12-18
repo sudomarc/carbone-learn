@@ -253,3 +253,10 @@ html[data-theme="dark"] .challenge-feedback.found{color:#8fd694}
 .note-box textarea{font:inherit;padding:.7rem;border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-sizing:border-box}
 .attestation-card{border:6px double var(--ink);padding:2rem}
 @media print{.topbar,footer,.button{display:none!important}}
+.lesson-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;background:var(--paper);border:3px solid var(--ink);padding:.5rem .7rem;margin-bottom:1rem}
+.sommaire{position:relative}
+.sommaire summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.sommaire ol{position:absolute;right:0;top:100%;background:var(--paper);border:3px solid var(--ink);padding:.8rem 1.4rem;min-width:260px;max-height:60vh;overflow:auto;z-index:30}
+.text-size button{min-width:44px;min-height:44px;font-weight:800;border:3px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+:focus-visible{outline:4px solid #b8e56a;outline-offset:2px}
+button,a{min-height:44px}
