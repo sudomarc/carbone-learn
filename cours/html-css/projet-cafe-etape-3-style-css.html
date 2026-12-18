@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Étape 3 · Étape 3 · Le style du café en CSS — CARBONE Learn</title>
+  <meta name="description" content="Cours HTML et CSS, étape 3 : Étape 3 · Le style du café en CSS. Cours en ligne gratuit en français, avec exercice et quiz.">
+  <link rel="canonical" href="https://learn.carbone-tech.online/cours/html-css/projet-cafe-etape-3-style-css.html">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="CARBONE Learn, accueil">
+      <span class="mark" aria-hidden="true">C</span>
+      <span>CARBONE <strong>Learn</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#cours">Cours</a>
+      <a href="https://carbone-tech.online/">Studio</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="lesson" data-lesson="projet-cafe-etape-3-style-css">
+      <p class="eyebrow"><a href="./">HTML et CSS</a> · Projet guidé · Le site d’un café</p>
+      <h1>Étape 3 · Étape 3 · Le style du café en CSS</h1>
+      <p class="meta">≈ 30 min · exercice et quiz inclus</p>
+      <div class="objectives-box">
+        <h2>Dans cette leçon, tu vas apprendre à :</h2>
+        <ul><li>Créer la feuille de style et l’identité visuelle du café</li><li>Aligner l’en-tête et les cartes avec Flexbox</li><li>Styliser le tableau des horaires</li></ul>
+      </div>
+      <div class="lesson-body">
+
+<p>Crée maintenant le fichier <code>styles.css</code> dans le même dossier. On y va bloc par bloc : après chaque bloc, enregistre et recharge pour voir l’effet.</p>
+<h2>1. La base</h2>
+<pre><code>* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4efe3;
+  color: #161613;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}</code></pre>
+<h2>2. L’en-tête</h2>
+<pre><code>.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  background: #1e5c3a;
+  color: #f4efe3;
+}
+
+.logo { font-size: 1.4rem; font-weight: bold; margin: 0; }
+
+.menu-nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.menu-nav a { color: inherit; text-decoration: none; font-weight: bold; }
+.menu-nav a:hover { text-decoration: underline; }</code></pre>
+<p><code>space-between</code> pousse le logo à gauche et le menu à droite, comme dans la leçon Flexbox.</p>
+<h2>3. L’accueil et le bouton</h2>
+<pre><code>.accueil { padding: 3rem 0 2rem; }
+.accueil h1 { font-size: 2.4rem; line-height: 1.15; max-width: 22ch; }
+
+.bouton {
+  display: inline-block;
+  background: #ffd23f;
+  color: #161613;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 0.8rem 1.4rem;
+  border: 3px solid #161613;
+}</code></pre>
+<h2>4. Les cartes du menu et le tableau</h2>
+<pre><code>.cartes { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.carte {
+  flex: 1 1 14rem;
+  background: #fffaf0;
+  border: 3px solid #161613;
+  padding: 1.2rem;
+}
+
+.prix { font-weight: bold; color: #1e5c3a; font-size: 1.15rem; }
+
+table { border-collapse: collapse; width: 100%; background: #fffaf0; }
+th, td { border: 2px solid #161613; padding: 0.6rem 0.9rem; text-align: left; }
+th { background: #1e5c3a; color: #f4efe3; }
+
+footer { padding: 1.5rem 1rem; text-align: center; }</code></pre>
+<p>Recharge : le site a maintenant une identité — vert forêt, papier chaud, jaune en accent. Réduis la fenêtre : les cartes passent à la ligne toutes seules grâce à <code>flex-wrap</code>.</p>
+
+      </div>
+      <section class="exercise" aria-labelledby="exercice-10">
+        <h2 id="exercice-10">À toi de jouer</h2>
+        <p>Change la couleur principale du café (en-tête et en-têtes de tableau) et la couleur du bouton, en gardant un contraste lisible.</p>
+      </section>
+      <section class="quiz" aria-labelledby="quiz-10">
+        <h2 id="quiz-10">Quiz de fin de leçon</h2>
+        <p>Dans .carte, que fait flex: 1 1 14rem ?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option" data-correct="true">La carte vise 14rem, grandit pour remplir la ligne et passe à la ligne si besoin</button><button type="button" class="quiz-option" data-correct="false">La carte fait toujours exactement 14rem</button><button type="button" class="quiz-option" data-correct="false">La carte devient invisible sous 14rem</button></div>
+        <p class="quiz-feedback" aria-live="polite" data-why="Base de 14rem, croissance autorisée, retour à la ligne grâce à flex-wrap sur le parent."></p>
+      </section>
+      <p class="done-row">
+        <button type="button" class="button done-button" data-done="projet-cafe-etape-3-style-css">Marquer cette leçon comme terminée</button>
+      </p>
+      <nav class="lesson-nav" aria-label="Navigation entre leçons">
+        <a class="button" href="projet-cafe-etape-2-menu-horaires.html">← Étape précédente</a>
+        <a class="button primary" href="projet-cafe-etape-4-formulaire-reservation.html">Étape suivante →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
+    <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

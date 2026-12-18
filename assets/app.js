@@ -38,7 +38,7 @@
     var label = document.getElementById("progress-label");
     var bar = document.getElementById("progress-bar");
     var fill = document.getElementById("progress-fill");
-    if (label) label.textContent = "Ta progression : " + count + (count > 1 ? " leçons terminées" : " leçon terminée") + " sur " + rows.length;
+    if (label) label.textContent = "Ta progression : " + count + (count > 1 ? " étapes terminées" : " étape terminée") + " sur " + rows.length;
     if (bar) bar.setAttribute("aria-valuenow", String(count));
     if (fill) fill.style.width = (count / rows.length * 100) + "%";
   }

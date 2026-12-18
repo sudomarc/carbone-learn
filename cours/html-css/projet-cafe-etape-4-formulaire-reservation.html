@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Étape 4 · Étape 4 · Le formulaire de réservation, pas à pas — CARBONE Learn</title>
+  <meta name="description" content="Cours HTML et CSS, étape 4 : Étape 4 · Le formulaire de réservation, pas à pas. Cours en ligne gratuit en français, avec exercice et quiz.">
+  <link rel="canonical" href="https://learn.carbone-tech.online/cours/html-css/projet-cafe-etape-4-formulaire-reservation.html">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="CARBONE Learn, accueil">
+      <span class="mark" aria-hidden="true">C</span>
+      <span>CARBONE <strong>Learn</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#cours">Cours</a>
+      <a href="https://carbone-tech.online/">Studio</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="lesson" data-lesson="projet-cafe-etape-4-formulaire-reservation">
+      <p class="eyebrow"><a href="./">HTML et CSS</a> · Projet guidé · Le site d’un café</p>
+      <h1>Étape 4 · Étape 4 · Le formulaire de réservation, pas à pas</h1>
+      <p class="meta">≈ 30 min · exercice et quiz inclus</p>
+      <div class="objectives-box">
+        <h2>Dans cette leçon, tu vas apprendre à :</h2>
+        <ul><li>Construire un formulaire de réservation complet, champ par champ</li><li>Utiliser les bons types de champs : date, heure, nombre, téléphone</li><li>Styliser le formulaire et vérifier le site sur téléphone</li></ul>
+      </div>
+      <div class="lesson-body">
+
+<p>Dernière étape : le formulaire de réservation. On le construit champ par champ, comme un vrai site de commerce. Ajoute cette section dans le <code>&lt;main&gt;</code>, après les horaires.</p>
+<h2>1. Le squelette du formulaire</h2>
+<pre><code>&lt;section id=&quot;reservation&quot;&gt;
+  &lt;h2&gt;Réserver une table&lt;/h2&gt;
+  &lt;form class=&quot;formulaire&quot;&gt;
+    &lt;!-- les champs vont ici --&gt;
+    &lt;button type=&quot;submit&quot;&gt;Envoyer ma réservation&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;</code></pre>
+<h2>2. Nom et téléphone</h2>
+<p>Chaque champ a son étiquette reliée par <code>for</code> et <code>id</code>, comme dans la leçon 4. Le type <code>tel</code> affiche le clavier téléphonique sur mobile :</p>
+<pre><code>&lt;label for=&quot;nom&quot;&gt;Ton nom&lt;/label&gt;
+&lt;input id=&quot;nom&quot; name=&quot;nom&quot; type=&quot;text&quot; required&gt;
+
+&lt;label for=&quot;telephone&quot;&gt;Ton numéro de téléphone&lt;/label&gt;
+&lt;input id=&quot;telephone&quot; name=&quot;telephone&quot; type=&quot;tel&quot; required&gt;</code></pre>
+<h2>3. Date, heure et nombre de personnes</h2>
+<p>Les types spécialisés donnent gratuitement des sélecteurs adaptés dans le navigateur :</p>
+<pre><code>&lt;label for=&quot;date&quot;&gt;Jour de la réservation&lt;/label&gt;
+&lt;input id=&quot;date&quot; name=&quot;date&quot; type=&quot;date&quot; required&gt;
+
+&lt;label for=&quot;heure&quot;&gt;Heure d’arrivée&lt;/label&gt;
+&lt;input id=&quot;heure&quot; name=&quot;heure&quot; type=&quot;time&quot; required&gt;
+
+&lt;label for=&quot;personnes&quot;&gt;Nombre de personnes&lt;/label&gt;
+&lt;input id=&quot;personnes&quot; name=&quot;personnes&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;12&quot; value=&quot;2&quot; required&gt;
+
+&lt;label for=&quot;message&quot;&gt;Un message pour nous ? (optionnel)&lt;/label&gt;
+&lt;textarea id=&quot;message&quot; name=&quot;message&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;</code></pre>
+<p><code>min</code> et <code>max</code> bornent le nombre de personnes, <code>required</code> empêche d’envoyer un formulaire incomplet. Essaie d’envoyer sans remplir : le navigateur bloque et montre le champ manquant. C’est de la validation gratuite, sans JavaScript.</p>
+<h2>4. Le style du formulaire</h2>
+<p>Ajoute à la fin de <code>styles.css</code> :</p>
+<pre><code>.formulaire {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 32rem;
+  background: #fffaf0;
+  border: 3px solid #161613;
+  padding: 1.5rem;
+}
+
+.formulaire label { font-weight: bold; margin-top: 0.6rem; }
+
+.formulaire input,
+.formulaire textarea {
+  font: inherit;
+  padding: 0.7rem;
+  border: 2px solid #161613;
+  background: #ffffff;
+}
+
+.formulaire button {
+  font: inherit;
+  font-weight: bold;
+  margin-top: 1rem;
+  padding: 0.9rem;
+  background: #1e5c3a;
+  color: #f4efe3;
+  border: 3px solid #161613;
+  cursor: pointer;
+}</code></pre>
+<h2>5. Vérification finale</h2>
+<p>Réduis la fenêtre à la largeur d’un téléphone : le menu passe à la ligne, les cartes s’empilent, le formulaire reste lisible. Clique chaque lien de navigation. Ton site de café est complet.</p>
+<p>Une limite honnête : pour l’instant, le formulaire n’envoie les réservations nulle part. Pour recevoir de vraies demandes, il faudra brancher un service de formulaires ou un petit serveur — ce sera l’objet d’un prochain cours. En attendant, tu sais construire la partie visible, proprement.</p>
+
+      </div>
+      <section class="exercise" aria-labelledby="exercice-11">
+        <h2 id="exercice-11">À toi de jouer</h2>
+        <p>Ajoute un champ « Terrasse ou intérieur ? » avec un menu déroulant select et deux options, étiquette comprise, puis teste l’envoi avec un champ obligatoire vide.</p>
+      </section>
+      <section class="quiz" aria-labelledby="quiz-11">
+        <h2 id="quiz-11">Quiz de fin de leçon</h2>
+        <p>Que se passe-t-il si on envoie le formulaire avec un champ required vide ?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option" data-correct="true">Le navigateur bloque l’envoi et signale le champ</button><button type="button" class="quiz-option" data-correct="false">La réservation part quand même</button><button type="button" class="quiz-option" data-correct="false">La page se ferme</button></div>
+        <p class="quiz-feedback" aria-live="polite" data-why="required fait partie de la validation native du navigateur : envoi bloqué, champ signalé, aucun code à écrire."></p>
+      </section>
+      <p class="done-row">
+        <button type="button" class="button done-button" data-done="projet-cafe-etape-4-formulaire-reservation">Marquer cette leçon comme terminée</button>
+      </p>
+      <nav class="lesson-nav" aria-label="Navigation entre leçons">
+        <a class="button" href="projet-cafe-etape-3-style-css.html">← Étape précédente</a>
+        <a class="button primary" href="./">Retour au programme</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
+    <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

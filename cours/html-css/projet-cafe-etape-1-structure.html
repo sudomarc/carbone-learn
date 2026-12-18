@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Étape 1 · Étape 1 · La structure du site du café — CARBONE Learn</title>
+  <meta name="description" content="Cours HTML et CSS, étape 1 : Étape 1 · La structure du site du café. Cours en ligne gratuit en français, avec exercice et quiz.">
+  <link rel="canonical" href="https://learn.carbone-tech.online/cours/html-css/projet-cafe-etape-1-structure.html">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="CARBONE Learn, accueil">
+      <span class="mark" aria-hidden="true">C</span>
+      <span>CARBONE <strong>Learn</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#cours">Cours</a>
+      <a href="https://carbone-tech.online/">Studio</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="lesson" data-lesson="projet-cafe-etape-1-structure">
+      <p class="eyebrow"><a href="./">HTML et CSS</a> · Projet guidé · Le site d’un café</p>
+      <h1>Étape 1 · Étape 1 · La structure du site du café</h1>
+      <p class="meta">≈ 25 min · exercice et quiz inclus</p>
+      <div class="objectives-box">
+        <h2>Dans cette leçon, tu vas apprendre à :</h2>
+        <ul><li>Créer le dossier et la page du Café Baobab</li><li>Poser l’en-tête, le menu de navigation et la section d’accueil</li><li>Vérifier le résultat dans le navigateur</li></ul>
+      </div>
+      <div class="lesson-body">
+
+<p>On construit ensemble, pas à pas, le site d’un café fictif : le <strong>Café Baobab</strong>, à Conakry. À la fin des quatre étapes, tu auras un vrai site complet : accueil, menu avec prix, horaires et formulaire de réservation. Suis chaque étape dans l’ordre, tape le code toi-même, et recharge la page après chaque bloc.</p>
+<h2>1. Prépare le dossier</h2>
+<p>Crée un dossier <code>cafe-baobab</code>, puis dedans un fichier <code>index.html</code>. C’est lui que le navigateur ouvrira en premier.</p>
+<h2>2. Écris le squelette</h2>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Café Baobab — Conakry&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>On relie déjà <code>styles.css</code>, même s’il n’existe pas encore : on le créera à l’étape 3. Le titre de l’onglet contient le nom et la ville, comme le ferait un vrai commerce.</p>
+<h2>3. Ajoute l’en-tête et la navigation</h2>
+<p>Dans le <code>&lt;body&gt;</code>, écris l’en-tête. Les liens pointent vers des sections de la même page grâce aux ancres (<code>#menu</code>, <code>#horaires</code>…) :</p>
+<pre><code>&lt;header class=&quot;entete&quot;&gt;
+  &lt;p class=&quot;logo&quot;&gt;Café Baobab&lt;/p&gt;
+  &lt;nav class=&quot;menu-nav&quot;&gt;
+    &lt;a href=&quot;#accueil&quot;&gt;Accueil&lt;/a&gt;
+    &lt;a href=&quot;#menu&quot;&gt;Menu&lt;/a&gt;
+    &lt;a href=&quot;#horaires&quot;&gt;Horaires&lt;/a&gt;
+    &lt;a href=&quot;#reservation&quot;&gt;Réserver&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+<h2>4. Ajoute la section d’accueil</h2>
+<pre><code>&lt;main&gt;
+  &lt;section id=&quot;accueil&quot; class=&quot;accueil&quot;&gt;
+    &lt;h1&gt;Le café de quartier, le goût de Conakry.&lt;/h1&gt;
+    &lt;p&gt;Café, jus frais et pâtisseries maison, tous les jours dès 7 h.
+       Installe-toi, on s’occupe du reste.&lt;/p&gt;
+    &lt;a class=&quot;bouton&quot; href=&quot;#reservation&quot;&gt;Réserver une table&lt;/a&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+  &lt;p&gt;Café Baobab — Kaloum, Conakry · Exemple fictif du cours CARBONE Learn&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+<p>Enregistre et ouvre la page. Elle est moche, c’est normal : aucun style pour l’instant. Mais la structure est là, et le bouton « Réserver une table » pointe déjà vers la future section réservation.</p>
+
+      </div>
+      <section class="exercise" aria-labelledby="exercice-8">
+        <h2 id="exercice-8">À toi de jouer</h2>
+        <p>Change le nom du café, le slogan et le quartier par les tiens. Vérifie que le titre de l’onglet suit aussi.</p>
+      </section>
+      <section class="quiz" aria-labelledby="quiz-8">
+        <h2 id="quiz-8">Quiz de fin de leçon</h2>
+        <p>À quoi sert href="#menu" dans la navigation ?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option" data-correct="false">À ouvrir un autre site</button><button type="button" class="quiz-option" data-correct="true">À descendre jusqu’à la section dont l’id est menu</button><button type="button" class="quiz-option" data-correct="false">À envoyer un e-mail</button></div>
+        <p class="quiz-feedback" aria-live="polite" data-why="Une ancre #menu fait défiler la page jusqu’à l’élément qui porte id=&quot;menu&quot;."></p>
+      </section>
+      <p class="done-row">
+        <button type="button" class="button done-button" data-done="projet-cafe-etape-1-structure">Marquer cette leçon comme terminée</button>
+      </p>
+      <nav class="lesson-nav" aria-label="Navigation entre leçons">
+        <a class="button" href="lecon-8-responsive-projet-final.html">← Étape précédente</a>
+        <a class="button primary" href="projet-cafe-etape-2-menu-horaires.html">Étape suivante →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
+    <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

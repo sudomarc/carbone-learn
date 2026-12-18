@@ -7,7 +7,7 @@ Chaque cours est complet avant publication : programme, leçons, exercices, quiz
 
 ## Cours publiés
 
-- HTML et CSS : créer tes premières pages web (`cours/html-css/`, 8 leçons)
+- HTML et CSS : créer tes premières pages web (`cours/html-css/`, 8 leçons + projet guidé café en 4 étapes)
 
 ## Ajouter un cours
 
