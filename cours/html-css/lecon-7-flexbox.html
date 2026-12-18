@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 7 · Mettre en page avec Flexbox — CARBONE Learn</title>
+  <meta name="description" content="Cours HTML et CSS, leçon 7 : Mettre en page avec Flexbox. Cours en ligne gratuit en français, avec exercice et quiz.">
+  <link rel="canonical" href="https://learn.carbone-tech.online/cours/html-css/lecon-7-flexbox.html">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="CARBONE Learn, accueil">
+      <span class="mark" aria-hidden="true">C</span>
+      <span>CARBONE <strong>Learn</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#cours">Cours</a>
+      <a href="https://carbone-tech.online/">Studio</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="lesson" data-lesson="lecon-7-flexbox">
+      <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 2 · CSS, l’apparence</p>
+      <h1>Leçon 7 · Mettre en page avec Flexbox</h1>
+      <p class="meta">≈ 30 min · exercice et quiz inclus</p>
+      <div class="objectives-box">
+        <h2>Dans cette leçon, tu vas apprendre à :</h2>
+        <ul><li>Aligner des éléments sur une ligne ou une colonne</li><li>Répartir l’espace avec justify-content et gap</li><li>Construire une barre de navigation et une rangée de cartes</li></ul>
+      </div>
+      <div class="lesson-body">
+
+<p>Flexbox range les éléments d’un conteneur sur un axe. On l’active sur le parent, et les enfants s’alignent :</p>
+<pre><code>&lt;nav class=&quot;menu&quot;&gt;
+  &lt;a href=&quot;#&quot;&gt;Accueil&lt;/a&gt;
+  &lt;a href=&quot;#&quot;&gt;Cours&lt;/a&gt;
+  &lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+<pre><code>.menu {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}</code></pre>
+<ul>
+<li><code>display: flex</code> met les enfants sur une ligne (par défaut).</li>
+<li><code>gap</code> crée un espacement régulier entre eux, sans marges à calculer.</li>
+<li><code>align-items</code> aligne sur l’axe vertical : <code>center</code>, <code>flex-start</code>, <code>stretch</code>…</li>
+<li><code>justify-content</code> répartit sur l’axe horizontal : <code>flex-start</code> (à gauche), <code>center</code>, <code>space-between</code> (aux deux extrémités, très utile pour un en-tête logo à gauche, menu à droite).</li>
+<li><code>flex-direction: column</code> empile verticalement.</li>
+<li><code>flex-wrap: wrap</code> autorise le passage à la ligne quand il n’y a plus de place.</li>
+</ul>
+<h2>Une rangée de cartes</h2>
+<pre><code>.cartes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.carte {
+  flex: 1 1 14rem;
+}</code></pre>
+<p><code>flex: 1 1 14rem</code> dit : chaque carte vise 14rem de large, grandit pour remplir la ligne, et passe à la ligne suivante si nécessaire. Trois cartes deviennent une rangée sur ordinateur et une colonne sur petit téléphone, sans aucun calcul.</p>
+
+      </div>
+      <section class="exercise" aria-labelledby="exercice-6">
+        <h2 id="exercice-6">À toi de jouer</h2>
+        <p>Construis un en-tête avec ton nom à gauche et un menu à droite grâce à space-between, puis une rangée de trois cartes qui passent à la ligne sur petit écran.</p>
+      </section>
+      <section class="quiz" aria-labelledby="quiz-6">
+        <h2 id="quiz-6">Quiz de fin de leçon</h2>
+        <p>Quelle propriété répartit les éléments aux deux extrémités du conteneur ?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option" data-correct="false">align-items: center</button><button type="button" class="quiz-option" data-correct="true">justify-content: space-between</button><button type="button" class="quiz-option" data-correct="false">flex-wrap: wrap</button></div>
+        <p class="quiz-feedback" aria-live="polite" data-why="space-between pousse le premier élément au début et le dernier à la fin, l’espace libre au milieu."></p>
+      </section>
+      <p class="done-row">
+        <button type="button" class="button done-button" data-done="lecon-7-flexbox">Marquer cette leçon comme terminée</button>
+      </p>
+      <nav class="lesson-nav" aria-label="Navigation entre leçons">
+        <a class="button" href="lecon-6-modele-de-boite.html">← Leçon précédente</a>
+        <a class="button primary" href="lecon-8-responsive-projet-final.html">Leçon suivante →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
+    <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

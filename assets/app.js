@@ -7,31 +7,73 @@
   } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
     root.setAttribute("data-theme", "dark");
   }
-  document.getElementById("theme-toggle").addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("carbone-learn-theme", next); } catch (e) {}
-  });
+  var toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("carbone-learn-theme", next); } catch (e) {}
+    });
+  }
 
-  var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter"));
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
-  var status = document.getElementById("filter-status");
-  buttons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      var filter = button.getAttribute("data-filter");
-      buttons.forEach(function (b) {
-        var active = b === button;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", active ? "true" : "false");
+  var KEY = "carbone-learn-progress-html-css";
+  function readProgress() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+  }
+  function writeProgress(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  // Course page: progress bar + lesson checkmarks
+  var rows = document.querySelectorAll(".lesson-row");
+  if (rows.length) {
+    var done = readProgress();
+    var count = 0;
+    rows.forEach(function (row) {
+      if (done.indexOf(row.getAttribute("data-lesson")) !== -1) {
+        row.classList.add("done");
+        count += 1;
+      }
+    });
+    var label = document.getElementById("progress-label");
+    var bar = document.getElementById("progress-bar");
+    var fill = document.getElementById("progress-fill");
+    if (label) label.textContent = "Ta progression : " + count + (count > 1 ? " leçons terminées" : " leçon terminée") + " sur " + rows.length;
+    if (bar) bar.setAttribute("aria-valuenow", String(count));
+    if (fill) fill.style.width = (count / rows.length * 100) + "%";
+  }
+
+  // Lesson page: mark as done
+  var doneButton = document.querySelector("[data-done]");
+  if (doneButton) {
+    var slug = doneButton.getAttribute("data-done");
+    function refreshDone() {
+      var isDone = readProgress().indexOf(slug) !== -1;
+      doneButton.setAttribute("aria-pressed", isDone ? "true" : "false");
+      doneButton.textContent = isDone ? "✓ Leçon terminée" : "Marquer cette leçon comme terminée";
+    }
+    refreshDone();
+    doneButton.addEventListener("click", function () {
+      var list = readProgress();
+      var idx = list.indexOf(slug);
+      if (idx === -1) list.push(slug); else list.splice(idx, 1);
+      writeProgress(list);
+      refreshDone();
+    });
+  }
+
+  // Quiz
+  document.querySelectorAll(".quiz").forEach(function (quiz) {
+    var feedback = quiz.querySelector(".quiz-feedback");
+    quiz.querySelectorAll(".quiz-option").forEach(function (option) {
+      option.addEventListener("click", function () {
+        var right = option.getAttribute("data-correct") === "true";
+        quiz.querySelectorAll(".quiz-option").forEach(function (o) {
+          o.classList.remove("right", "wrong");
+        });
+        option.classList.add(right ? "right" : "wrong");
+        feedback.textContent = (right ? "Bonne réponse. " : "Pas tout à fait. ") + (feedback.getAttribute("data-why") || "");
       });
-      var shown = 0;
-      cards.forEach(function (card) {
-        var categories = (card.getAttribute("data-category") || "").split(" ");
-        var visible = filter === "tous" || categories.indexOf(filter) !== -1;
-        card.hidden = !visible;
-        if (visible) shown += 1;
-      });
-      status.textContent = shown + (shown > 1 ? " tutoriels affichés" : " tutoriel affiché");
     });
   });
 })();

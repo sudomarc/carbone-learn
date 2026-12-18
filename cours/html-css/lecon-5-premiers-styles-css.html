@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 5 · Premiers styles avec CSS — CARBONE Learn</title>
+  <meta name="description" content="Cours HTML et CSS, leçon 5 : Premiers styles avec CSS. Cours en ligne gratuit en français, avec exercice et quiz.">
+  <link rel="canonical" href="https://learn.carbone-tech.online/cours/html-css/lecon-5-premiers-styles-css.html">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="CARBONE Learn, accueil">
+      <span class="mark" aria-hidden="true">C</span>
+      <span>CARBONE <strong>Learn</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#cours">Cours</a>
+      <a href="https://carbone-tech.online/">Studio</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="lesson" data-lesson="lecon-5-premiers-styles-css">
+      <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 2 · CSS, l’apparence</p>
+      <h1>Leçon 5 · Premiers styles avec CSS</h1>
+      <p class="meta">≈ 25 min · exercice et quiz inclus</p>
+      <div class="objectives-box">
+        <h2>Dans cette leçon, tu vas apprendre à :</h2>
+        <ul><li>Relier une feuille de style à ta page</li><li>Cibler des éléments avec des sélecteurs et des classes</li><li>Changer couleurs, polices et tailles</li></ul>
+      </div>
+      <div class="lesson-body">
+
+<p>Le CSS s’écrit dans un fichier séparé, par exemple <code>styles.css</code>, relié à la page dans le <code>&lt;head&gt;</code> :</p>
+<pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;</code></pre>
+<p>Chaque règle CSS a trois parties : un <strong>sélecteur</strong> (qui est visé), puis des <strong>propriétés</strong> et leurs <strong>valeurs</strong> entre accolades.</p>
+<pre><code>h1 {
+  color: #1e5c3a;
+  font-size: 2.5rem;
+}
+
+p {
+  line-height: 1.6;
+}</code></pre>
+<h2>Les classes : viser un élément précis</h2>
+<p>Le sélecteur <code>p</code> vise tous les paragraphes. Pour n’en viser qu’un, on lui donne une <strong>classe</strong> en HTML, et on la cible avec un point en CSS :</p>
+<pre><code>&lt;p class=&quot;important&quot;&gt;Ce paragraphe compte double.&lt;/p&gt;</code></pre>
+<pre><code>.important {
+  font-weight: bold;
+  background: #ffd23f;
+}</code></pre>
+<h2>Couleurs et polices</h2>
+<ul>
+<li>Une couleur s’écrit en nom (<code>green</code>), en hexadécimal (<code>#1e5c3a</code>) ou en <code>rgb()</code>. L’hexadécimal est le plus courant.</li>
+<li><code>font-family</code> choisit la police, avec des replis : <code>font-family: Arial, sans-serif;</code> — si Arial manque, le navigateur prend une police sans-serif.</li>
+<li><code>font-size</code> en <code>rem</code> respecte la taille réglée par l’utilisateur : <code>1rem</code> vaut la taille de base, <code>1.5rem</code> une fois et demie.</li>
+<li><code>line-height: 1.6</code> aère les lignes et rend le texte beaucoup plus lisible.</li>
+</ul>
+<p>Attention au contraste : un texte gris clair sur fond blanc est illisible pour beaucoup de gens, surtout en plein soleil sur un téléphone. Vise un texte foncé sur fond clair, ou l’inverse, avec un écart franc.</p>
+
+      </div>
+      <section class="exercise" aria-labelledby="exercice-4">
+        <h2 id="exercice-4">À toi de jouer</h2>
+        <p>Crée styles.css, relie-le à ta page, puis donne à ton h1 une couleur, à tes paragraphes un line-height de 1.6, et crée une classe .important appliquée à un seul élément.</p>
+      </section>
+      <section class="quiz" aria-labelledby="quiz-4">
+        <h2 id="quiz-4">Quiz de fin de leçon</h2>
+        <p>Comment cible-t-on en CSS les éléments de classe « important » ?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option" data-correct="false">#important</button><button type="button" class="quiz-option" data-correct="true">.important</button><button type="button" class="quiz-option" data-correct="false">important()</button></div>
+        <p class="quiz-feedback" aria-live="polite" data-why="Le point désigne une classe : .important. Le dièse désigne un id unique."></p>
+      </section>
+      <p class="done-row">
+        <button type="button" class="button done-button" data-done="lecon-5-premiers-styles-css">Marquer cette leçon comme terminée</button>
+      </p>
+      <nav class="lesson-nav" aria-label="Navigation entre leçons">
+        <a class="button" href="lecon-4-listes-formulaires.html">← Leçon précédente</a>
+        <a class="button primary" href="lecon-6-modele-de-boite.html">Leçon suivante →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
+    <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

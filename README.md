@@ -1,15 +1,18 @@
 # CARBONE Learn
 
-Tutoriels gratuits en français du studio CARBONE : https://learn.carbone-tech.online/
+Cours en ligne gratuits en français du studio CARBONE : https://learn.carbone-tech.online/
 
 Site statique (HTML/CSS/JS, sans build), hébergé sur GitHub Pages.
-Les tutoriels eux-mêmes vivent sur le blog : https://blog.carbone-tech.online/
+Chaque cours est complet avant publication : programme, leçons, exercices, quiz, projet final.
 
-## Ajouter un tutoriel
+## Cours publiés
 
-1. Publier l'article sur carbone-blog.
-2. Ajouter une carte dans `index.html` (section `#tutoriels`) avec sa catégorie
-   (`debuter`, `equipe`, `projet`, `securite`, `business`) et sa durée estimée.
-3. Mettre à jour le compteur dans le hero.
+- HTML et CSS : créer tes premières pages web (`cours/html-css/`, 8 leçons)
+
+## Ajouter un cours
+
+1. Créer `cours/<slug>/index.html` (page du cours : objectifs, programme).
+2. Créer les pages de leçons dans le même dossier, avec exercice et quiz.
+3. Ajouter la carte du cours dans le catalogue de `index.html` et les URLs au sitemap.
 
 Contact : contact@carbone-tech.online

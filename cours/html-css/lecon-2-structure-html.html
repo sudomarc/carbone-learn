@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 2 · La structure d’une page HTML — CARBONE Learn</title>
+  <meta name="description" content="Cours HTML et CSS, leçon 2 : La structure d’une page HTML. Cours en ligne gratuit en français, avec exercice et quiz.">
+  <link rel="canonical" href="https://learn.carbone-tech.online/cours/html-css/lecon-2-structure-html.html">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="CARBONE Learn, accueil">
+      <span class="mark" aria-hidden="true">C</span>
+      <span>CARBONE <strong>Learn</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#cours">Cours</a>
+      <a href="https://carbone-tech.online/">Studio</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="lesson" data-lesson="lecon-2-structure-html">
+      <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 1 · HTML, la structure</p>
+      <h1>Leçon 2 · La structure d’une page HTML</h1>
+      <p class="meta">≈ 20 min · exercice et quiz inclus</p>
+      <div class="objectives-box">
+        <h2>Dans cette leçon, tu vas apprendre à :</h2>
+        <ul><li>Lire et écrire des balises HTML</li><li>Distinguer l’en-tête (head) du corps (body)</li><li>Structurer une page avec header, main et footer</li></ul>
+      </div>
+      <div class="lesson-body">
+
+<p>Le HTML est fait de <strong>balises</strong>. Une balise ouvrante, du contenu, une balise fermante :</p>
+<pre><code>&lt;p&gt;Un paragraphe de texte.&lt;/p&gt;</code></pre>
+<p>Certaines balises portent des <strong>attributs</strong> qui précisent leur comportement, par exemple la langue de la page : <code>&lt;html lang="fr"&gt;</code>. D’autres n’ont pas de contenu et se ferment toutes seules, comme <code>&lt;meta charset="utf-8"&gt;</code> qui indique l’encodage des caractères (indispensable pour les accents).</p>
+<h2>Le squelette de toute page</h2>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Titre de l’onglet&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Le contenu visible va ici --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul>
+<li><code>&lt;!doctype html&gt;</code> dit au navigateur : « c’est du HTML moderne ».</li>
+<li><code>&lt;head&gt;</code> contient les informations sur la page, invisibles : titre de l’onglet, encodage, réglages pour téléphone (<code>viewport</code>).</li>
+<li><code>&lt;body&gt;</code> contient tout ce qui s’affiche.</li>
+</ul>
+<h2>Structurer le contenu</h2>
+<p>Plutôt que d’empiler des blocs anonymes, on nomme les zones de la page. Les navigateurs, les moteurs de recherche et les lecteurs d’écran pour personnes malvoyantes s’y retrouvent mieux :</p>
+<pre><code>&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Le nom de mon site&lt;/h1&gt;
+    &lt;nav&gt;Accueil · À propos · Contact&lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;h2&gt;Bienvenue&lt;/h2&gt;
+    &lt;p&gt;Le contenu principal de la page.&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;
+    &lt;p&gt;© 2026 Mon nom&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+<p>Retiens aussi la hiérarchie des titres : un seul <code>&lt;h1&gt;</code> par page (le titre principal), puis des <code>&lt;h2&gt;</code> pour les sections, des <code>&lt;h3&gt;</code> pour les sous-sections. On ne choisit pas un titre pour sa taille — la taille, c’est le travail du CSS — mais pour son niveau dans le plan.</p>
+
+      </div>
+      <section class="exercise" aria-labelledby="exercice-1">
+        <h2 id="exercice-1">À toi de jouer</h2>
+        <p>Reprends ton fichier index.html et donne-lui la structure complète : header avec un h1, main avec deux sections (h2 + paragraphe), footer avec ton nom.</p>
+      </section>
+      <section class="quiz" aria-labelledby="quiz-1">
+        <h2 id="quiz-1">Quiz de fin de leçon</h2>
+        <p>Où va le contenu visible de la page ?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option" data-correct="false">Dans &lt;head&gt;</button><button type="button" class="quiz-option" data-correct="true">Dans &lt;body&gt;</button><button type="button" class="quiz-option" data-correct="false">Dans &lt;title&gt;</button></div>
+        <p class="quiz-feedback" aria-live="polite" data-why="Le body contient tout ce qui s’affiche. Le head contient les informations sur la page."></p>
+      </section>
+      <p class="done-row">
+        <button type="button" class="button done-button" data-done="lecon-2-structure-html">Marquer cette leçon comme terminée</button>
+      </p>
+      <nav class="lesson-nav" aria-label="Navigation entre leçons">
+        <a class="button" href="lecon-1-decouvrir-le-web.html">← Leçon précédente</a>
+        <a class="button primary" href="lecon-3-textes-liens-images.html">Leçon suivante →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
+    <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

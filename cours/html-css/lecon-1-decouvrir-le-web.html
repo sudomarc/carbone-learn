@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 1 · Découvrir le web et préparer tes outils — CARBONE Learn</title>
+  <meta name="description" content="Cours HTML et CSS, leçon 1 : Découvrir le web et préparer tes outils. Cours en ligne gratuit en français, avec exercice et quiz.">
+  <link rel="canonical" href="https://learn.carbone-tech.online/cours/html-css/lecon-1-decouvrir-le-web.html">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="CARBONE Learn, accueil">
+      <span class="mark" aria-hidden="true">C</span>
+      <span>CARBONE <strong>Learn</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#cours">Cours</a>
+      <a href="https://carbone-tech.online/">Studio</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="lesson" data-lesson="lecon-1-decouvrir-le-web">
+      <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 1 · HTML, la structure</p>
+      <h1>Leçon 1 · Découvrir le web et préparer tes outils</h1>
+      <p class="meta">≈ 15 min · exercice et quiz inclus</p>
+      <div class="objectives-box">
+        <h2>Dans cette leçon, tu vas apprendre à :</h2>
+        <ul><li>Comprendre ce que font HTML, CSS et JavaScript</li><li>Installer un éditeur de code gratuit</li><li>Créer ton premier fichier et l’ouvrir dans le navigateur</li></ul>
+      </div>
+      <div class="lesson-body">
+
+<p>Quand tu ouvres un site, ton navigateur reçoit des fichiers et les transforme en page visible. Trois langages se partagent le travail :</p>
+<ul>
+<li><strong>HTML</strong> décrit le contenu et sa structure : titres, paragraphes, images, liens.</li>
+<li><strong>CSS</strong> décrit l’apparence : couleurs, tailles, espacements, mise en page.</li>
+<li><strong>JavaScript</strong> ajoute les réactions : cliquer, calculer, afficher ou cacher.</li>
+</ul>
+<p>Dans ce cours, on maîtrise les deux premiers. C’est la base de tout le reste : sans HTML et CSS, il n’y a pas de page à rendre interactive.</p>
+<h2>Tes outils</h2>
+<p>Il te faut deux choses, gratuites : un <strong>navigateur</strong> (Chrome, Firefox, Edge…) et un <strong>éditeur de code</strong>. Installe <a href="https://code.visualstudio.com/">Visual Studio Code</a> si ton ordinateur le permet. Sinon, un éditeur de texte simple suffit pour commencer : l’important est d’écrire du texte brut, pas un document Word.</p>
+<h2>Ton premier fichier</h2>
+<p>Crée un dossier nommé <code>mon-site</code>. Dedans, crée un fichier <code>index.html</code> et écris exactement ceci :</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Ma première page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Bonjour, je suis en train d’apprendre le web.&lt;/h1&gt;
+  &lt;p&gt;Ceci est ma première page HTML.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Enregistre, puis ouvre le fichier avec ton navigateur (double-clic, ou glisser-déposer dans la fenêtre). Tu dois voir ton titre et ton paragraphe. Bravo : tu viens de créer une page web, sans aucun serveur.</p>
+<p>Le réflexe à prendre dès maintenant : à chaque modification, <strong>enregistre le fichier, puis recharge la page</strong> dans le navigateur. C’est la boucle de travail de tous les développeurs web.</p>
+
+      </div>
+      <section class="exercise" aria-labelledby="exercice-0">
+        <h2 id="exercice-0">À toi de jouer</h2>
+        <p>Change le titre de l’onglet, le grand titre et le paragraphe avec ton prénom et ta ville. Enregistre, recharge, et vérifie que les trois changements apparaissent.</p>
+      </section>
+      <section class="quiz" aria-labelledby="quiz-0">
+        <h2 id="quiz-0">Quiz de fin de leçon</h2>
+        <p>Quel langage décrit l’apparence d’une page (couleurs, mise en page) ?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option" data-correct="false">HTML</button><button type="button" class="quiz-option" data-correct="true">CSS</button><button type="button" class="quiz-option" data-correct="false">JavaScript</button></div>
+        <p class="quiz-feedback" aria-live="polite" data-why="CSS s’occupe de l’apparence. HTML structure le contenu, JavaScript ajoute les réactions."></p>
+      </section>
+      <p class="done-row">
+        <button type="button" class="button done-button" data-done="lecon-1-decouvrir-le-web">Marquer cette leçon comme terminée</button>
+      </p>
+      <nav class="lesson-nav" aria-label="Navigation entre leçons">
+        <a class="button" href="./">← Programme du cours</a>
+        <a class="button primary" href="lecon-2-structure-html.html">Leçon suivante →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
+    <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://learn.carbone-tech.online/</loc>
-  </url>
+  <url><loc>https://learn.carbone-tech.online/</loc></url>
+  <url><loc>https://learn.carbone-tech.online/cours/html-css/</loc></url>
+  <url><loc>https://learn.carbone-tech.online/cours/html-css/lecon-1-decouvrir-le-web.html</loc></url>
+  <url><loc>https://learn.carbone-tech.online/cours/html-css/lecon-2-structure-html.html</loc></url>
+  <url><loc>https://learn.carbone-tech.online/cours/html-css/lecon-3-textes-liens-images.html</loc></url>
+  <url><loc>https://learn.carbone-tech.online/cours/html-css/lecon-4-listes-formulaires.html</loc></url>
+  <url><loc>https://learn.carbone-tech.online/cours/html-css/lecon-5-premiers-styles-css.html</loc></url>
+  <url><loc>https://learn.carbone-tech.online/cours/html-css/lecon-6-modele-de-boite.html</loc></url>
+  <url><loc>https://learn.carbone-tech.online/cours/html-css/lecon-7-flexbox.html</loc></url>
+  <url><loc>https://learn.carbone-tech.online/cours/html-css/lecon-8-responsive-projet-final.html</loc></url>
 </urlset>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 4 · Listes, tableaux et formulaires — CARBONE Learn</title>
+  <meta name="description" content="Cours HTML et CSS, leçon 4 : Listes, tableaux et formulaires. Cours en ligne gratuit en français, avec exercice et quiz.">
+  <link rel="canonical" href="https://learn.carbone-tech.online/cours/html-css/lecon-4-listes-formulaires.html">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="CARBONE Learn, accueil">
+      <span class="mark" aria-hidden="true">C</span>
+      <span>CARBONE <strong>Learn</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#cours">Cours</a>
+      <a href="https://carbone-tech.online/">Studio</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="lesson" data-lesson="lecon-4-listes-formulaires">
+      <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 1 · HTML, la structure</p>
+      <h1>Leçon 4 · Listes, tableaux et formulaires</h1>
+      <p class="meta">≈ 25 min · exercice et quiz inclus</p>
+      <div class="objectives-box">
+        <h2>Dans cette leçon, tu vas apprendre à :</h2>
+        <ul><li>Créer des listes à puces et numérotées</li><li>Présenter des données dans un tableau</li><li>Construire un formulaire avec des étiquettes accessibles</li></ul>
+      </div>
+      <div class="lesson-body">
+
+<h2>Les listes</h2>
+<p>Quand des éléments vont ensemble, on les met en liste. À puces quand l’ordre ne compte pas, numérotée quand il compte :</p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Ouvrir l’éditeur&lt;/li&gt;
+  &lt;li&gt;Écrire le code&lt;/li&gt;
+  &lt;li&gt;Recharger la page&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+<h2>Les tableaux</h2>
+<p>Un tableau sert aux données qui se lisent en lignes et colonnes — horaires, prix, résultats. Pas à faire de la mise en page, c’est le travail du CSS.</p>
+<pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Jour&lt;/th&gt;&lt;th&gt;Cours&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Lundi&lt;/td&gt;&lt;td&gt;Algorithmique&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Mardi&lt;/td&gt;&lt;td&gt;Algèbre&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<h2>Les formulaires</h2>
+<p>Un formulaire collecte des informations : contact, inscription, recherche. Chaque champ a une <strong>étiquette</strong> (<code>&lt;label&gt;</code>) reliée par l’attribut <code>for</code>, qui doit correspondre à l’<code>id</code> du champ. Cliquer l’étiquette place alors le curseur dans le champ, et les lecteurs d’écran annoncent correctement le champ.</p>
+<pre><code>&lt;form&gt;
+  &lt;label for=&quot;nom&quot;&gt;Ton nom&lt;/label&gt;
+  &lt;input id=&quot;nom&quot; name=&quot;nom&quot; type=&quot;text&quot; required&gt;
+
+  &lt;label for=&quot;email&quot;&gt;Ton adresse e-mail&lt;/label&gt;
+  &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; required&gt;
+
+  &lt;label for=&quot;message&quot;&gt;Ton message&lt;/label&gt;
+  &lt;textarea id=&quot;message&quot; name=&quot;message&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p>Le <code>type</code> compte : <code>type="email"</code> fait vérifier le format par le navigateur et affiche le bon clavier sur téléphone. <code>required</code> empêche l’envoi d’un champ vide. Pour l’instant, ton formulaire n’envoie nulle part — il faudra un serveur ou un service pour recevoir les messages, ce sera un autre cours.</p>
+
+      </div>
+      <section class="exercise" aria-labelledby="exercice-3">
+        <h2 id="exercice-3">À toi de jouer</h2>
+        <p>Ajoute à ta page une liste de tes trois matières préférées et un formulaire de contact complet avec étiquettes reliées aux champs.</p>
+      </section>
+      <section class="quiz" aria-labelledby="quiz-3">
+        <h2 id="quiz-3">Quiz de fin de leçon</h2>
+        <p>Comment relie-t-on une étiquette label à son champ ?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option" data-correct="true">Avec l’attribut for qui correspond à l’id du champ</button><button type="button" class="quiz-option" data-correct="false">En les mettant sur la même ligne</button><button type="button" class="quiz-option" data-correct="false">Avec l’attribut href</button></div>
+        <p class="quiz-feedback" aria-live="polite" data-why="for du label = id du champ. C’est ce lien qui rend le formulaire utilisable au clic et au lecteur d’écran."></p>
+      </section>
+      <p class="done-row">
+        <button type="button" class="button done-button" data-done="lecon-4-listes-formulaires">Marquer cette leçon comme terminée</button>
+      </p>
+      <nav class="lesson-nav" aria-label="Navigation entre leçons">
+        <a class="button" href="lecon-3-textes-liens-images.html">← Leçon précédente</a>
+        <a class="button primary" href="lecon-5-premiers-styles-css.html">Leçon suivante →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
+    <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 3 · Textes, liens et images — CARBONE Learn</title>
+  <meta name="description" content="Cours HTML et CSS, leçon 3 : Textes, liens et images. Cours en ligne gratuit en français, avec exercice et quiz.">
+  <link rel="canonical" href="https://learn.carbone-tech.online/cours/html-css/lecon-3-textes-liens-images.html">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="CARBONE Learn, accueil">
+      <span class="mark" aria-hidden="true">C</span>
+      <span>CARBONE <strong>Learn</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#cours">Cours</a>
+      <a href="https://carbone-tech.online/">Studio</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="lesson" data-lesson="lecon-3-textes-liens-images">
+      <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 1 · HTML, la structure</p>
+      <h1>Leçon 3 · Textes, liens et images</h1>
+      <p class="meta">≈ 25 min · exercice et quiz inclus</p>
+      <div class="objectives-box">
+        <h2>Dans cette leçon, tu vas apprendre à :</h2>
+        <ul><li>Mettre du texte en valeur avec strong et em</li><li>Créer des liens vers d’autres pages et sites</li><li>Afficher des images accessibles avec un texte alternatif</li></ul>
+      </div>
+      <div class="lesson-body">
+
+<h2>Le texte</h2>
+<p>Les paragraphes vont dans <code>&lt;p&gt;</code>. Pour insister sur un mot important, <code>&lt;strong&gt;</code> ; pour une nuance ou un titre d’œuvre, <code>&lt;em&gt;</code>. Ces balises ont un sens, pas seulement un style : un lecteur d’écran les prononcera différemment.</p>
+<pre><code>&lt;p&gt;Le HTML est &lt;strong&gt;la base&lt;/strong&gt; de toutes les pages, &lt;em&gt;sans exception&lt;/em&gt;.&lt;/p&gt;</code></pre>
+<h2>Les liens</h2>
+<p>Un lien utilise la balise <code>&lt;a&gt;</code> avec l’attribut <code>href</code> qui donne la destination :</p>
+<pre><code>&lt;p&gt;Visite le &lt;a href=&quot;https://carbone-tech.online/&quot;&gt;site du studio CARBONE&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Écris-nous : &lt;a href=&quot;mailto:contact@carbone-tech.online&quot;&gt;contact@carbone-tech.online&lt;/a&gt;&lt;/p&gt;</code></pre>
+<p>Un lien peut aussi pointer vers une autre page de ton site, avec un chemin relatif : <code>&lt;a href="a-propos.html"&gt;À propos&lt;/a&gt;</code>. Le texte du lien doit dire où l’on va : « voir le programme du cours » vaut mieux que « clique ici ».</p>
+<h2>Les images</h2>
+<p>Une image s’affiche avec <code>&lt;img&gt;</code>, son adresse dans <code>src</code>, et surtout un <strong>texte alternatif</strong> dans <code>alt</code> :</p>
+<pre><code>&lt;img src=&quot;photo.jpg&quot; alt=&quot;Portrait de l’auteur devant son ordinateur&quot;&gt;</code></pre>
+<p>Le texte alternatif s’affiche si l’image ne charge pas, et il est lu aux personnes malvoyantes. Une image purement décorative prend un <code>alt</code> vide : <code>alt=""</code>. Ne mets jamais le nom du fichier comme texte alternatif, ça n’aide personne.</p>
+<p>Attention au poids : une photo de téléphone peut peser plusieurs mégaoctets et rendre la page lente, surtout avec une connexion mobile. Redimensionne et compresse tes images avant de les publier.</p>
+
+      </div>
+      <section class="exercise" aria-labelledby="exercice-2">
+        <h2 id="exercice-2">À toi de jouer</h2>
+        <p>Dans ta page, ajoute un paragraphe avec un mot en strong, un lien vers un site que tu aimes, et une image de ton dossier avec un vrai texte alternatif.</p>
+      </section>
+      <section class="quiz" aria-labelledby="quiz-2">
+        <h2 id="quiz-2">Quiz de fin de leçon</h2>
+        <p>À quoi sert l’attribut alt d’une image ?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option" data-correct="false">À changer sa taille</button><button type="button" class="quiz-option" data-correct="true">À décrire l’image si elle ne s’affiche pas ou pour les lecteurs d’écran</button><button type="button" class="quiz-option" data-correct="false">À la rendre cliquable</button></div>
+        <p class="quiz-feedback" aria-live="polite" data-why="Le texte alternatif décrit l’image : secours si elle ne charge pas, et lecture pour les personnes malvoyantes."></p>
+      </section>
+      <p class="done-row">
+        <button type="button" class="button done-button" data-done="lecon-3-textes-liens-images">Marquer cette leçon comme terminée</button>
+      </p>
+      <nav class="lesson-nav" aria-label="Navigation entre leçons">
+        <a class="button" href="lecon-2-structure-html.html">← Leçon précédente</a>
+        <a class="button primary" href="lecon-4-listes-formulaires.html">Leçon suivante →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
+    <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

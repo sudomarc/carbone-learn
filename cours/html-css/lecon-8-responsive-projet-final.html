@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 8 · Responsive et projet final : ta page personnelle — CARBONE Learn</title>
+  <meta name="description" content="Cours HTML et CSS, leçon 8 : Responsive et projet final : ta page personnelle. Cours en ligne gratuit en français, avec exercice et quiz.">
+  <link rel="canonical" href="https://learn.carbone-tech.online/cours/html-css/lecon-8-responsive-projet-final.html">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="CARBONE Learn, accueil">
+      <span class="mark" aria-hidden="true">C</span>
+      <span>CARBONE <strong>Learn</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="../../#cours">Cours</a>
+      <a href="https://carbone-tech.online/">Studio</a>
+      <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <article class="lesson" data-lesson="lecon-8-responsive-projet-final">
+      <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 3 · Projet final</p>
+      <h1>Leçon 8 · Responsive et projet final : ta page personnelle</h1>
+      <p class="meta">≈ 40 min · exercice et quiz inclus</p>
+      <div class="objectives-box">
+        <h2>Dans cette leçon, tu vas apprendre à :</h2>
+        <ul><li>Adapter ta page aux téléphones avec les media queries</li><li>Rendre les images fluides</li><li>Assembler tout le cours dans une page personnelle complète</li></ul>
+      </div>
+      <div class="lesson-body">
+
+<p>La plupart de tes visiteurs viendront d’un téléphone. Une page <strong>responsive</strong> s’adapte à la largeur de l’écran au lieu d’obliger à zoomer.</p>
+<p>D’abord, les images fluides — elles ne dépassent jamais leur conteneur :</p>
+<pre><code>img {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+<p>Ensuite, les <strong>media queries</strong> : des règles CSS qui ne s’appliquent que sous une certaine largeur.</p>
+<pre><code>@media (max-width: 640px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .menu {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}</code></pre>
+<p>La bonne méthode : pars de l’écran de téléphone, simple et lisible, puis enrichis pour les grands écrans. Teste en réduisant la fenêtre du navigateur, et si possible sur un vrai téléphone.</p>
+<h2>Projet final</h2>
+<p>Assemble tout ce que tu as appris dans une page personnelle complète. Elle doit contenir :</p>
+<ol>
+<li>Un en-tête avec ton nom et un menu en Flexbox.</li>
+<li>Une section « À propos » avec un paragraphe et une photo avec texte alternatif.</li>
+<li>Une liste de tes compétences ou matières.</li>
+<li>Trois cartes (projets, centres d’intérêt ou objectifs) en rangée flexible.</li>
+<li>Un formulaire de contact avec étiquettes reliées.</li>
+<li>Un pied de page avec ton nom et l’année.</li>
+<li>Un affichage propre sur téléphone comme sur ordinateur.</li>
+</ol>
+<p>Quand elle te plaît, mets-la en ligne gratuitement avec GitHub Pages ou un hébergeur statique : tu auras une vraie adresse à partager. C’est exactement comme ça que ce site de cours est publié.</p>
+<p>Et ensuite ? Le cours JavaScript, pour rendre tes pages interactives. Tu as maintenant la base sur laquelle tout le web repose.</p>
+
+      </div>
+      <section class="exercise" aria-labelledby="exercice-7">
+        <h2 id="exercice-7">À toi de jouer</h2>
+        <p>Construis ta page personnelle complète avec les sept éléments du projet final, puis vérifie-la sur une fenêtre étroite et une fenêtre large.</p>
+      </section>
+      <section class="quiz" aria-labelledby="quiz-7">
+        <h2 id="quiz-7">Quiz de fin de leçon</h2>
+        <p>À quoi sert une media query ?</p>
+        <div class="quiz-options"><button type="button" class="quiz-option" data-correct="false">À charger des images</button><button type="button" class="quiz-option" data-correct="true">À appliquer des styles seulement sous ou au-dessus d’une largeur d’écran</button><button type="button" class="quiz-option" data-correct="false">À créer un formulaire</button></div>
+        <p class="quiz-feedback" aria-live="polite" data-why="La media query conditionne des règles CSS à la taille de l’écran : c’est l’outil central du responsive."></p>
+      </section>
+      <p class="done-row">
+        <button type="button" class="button done-button" data-done="lecon-8-responsive-projet-final">Marquer cette leçon comme terminée</button>
+      </p>
+      <nav class="lesson-nav" aria-label="Navigation entre leçons">
+        <a class="button" href="lecon-7-flexbox.html">← Leçon précédente</a>
+        <a class="button primary" href="./">Retour au programme</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
+    <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>
