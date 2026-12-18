@@ -1,9 +1,9 @@
 :root{
-  --paper:#f4efe3;--ink:#161613;--forest:#1e5c3a;--pop:#ffd23f;--card:#fffaf0;
-  --muted:#4c4a42;--shadow:6px 6px 0 var(--ink);
+  --paper:#f2f5ec;--ink:#14201a;--forest:#1e5c3a;--pop:#b8e56a;--card:#fbfdf7;
+  --muted:#44524a;--shadow:6px 6px 0 var(--ink);
 }
 html[data-theme="dark"]{
-  --paper:#171814;--ink:#f4efe3;--forest:#b8e56a;--card:#201f1a;--muted:#c9c3b2;
+  --paper:#121a14;--ink:#eef5e9;--forest:#8fd694;--card:#1a241c;--muted:#b9c8ba;
   --shadow:6px 6px 0 #000;
 }
 *{box-sizing:border-box}
@@ -18,7 +18,7 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-size:1.1rem;letter-spacing:.02em}
 .brand strong{color:var(--forest)}
 .mark{display:grid;place-items:center;width:2.1rem;height:2.1rem;background:var(--forest);color:var(--paper);border:3px solid var(--ink);font-weight:700;box-shadow:3px 3px 0 var(--ink)}
-html[data-theme="dark"] .mark{color:#171814}
+html[data-theme="dark"] .mark{color:#121a14}
 nav{display:flex;align-items:center;gap:clamp(.7rem,2.5vw,1.6rem);font-weight:600}
 nav a{text-decoration:none}
 nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--pop)}
@@ -35,7 +35,7 @@ h3{font-size:1.25rem}
 .button{display:inline-block;padding:.8rem 1.3rem;border:3px solid var(--ink);background:var(--card);color:var(--ink);text-decoration:none;font-weight:800;box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
 .button:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
 .button.primary{background:var(--forest);color:var(--paper)}
-html[data-theme="dark"] .button.primary{color:#171814}
+html[data-theme="dark"] .button.primary{color:#121a14}
 .hero-facts{display:flex;flex-wrap:wrap;gap:.8rem;list-style:none;padding:0;margin:0}
 .hero-facts li{border:3px solid var(--ink);background:var(--card);padding:.45rem .9rem;font-family:ui-monospace,monospace;font-size:.9rem}
 .hero-facts strong{color:var(--forest)}
@@ -55,7 +55,7 @@ html[data-theme="dark"] .button.primary{color:#171814}
 html[data-theme="dark"] .filter.is-active{color:#171814}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr));gap:1.2rem}
 .card{position:relative;border:3px solid var(--ink);background:var(--card);padding:1.3rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.6rem}
-.card:hover{background:var(--pop);color:#161613}
+.card:hover{background:var(--forest);color:#f2f5ec}
 .card:hover .meta,.card:hover p{color:#161613}
 .card[hidden]{display:none}
 .meta{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:700;color:var(--forest);margin:0}
