@@ -46,7 +46,7 @@
 <pre><code>&lt;p&gt;Visite le &lt;a href=&quot;https://carbone-tech.online/&quot;&gt;site du studio CARBONE&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Écris-nous : &lt;a href=&quot;mailto:contact@carbone-tech.online&quot;&gt;contact@carbone-tech.online&lt;/a&gt;&lt;/p&gt;</code></pre>
 <p>Un lien peut aussi pointer vers une autre page de ton site, avec un chemin relatif : <code>&lt;a href="a-propos.html"&gt;À propos&lt;/a&gt;</code>. Le texte du lien doit dire où l’on va : « voir le programme du cours » vaut mieux que « clique ici ».</p>
-<h2>Les images</h2>
+<section class="inline-challenge" data-challenge="lien-image" aria-label="Défi interactif"></section><h2>Les images</h2>
 <p>Une image s’affiche avec <code>&lt;img&gt;</code>, son adresse dans <code>src</code>, et surtout un <strong>texte alternatif</strong> dans <code>alt</code> :</p>
 <pre><code>&lt;img src=&quot;photo.jpg&quot; alt=&quot;Portrait de l’auteur devant son ordinateur&quot;&gt;</code></pre>
 <p>Le texte alternatif s’affiche si l’image ne charge pas, et il est lu aux personnes malvoyantes. Une image purement décorative prend un <code>alt</code> vide : <code>alt=""</code>. Ne mets jamais le nom du fichier comme texte alternatif, ça n’aide personne.</p>
@@ -99,7 +99,6 @@
 <p><strong>Si ça bloque :</strong> image cassée → le nom dans <code>src</code> ne correspond pas exactement au fichier (majuscule, espace, extension .jpg ou .png). Compare caractère par caractère.</p>
 <p><strong>Réussi quand :</strong> ta page montre ton image avec un vrai alt, un mot en strong, et un lien descriptif qui fonctionne.</p>
 
-        <p><a class="button" href="atelier.html">Pratiquer dans l’atelier interactif</a></p>
       </section>
       <section class="quiz" aria-labelledby="quiz-3">
         <h2 id="quiz-3">Quiz de fin de leçon</h2>
@@ -110,9 +109,10 @@
       <p class="done-row">
         <button type="button" class="button done-button" data-done="lecon-3-textes-liens-images">Marquer cette leçon comme terminée</button>
       </p>
+      <p id="gate-note" class="gate-note" role="status"></p>
       <nav class="lesson-nav" aria-label="Navigation entre leçons">
         <a class="button" href="lecon-2-structure-html.html">← Étape précédente</a>
-        <a class="button primary" href="lecon-4-listes-formulaires.html">Étape suivante →</a>
+        <a class="button primary next-lesson" href="lecon-4-listes-formulaires.html">Étape suivante →</a>
       </nav>
     </article>
   </main>
@@ -121,6 +121,8 @@
     <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
     <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
   </footer>
-  <script src="../../assets/app.js?v=20261218-responsive" defer></script>
+  <script src="../../assets/challenges.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/workshop.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/app.js?v=20261218-interactif" defer></script>
 </body>
 </html>

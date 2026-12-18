@@ -62,7 +62,7 @@
 &lt;/html&gt;</code></pre>
 <p>Enregistre, puis ouvre le fichier avec ton navigateur (double-clic, ou glisser-déposer dans la fenêtre). Tu dois voir ton titre et ton paragraphe. Bravo : tu viens de créer une page web, sans aucun serveur.</p>
 <p>Le réflexe à prendre dès maintenant : à chaque modification, <strong>enregistre le fichier, puis recharge la page</strong> dans le navigateur. C’est la boucle de travail de tous les développeurs web.</p>
-
+<section class="inline-challenge" data-challenge="titre" aria-label="Défi interactif"></section>
 
 <h2>Approfondissement</h2>
 <h3>Ce qui se passe quand tu ouvres un site</h3>
@@ -109,7 +109,6 @@
 <p><strong>Si ça bloque :</strong> rien ne change après recharge → vérifie que tu modifies bien le fichier ouvert dans le navigateur, et pas une copie ailleurs. Le titre de l’onglet ne change pas → tu as modifié le <code>h1</code> au lieu du <code>title</code>, ce sont deux endroits différents.</p>
 <p><strong>Réussi quand :</strong> l’onglet, le grand titre et le paragraphe parlent de toi, avec des accents corrects.</p>
 
-        <p><a class="button" href="atelier.html">Pratiquer dans l’atelier interactif</a></p>
       </section>
       <section class="quiz" aria-labelledby="quiz-1">
         <h2 id="quiz-1">Quiz de fin de leçon</h2>
@@ -120,9 +119,10 @@
       <p class="done-row">
         <button type="button" class="button done-button" data-done="lecon-1-decouvrir-le-web">Marquer cette leçon comme terminée</button>
       </p>
+      <p id="gate-note" class="gate-note" role="status"></p>
       <nav class="lesson-nav" aria-label="Navigation entre leçons">
         <a class="button" href="lecon-0-preparer-ton-espace-de-travail.html">← Étape précédente</a>
-        <a class="button primary" href="lecon-2-structure-html.html">Étape suivante →</a>
+        <a class="button primary next-lesson" href="lecon-2-structure-html.html">Étape suivante →</a>
       </nav>
     </article>
   </main>
@@ -131,6 +131,8 @@
     <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
     <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
   </footer>
-  <script src="../../assets/app.js?v=20261218-responsive" defer></script>
+  <script src="../../assets/challenges.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/workshop.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/app.js?v=20261218-interactif" defer></script>
 </body>
 </html>

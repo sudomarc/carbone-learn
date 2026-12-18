@@ -63,7 +63,7 @@
   padding: 0 1rem;
 }</code></pre>
 <p><code>margin: 0 auto</code> signifie : zéro en haut et en bas, et les marges gauche/droite se partagent l’espace restant — le bloc se retrouve centré. Le <code>padding</code> latéral évite que le texte touche les bords sur téléphone.</p>
-
+<section class="inline-challenge" data-challenge="boite" aria-label="Défi interactif"></section>
 
 <h2>Approfondissement</h2>
 <h3>Pourquoi les espacements font le design</h3>
@@ -115,7 +115,6 @@
 <p><strong>Si ça bloque :</strong> le centrage ne marche pas → il manque <code>max-width</code> (sans limite, margin auto n’a rien à répartir) ou la règle vise <code>.main</code> avec un point alors que main est une balise, sans point.</p>
 <p><strong>Réussi quand :</strong> ta section est une vraie carte avec fond, padding, bordure et margin, et le contenu est centré à toutes les largeurs.</p>
 
-        <p><a class="button" href="atelier.html">Pratiquer dans l’atelier interactif</a></p>
       </section>
       <section class="quiz" aria-labelledby="quiz-6">
         <h2 id="quiz-6">Quiz de fin de leçon</h2>
@@ -126,9 +125,10 @@
       <p class="done-row">
         <button type="button" class="button done-button" data-done="lecon-6-modele-de-boite">Marquer cette leçon comme terminée</button>
       </p>
+      <p id="gate-note" class="gate-note" role="status"></p>
       <nav class="lesson-nav" aria-label="Navigation entre leçons">
         <a class="button" href="lecon-5-premiers-styles-css.html">← Étape précédente</a>
-        <a class="button primary" href="lecon-7-flexbox.html">Étape suivante →</a>
+        <a class="button primary next-lesson" href="lecon-7-flexbox.html">Étape suivante →</a>
       </nav>
     </article>
   </main>
@@ -137,6 +137,8 @@
     <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
     <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
   </footer>
-  <script src="../../assets/app.js?v=20261218-responsive" defer></script>
+  <script src="../../assets/challenges.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/workshop.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/app.js?v=20261218-interactif" defer></script>
 </body>
 </html>

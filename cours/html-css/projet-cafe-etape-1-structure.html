@@ -54,7 +54,7 @@
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <p>On relie déjà <code>styles.css</code>, même s’il n’existe pas encore : on le créera à l’étape 3. Le titre de l’onglet contient le nom et la ville, comme le ferait un vrai commerce.</p>
-<h2>3. Ajoute l’en-tête et la navigation</h2>
+<section class="inline-challenge" data-challenge="cafe-structure" aria-label="Défi interactif"></section><h2>3. Ajoute l’en-tête et la navigation</h2>
 <p>Dans le <code>&lt;body&gt;</code>, écris l’en-tête. Les liens pointent vers des sections de la même page grâce aux ancres (<code>#menu</code>, <code>#horaires</code>…) :</p>
 <pre><code>&lt;header class=&quot;entete&quot;&gt;
   &lt;p class=&quot;logo&quot;&gt;Café Baobab&lt;/p&gt;
@@ -128,7 +128,6 @@
 <p><strong>Si ça bloque :</strong> un ancien nom reste affiché → Ctrl + F à nouveau, il en reste une occurrence. Un lien de menu ne saute nulle part → l’ancre <code>href="#menu"</code> et l’<code>id="menu"</code> de la section doivent correspondre exactement.</p>
 <p><strong>Réussi quand :</strong> ton café fictif a son nom, son slogan, son quartier, un onglet correct et une navigation qui fonctionne.</p>
 
-        <p><a class="button" href="atelier.html">Pratiquer dans l’atelier interactif</a></p>
       </section>
       <section class="quiz" aria-labelledby="quiz-9">
         <h2 id="quiz-9">Quiz de fin de leçon</h2>
@@ -139,9 +138,10 @@
       <p class="done-row">
         <button type="button" class="button done-button" data-done="projet-cafe-etape-1-structure">Marquer cette leçon comme terminée</button>
       </p>
+      <p id="gate-note" class="gate-note" role="status"></p>
       <nav class="lesson-nav" aria-label="Navigation entre leçons">
         <a class="button" href="lecon-8-responsive-projet-final.html">← Étape précédente</a>
-        <a class="button primary" href="projet-cafe-etape-2-menu-horaires.html">Étape suivante →</a>
+        <a class="button primary next-lesson" href="projet-cafe-etape-2-menu-horaires.html">Étape suivante →</a>
       </nav>
     </article>
   </main>
@@ -150,6 +150,8 @@
     <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
     <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
   </footer>
-  <script src="../../assets/app.js?v=20261218-responsive" defer></script>
+  <script src="../../assets/challenges.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/workshop.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/app.js?v=20261218-interactif" defer></script>
 </body>
 </html>

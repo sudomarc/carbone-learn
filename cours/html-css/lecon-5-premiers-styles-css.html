@@ -64,7 +64,7 @@ p {
 <li><code>line-height: 1.6</code> aère les lignes et rend le texte beaucoup plus lisible.</li>
 </ul>
 <p>Attention au contraste : un texte gris clair sur fond blanc est illisible pour beaucoup de gens, surtout en plein soleil sur un téléphone. Vise un texte foncé sur fond clair, ou l’inverse, avec un écart franc.</p>
-
+<section class="inline-challenge" data-challenge="css-couleurs" aria-label="Défi interactif"></section>
 
 <h2>Approfondissement</h2>
 <h3>La cascade, le C de CSS</h3>
@@ -116,7 +116,6 @@ p {
 <p><strong>Si ça bloque :</strong> aucun style ne s’applique → le fichier s’appelle peut-être <code>styles.css.txt</code>, ou le <code>link</code> est dans le body au lieu du head. Un seul style casse tout → cherche un point-virgule ou une accolade manquante dans la règle juste au-dessus.</p>
 <p><strong>Réussi quand :</strong> fond, titre coloré, paragraphes aérés et un seul élément en classe .important sont visibles.</p>
 
-        <p><a class="button" href="atelier.html">Pratiquer dans l’atelier interactif</a></p>
       </section>
       <section class="quiz" aria-labelledby="quiz-5">
         <h2 id="quiz-5">Quiz de fin de leçon</h2>
@@ -127,9 +126,10 @@ p {
       <p class="done-row">
         <button type="button" class="button done-button" data-done="lecon-5-premiers-styles-css">Marquer cette leçon comme terminée</button>
       </p>
+      <p id="gate-note" class="gate-note" role="status"></p>
       <nav class="lesson-nav" aria-label="Navigation entre leçons">
         <a class="button" href="lecon-4-listes-formulaires.html">← Étape précédente</a>
-        <a class="button primary" href="lecon-6-modele-de-boite.html">Étape suivante →</a>
+        <a class="button primary next-lesson" href="lecon-6-modele-de-boite.html">Étape suivante →</a>
       </nav>
     </article>
   </main>
@@ -138,6 +138,8 @@ p {
     <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
     <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
   </footer>
-  <script src="../../assets/app.js?v=20261218-responsive" defer></script>
+  <script src="../../assets/challenges.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/workshop.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/app.js?v=20261218-interactif" defer></script>
 </body>
 </html>

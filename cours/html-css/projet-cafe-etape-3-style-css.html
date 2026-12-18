@@ -73,7 +73,7 @@ main {
 .menu-nav a { color: inherit; text-decoration: none; font-weight: bold; }
 .menu-nav a:hover { text-decoration: underline; }</code></pre>
 <p><code>space-between</code> pousse le logo à gauche et le menu à droite, comme dans la leçon Flexbox.</p>
-<h2>3. L’accueil et le bouton</h2>
+<section class="inline-challenge" data-challenge="cafe-style" aria-label="Défi interactif"></section><h2>3. L’accueil et le bouton</h2>
 <pre><code>.accueil { padding: 3rem 0 2rem; }
 .accueil h1 { font-size: 2.4rem; line-height: 1.15; max-width: 22ch; }
 
@@ -156,7 +156,6 @@ footer { padding: 1.5rem 1rem; text-align: center; }</code></pre>
 <p><strong>Si ça bloque :</strong> une couleur ne change pas → elle est définie à deux endroits, ou tu modifies une règle écrasée par une autre plus bas dans le fichier. Cherche toutes les occurrences de l’ancienne couleur avec Ctrl + F.</p>
 <p><strong>Réussi quand :</strong> en-tête, tableau et bouton portent tes couleurs, tout reste lisible, sur mobile comme sur ordinateur.</p>
 
-        <p><a class="button" href="atelier.html">Pratiquer dans l’atelier interactif</a></p>
       </section>
       <section class="quiz" aria-labelledby="quiz-11">
         <h2 id="quiz-11">Quiz de fin de leçon</h2>
@@ -167,9 +166,10 @@ footer { padding: 1.5rem 1rem; text-align: center; }</code></pre>
       <p class="done-row">
         <button type="button" class="button done-button" data-done="projet-cafe-etape-3-style-css">Marquer cette leçon comme terminée</button>
       </p>
+      <p id="gate-note" class="gate-note" role="status"></p>
       <nav class="lesson-nav" aria-label="Navigation entre leçons">
         <a class="button" href="projet-cafe-etape-2-menu-horaires.html">← Étape précédente</a>
-        <a class="button primary" href="projet-cafe-etape-4-formulaire-reservation.html">Étape suivante →</a>
+        <a class="button primary next-lesson" href="projet-cafe-etape-4-formulaire-reservation.html">Étape suivante →</a>
       </nav>
     </article>
   </main>
@@ -178,6 +178,8 @@ footer { padding: 1.5rem 1rem; text-align: center; }</code></pre>
     <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
     <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
   </footer>
-  <script src="../../assets/app.js?v=20261218-responsive" defer></script>
+  <script src="../../assets/challenges.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/workshop.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/app.js?v=20261218-interactif" defer></script>
 </body>
 </html>

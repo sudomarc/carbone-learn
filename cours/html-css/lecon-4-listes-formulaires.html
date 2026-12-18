@@ -62,7 +62,7 @@
     &lt;tr&gt;&lt;td&gt;Mardi&lt;/td&gt;&lt;td&gt;Algèbre&lt;/td&gt;&lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;</code></pre>
-<h2>Les formulaires</h2>
+<section class="inline-challenge" data-challenge="liste" aria-label="Défi interactif"></section><section class="inline-challenge" data-challenge="formulaire" aria-label="Défi interactif"></section><h2>Les formulaires</h2>
 <p>Un formulaire collecte des informations : contact, inscription, recherche. Chaque champ a une <strong>étiquette</strong> (<code>&lt;label&gt;</code>) reliée par l’attribut <code>for</code>, qui doit correspondre à l’<code>id</code> du champ. Cliquer l’étiquette place alors le curseur dans le champ, et les lecteurs d’écran annoncent correctement le champ.</p>
 <pre><code>&lt;form&gt;
   &lt;label for=&quot;nom&quot;&gt;Ton nom&lt;/label&gt;
@@ -127,7 +127,6 @@
 <p><strong>Si ça bloque :</strong> cliquer l’étiquette ne fait rien → le <code>for</code> et le <code>id</code> diffèrent, même d’une lettre. Le formulaire « envoie » et recharge la page → c’est normal pour l’instant, il n’est branché à aucun serveur, comme expliqué dans la leçon.</p>
 <p><strong>Réussi quand :</strong> la liste s’affiche, les trois étiquettes activent leurs champs, et l’envoi vide est refusé par le navigateur.</p>
 
-        <p><a class="button" href="atelier.html">Pratiquer dans l’atelier interactif</a></p>
       </section>
       <section class="quiz" aria-labelledby="quiz-4">
         <h2 id="quiz-4">Quiz de fin de leçon</h2>
@@ -138,9 +137,10 @@
       <p class="done-row">
         <button type="button" class="button done-button" data-done="lecon-4-listes-formulaires">Marquer cette leçon comme terminée</button>
       </p>
+      <p id="gate-note" class="gate-note" role="status"></p>
       <nav class="lesson-nav" aria-label="Navigation entre leçons">
         <a class="button" href="lecon-3-textes-liens-images.html">← Étape précédente</a>
-        <a class="button primary" href="lecon-5-premiers-styles-css.html">Étape suivante →</a>
+        <a class="button primary next-lesson" href="lecon-5-premiers-styles-css.html">Étape suivante →</a>
       </nav>
     </article>
   </main>
@@ -149,6 +149,8 @@
     <p><strong>CARBONE Learn</strong> — cours en ligne gratuits du studio <a href="https://carbone-tech.online/">CARBONE</a>, à Conakry.</p>
     <p><a href="../../">Tous les cours</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
   </footer>
-  <script src="../../assets/app.js?v=20261218-responsive" defer></script>
+  <script src="../../assets/challenges.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/workshop.js?v=20261218-interactif" defer></script>
+  <script src="../../assets/app.js?v=20261218-interactif" defer></script>
 </body>
 </html>

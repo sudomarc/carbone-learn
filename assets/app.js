@@ -62,6 +62,83 @@
     });
   }
 
+  // Parcours verrouillé : on ne passe à l’étape suivante que si le défi est trouvé
+  var ORDER = ["lecon-0-preparer-ton-espace-de-travail","lecon-1-decouvrir-le-web","lecon-2-structure-html","lecon-3-textes-liens-images","lecon-4-listes-formulaires","lecon-5-premiers-styles-css","lecon-6-modele-de-boite","lecon-7-flexbox","lecon-8-responsive-projet-final","projet-cafe-etape-1-structure","projet-cafe-etape-2-menu-horaires","projet-cafe-etape-3-style-css","projet-cafe-etape-4-formulaire-reservation"];
+
+  // Page du cours : verrouiller les étapes après la première non terminée
+  if (rows.length) {
+    var doneList = readProgress();
+    var firstOpen = ORDER.findIndex(function (slug) { return doneList.indexOf(slug) === -1; });
+    rows.forEach(function (row) {
+      var slug = row.getAttribute("data-lesson");
+      var idx = ORDER.indexOf(slug);
+      if (firstOpen !== -1 && idx > firstOpen) {
+        row.classList.add("locked");
+        var link = row.querySelector("a");
+        if (link) {
+          link.setAttribute("aria-disabled", "true");
+          link.textContent = "🔒 " + link.textContent;
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            alert("Étape verrouillée : termine d’abord l’étape en cours et réussis son défi interactif pour débloquer la suite.");
+          });
+        }
+      }
+    });
+  }
+
+  // Page leçon : bouton suivant et validation verrouillés tant que les défis ne sont pas trouvés
+  var challengeBoxes = document.querySelectorAll(".inline-challenge");
+  if (challengeBoxes.length && doneButton) {
+    var lessonSlug = doneButton.getAttribute("data-done");
+    var nextLink = document.querySelector(".lesson-nav a.next-lesson");
+    function challengesPassed() {
+      var doneChallenges = window.CARBONE_CHALLENGE_DONE ? window.CARBONE_CHALLENGE_DONE() : [];
+      return Array.prototype.every.call(challengeBoxes, function (box) {
+        return doneChallenges.indexOf(box.getAttribute("data-challenge")) !== -1;
+      });
+    }
+    function refreshGate() {
+      var passed = challengesPassed() || readProgress().indexOf(lessonSlug) !== -1;
+      doneButton.disabled = !passed;
+      doneButton.textContent = readProgress().indexOf(lessonSlug) !== -1
+        ? "✓ Leçon terminée"
+        : (passed ? "Marquer cette leçon comme terminée" : "🔒 Réussis le défi interactif pour terminer la leçon");
+      if (nextLink) {
+        nextLink.classList.toggle("locked", !passed);
+        nextLink.setAttribute("aria-disabled", passed ? "false" : "true");
+        if (!passed && nextLink.textContent.indexOf("🔒") === -1) {
+          nextLink.textContent = "🔒 " + nextLink.textContent;
+        }
+        if (passed) nextLink.textContent = nextLink.textContent.replace("🔒 ", "");
+      }
+      var gateNote = document.getElementById("gate-note");
+      if (gateNote) {
+        gateNote.textContent = passed
+          ? "✓ Défi trouvé : l’étape suivante est débloquée."
+          : "🔒 Étape suivante verrouillée : réussis le défi interactif de cette leçon (tous les tests en vert) pour continuer.";
+      }
+    }
+    if (nextLink) {
+      nextLink.addEventListener("click", function (e) {
+        if (!challengesPassed() && readProgress().indexOf(lessonSlug) === -1) {
+          e.preventDefault();
+          var first = document.querySelector(".inline-challenge:not(.challenge-passed)") || challengeBoxes[0];
+          first.scrollIntoView({ behavior: "smooth" });
+          alert("Pas encore : réussis d’abord le défi interactif de cette leçon. Quand tous les tests seront verts, l’étape suivante se débloquera.");
+        }
+      });
+    }
+    document.addEventListener("carbone-challenge-passed", function () {
+      if (challengesPassed()) {
+        var list = readProgress();
+        if (list.indexOf(lessonSlug) === -1) { list.push(lessonSlug); writeProgress(list); }
+      }
+      refreshGate();
+    });
+    refreshGate();
+  }
+
   // Quiz
   document.querySelectorAll(".quiz").forEach(function (quiz) {
     var feedback = quiz.querySelector(".quiz-feedback");

@@ -1,91 +1,4 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atelier interactif HTML et CSS — CARBONE Learn</title>
-  <meta name="description" content="12 défis interactifs HTML et CSS : écris ton code dans le navigateur, vois le résultat en direct, et fais vérifier tes réponses automatiquement.">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261218-responsive">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231e5c3a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f4efe3' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
-</head>
-<body>
-  <a class="skip" href="#defi">Aller au défi</a>
-  <header class="topbar">
-    <a class="brand" href="../../"><span class="mark">C</span><span>CARBONE <strong>Learn</strong></span></a>
-    <nav aria-label="Navigation principale">
-      <a href="../../#catalogue">Cours</a>
-      <a href="./">HTML et CSS</a>
-      <a href="atelier.html" aria-current="page">Atelier interactif</a>
-      <a href="https://carbone-tech.online">Carbone</a>
-    </nav>
-    <button id="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
-  </header>
-
-  <main>
-    <section class="hero course-hero">
-      <p class="eyebrow">Cours HTML et CSS · Pratique</p>
-      <h1>Atelier interactif</h1>
-      <p class="lede">Comme sur freeCodeCamp : tu écris ton code directement ici, tu vois le résultat en direct, et la machine vérifie tes réponses. 12 défis, du premier titre jusqu’à ta page personnelle complète. Aucune installation nécessaire.</p>
-      <ul class="hero-facts">
-        <li>12 défis</li>
-        <li>Correction automatique</li>
-        <li>Indices progressifs</li>
-        <li>Progression sur ton appareil</li>
-      </ul>
-      <div class="progress-wrap">
-        <p id="atelier-progress-text">0 défi réussi sur 12</p>
-        <div class="progress-bar" role="progressbar" aria-label="Défis réussis"><span id="atelier-progress-bar" style="width:0%"></span></div>
-      </div>
-    </section>
-
-    <section class="section" id="defi" aria-labelledby="defi-title">
-      <div class="challenge-picker" id="challenge-picker" aria-label="Choisir un défi"></div>
-
-      <div class="workshop">
-        <div class="workshop-panel workshop-instructions">
-          <p class="eyebrow" id="challenge-step">Défi 1 sur 12</p>
-          <h2 id="defi-title">Chargement…</h2>
-          <div id="challenge-text"></div>
-          <h3>Tests à réussir</h3>
-          <ul class="test-list" id="test-list"></ul>
-          <p class="quiz-feedback" id="challenge-feedback" role="status"></p>
-          <div class="workshop-actions">
-            <button class="button primary" id="check-btn" type="button">Vérifier mon code</button>
-            <button class="button" id="hint-btn" type="button">Indice</button>
-            <button class="button" id="reset-btn" type="button">Recommencer</button>
-            <button class="button" id="solution-btn" type="button">Voir la solution</button>
-          </div>
-          <div id="hint-box"></div>
-          <button class="button primary next-challenge" id="next-btn" type="button" hidden>Défi suivant →</button>
-        </div>
-
-        <div class="workshop-panel">
-          <label class="workshop-label" for="code-editor">Ton code</label>
-          <textarea id="code-editor" spellcheck="false" aria-label="Éditeur de code"></textarea>
-        </div>
-
-        <div class="workshop-panel">
-          <p class="workshop-label">Aperçu en direct</p>
-          <iframe id="preview" title="Aperçu de ton code" sandbox="allow-same-origin"></iframe>
-        </div>
-      </div>
-    </section>
-
-    <section class="section callout">
-      <h2>Comment ça marche</h2>
-      <p>Chaque défi te donne un code de départ et une consigne précise. Modifie le code, regarde l’aperçu changer en direct, puis clique « Vérifier mon code ». Les tests deviennent verts un par un. Bloqué ? Demande un indice, ils arrivent du plus léger au plus précis. La solution n’apparaît que si tu la demandes vraiment.</p>
-      <p>Cet atelier complète les leçons : lis d’abord la leçon, puis viens prouver ici que tu sais le faire. <a href="./">Retour au programme du cours</a>.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>CARBONE Learn</strong> — cours en ligne gratuits, en français.</p>
-    <p><a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
-  </footer>
-
-  <script src="../../assets/app.js?v=20261218-responsive"></script>
-  <script>
-const CHALLENGES = [
+window.CARBONE_CHALLENGES = [
 {
   id: "titre", lesson: "lecon-1-decouvrir-le-web.html", title: "Ton premier titre",
   text: "<p>Une page web commence par un grand titre, avec la balise <code>&lt;h1&gt;</code>, et un paragraphe avec <code>&lt;p&gt;</code>.</p><p><strong>Ta mission :</strong> remplace le texte du titre par ton prénom, et écris un paragraphe qui dit ta ville.</p>",
@@ -237,134 +150,42 @@ const CHALLENGES = [
 }
 ];
 
-const editor = document.getElementById("code-editor");
-const preview = document.getElementById("preview");
-const picker = document.getElementById("challenge-picker");
-let current = 0;
-let hintIndex = 0;
-const KEY = "carbone-learn-atelier";
-let done = [];
-try { done = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { done = []; }
-
-function saveDone() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
-
-function renderPicker() {
-  picker.innerHTML = "";
-  CHALLENGES.forEach((c, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "challenge-chip" + (i === current ? " active" : "") + (done.includes(c.id) ? " done" : "");
-    b.textContent = (done.includes(c.id) ? "✓ " : "") + (i + 1) + ". " + c.title;
-    b.addEventListener("click", () => loadChallenge(i));
-    picker.appendChild(b);
-  });
-  document.getElementById("atelier-progress-text").textContent = done.length + " défi" + (done.length > 1 ? "s" : "") + " réussi" + (done.length > 1 ? "s" : "") + " sur " + CHALLENGES.length;
-  document.getElementById("atelier-progress-bar").style.width = (done.length / CHALLENGES.length * 100) + "%";
+window.CARBONE_CHALLENGES.push(
+{
+  id: "premiere-page", title: "Ta première page, ici même",
+  text: "<p>Avant même d’installer quoi que ce soit, prouve que tu sais écrire une page : un titre <code>&lt;h1&gt;</code> et un paragraphe <code>&lt;p&gt;</code>.</p><p><strong>Ta mission :</strong> écris ton prénom dans le titre et ce que tu veux apprendre dans le paragraphe.</p>",
+  starter: "<!-- Écris ton h1 et ton p ici -->",
+  tests: [
+    ["Il y a un titre h1 avec ton texte", d => { const h = d.querySelector("h1"); return !!h && h.textContent.trim().length >= 2; }],
+    ["Il y a un paragraphe avec ton texte", d => { const p = d.querySelector("p"); return !!p && p.textContent.trim().length >= 10; }]
+  ],
+  hints: ["Commence par <h1>Ton prénom</h1>", "Puis <p>Je veux apprendre à créer des sites web.</p>"],
+  solution: "<h1>Bonjour, je suis Aïcha</h1>\n<p>Je veux apprendre à créer des sites web pour les commerces de mon quartier.</p>"
+},
+{
+  id: "cafe-structure", title: "La structure du site du café",
+  text: "<p>Le site du café commence par sa structure : en-tête avec navigation, section d’accueil, pied de page.</p><p><strong>Ta mission :</strong> construis le squelette : header avec le nom et un menu de liens d’ancre, main avec un h1 et un bouton lien vers #reservation, footer.</p>",
+  starter: "<!-- header + nav, main + h1 + lien réservation, footer -->",
+  tests: [
+    ["Il y a un header avec une navigation", d => !!d.querySelector("header nav")],
+    ["Le menu contient au moins 2 liens d’ancre", d => [...d.querySelectorAll("nav a[href^='#']")].length >= 2],
+    ["Il y a un main avec un h1", d => !!d.querySelector("main h1")],
+    ["Il y a un lien vers la réservation", d => !!d.querySelector("a[href='#reservation']")],
+    ["Il y a un footer", d => !!d.querySelector("footer")]
+  ],
+  hints: ["Menu : <nav><a href=\"#menu\">Menu</a> <a href=\"#reservation\">Réserver</a></nav>", "Bouton : <a href=\"#reservation\">Réserver une table</a> dans le main."],
+  solution: "<header>\n  <p><strong>Café Baobab</strong></p>\n  <nav><a href=\"#menu\">Menu</a> <a href=\"#horaires\">Horaires</a> <a href=\"#reservation\">Réserver</a></nav>\n</header>\n<main>\n  <h1>Le café de quartier, le goût de Conakry.</h1>\n  <a href=\"#reservation\">Réserver une table</a>\n</main>\n<footer><p>Café Baobab — Conakry</p></footer>"
+},
+{
+  id: "cafe-style", title: "L’identité visuelle du café",
+  text: "<p>On habille le café : en-tête coloré, bouton visible, texte lisible.</p><p><strong>Ta mission :</strong> donne un fond foncé à l’en-tête avec du texte clair, et une couleur vive au bouton de réservation.</p>",
+  starter: "<style>\n  /* header, bouton */\n</style>\n<header><p><strong>Café Baobab</strong></p></header>\n<main><h1>Bienvenue</h1><a class=\"bouton\" href=\"#reservation\">Réserver</a></main>",
+  tests: [
+    ["L’en-tête a un fond coloré", d => { const h = d.querySelector("header"); return !!h && getComputedStyle(h).backgroundColor !== "rgba(0, 0, 0, 0)"; }],
+    ["Le texte de l’en-tête est clair sur fond foncé", d => { const h = d.querySelector("header"); return !!h && getComputedStyle(h).color !== "rgb(0, 0, 0)"; }],
+    ["Le bouton a un fond coloré", d => { const b = d.querySelector(".bouton"); return !!b && getComputedStyle(b).backgroundColor !== "rgba(0, 0, 0, 0)"; }]
+  ],
+  hints: ["En-tête : header { background: #1e5c3a; color: #f4efe3; padding: 1rem; }", "Bouton : .bouton { background: #ffd23f; color: #161613; padding: 0.7rem 1.2rem; }"],
+  solution: "<style>\n  header { background: #1e5c3a; color: #f4efe3; padding: 1rem; }\n  .bouton { background: #ffd23f; color: #161613; padding: 0.7rem 1.2rem; text-decoration: none; font-weight: bold; }\n</style>\n<header><p><strong>Café Baobab</strong></p></header>\n<main><h1>Bienvenue</h1><a class=\"bouton\" href=\"#reservation\">Réserver</a></main>"
 }
-
-function updatePreview() {
-  preview.srcdoc = "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:system-ui,sans-serif;padding:1rem;color:#161613}</style></head><body>" + editor.value + "</body></html>";
-}
-
-function loadChallenge(i) {
-  current = i;
-  hintIndex = 0;
-  const c = CHALLENGES[i];
-  document.getElementById("challenge-step").textContent = "Défi " + (i + 1) + " sur " + CHALLENGES.length;
-  document.getElementById("defi-title").textContent = c.title;
-  document.getElementById("challenge-text").innerHTML = c.text + "<p><a href=\"" + c.lesson + "\">Relire la leçon correspondante</a></p>";
-  editor.value = c.starter;
-  document.getElementById("hint-box").innerHTML = "";
-  document.getElementById("challenge-feedback").textContent = "";
-  document.getElementById("next-btn").hidden = true;
-  const list = document.getElementById("test-list");
-  list.innerHTML = "";
-  c.tests.forEach(t => {
-    const li = document.createElement("li");
-    li.textContent = t[0];
-    list.appendChild(li);
-  });
-  renderPicker();
-  updatePreview();
-}
-
-document.getElementById("check-btn").addEventListener("click", () => {
-  updatePreview();
-  setTimeout(runTests, 400);
-});
-
-function runTests() {
-  const c = CHALLENGES[current];
-  const doc = preview.contentDocument;
-  const items = document.querySelectorAll("#test-list li");
-  let passed = 0;
-  c.tests.forEach((t, i) => {
-    let ok = false;
-    try { ok = !!t[1](doc, preview.contentWindow, editor.value); } catch (e) { ok = false; }
-    items[i].className = ok ? "pass" : "fail";
-    items[i].textContent = (ok ? "✓ " : "✗ ") + t[0];
-    if (ok) passed++;
-  });
-  const fb = document.getElementById("challenge-feedback");
-  if (passed === c.tests.length) {
-    fb.textContent = "Bravo ! Tous les tests passent. Défi réussi.";
-    if (!done.includes(c.id)) { done.push(c.id); saveDone(); }
-    renderPicker();
-    if (current < CHALLENGES.length - 1) document.getElementById("next-btn").hidden = false;
-    else fb.textContent = "Bravo ! Tu as terminé les 12 défis de l’atelier. Ta page personnelle est prête à montrer.";
-  } else {
-    fb.textContent = passed + " test" + (passed > 1 ? "s" : "") + " sur " + c.tests.length + " réussi" + (passed > 1 ? "s" : "") + ". Regarde les tests en rouge, corrige, puis revérifie. Un indice peut t’aider.";
-  }
-}
-
-document.getElementById("hint-btn").addEventListener("click", () => {
-  const c = CHALLENGES[current];
-  const box = document.getElementById("hint-box");
-  if (hintIndex < c.hints.length) {
-    const p = document.createElement("p");
-    p.className = "hint";
-    p.textContent = "Indice " + (hintIndex + 1) + " : " + c.hints[hintIndex];
-    box.appendChild(p);
-    hintIndex++;
-  } else {
-    const p = document.createElement("p");
-    p.className = "hint";
-    p.textContent = "Tu as tous les indices. Relis la leçon, ou regarde la solution puis réécris-la toi-même sans copier.";
-    box.appendChild(p);
-  }
-});
-
-document.getElementById("reset-btn").addEventListener("click", () => loadChallenge(current));
-
-document.getElementById("solution-btn").addEventListener("click", () => {
-  if (confirm("Voir la solution ? Essaie d’abord avec les indices, tu apprendras plus.")) {
-    editor.value = CHALLENGES[current].solution;
-    updatePreview();
-    document.getElementById("challenge-feedback").textContent = "Voici une solution possible. Lis-la, comprends chaque ligne, puis clique Recommencer et réécris-la toi-même.";
-  }
-});
-
-document.getElementById("next-btn").addEventListener("click", () => {
-  if (current < CHALLENGES.length - 1) {
-    loadChallenge(current + 1);
-    document.getElementById("defi").scrollIntoView({ behavior: "smooth" });
-  }
-});
-
-let timer = null;
-editor.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(updatePreview, 300); });
-editor.addEventListener("keydown", e => {
-  if (e.key === "Tab") {
-    e.preventDefault();
-    const s = editor.selectionStart;
-    editor.setRangeText("  ", s, editor.selectionEnd, "end");
-    updatePreview();
-  }
-});
-
-const startId = location.hash.replace("#", "");
-const startIndex = CHALLENGES.findIndex(c => c.id === startId);
-loadChallenge(startIndex >= 0 ? startIndex : 0);
-  </script>
-</body>
-</html>
+);
