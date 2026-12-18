@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="lecon-6-modele-de-boite">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 2 · CSS, l’apparence</p>
       <h1>Leçon 6 · Le modèle de boîte : marges, bordures, espacements</h1>
-      <p class="meta">≈ 25 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 55 min · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Comprendre content, padding, border et margin</li><li>Espacer les éléments sans les coller</li><li>Centrer un bloc et limiter sa largeur</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/modele-boite.svg" alt="Le modèle de boîte : contenu, padding, bordure, puis margin vers l’extérieur." width="800" height="450"><figcaption>Le modèle de boîte : contenu, padding, bordure, puis margin vers l’extérieur.</figcaption></figure>
       <div class="lesson-body">
 
 <p>En CSS, chaque élément est une boîte composée de quatre couches, de l’intérieur vers l’extérieur :</p>
@@ -62,6 +63,40 @@
   padding: 0 1rem;
 }</code></pre>
 <p><code>margin: 0 auto</code> signifie : zéro en haut et en bas, et les marges gauche/droite se partagent l’espace restant — le bloc se retrouve centré. Le <code>padding</code> latéral évite que le texte touche les bords sur téléphone.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Pourquoi les espacements font le design</h3>
+<p>Les débutants pensent que le design, ce sont les couleurs. En réalité, ce qui sépare une page amateur d'une page professionnelle, c'est surtout l'espace : des marges régulières, du vide autour des titres, des cartes qui respirent. L'œil comprend les groupes grâce aux distances : des éléments proches semblent liés, des éléments éloignés semblent séparés. Avant de changer une couleur, ajuste tes espacements, l'effet est souvent spectaculaire.</p>
+<h3>Padding ou margin, le bon réflexe</h3>
+<p>Le padding fait partie de la boîte : le fond coloré s'y étend, et la zone cliquable d'un bouton grandit avec lui. La margin est un vide transparent entre boîtes voisines. Pour agrandir un bouton facile à toucher au doigt, c'est donc le padding qu'on augmente. Pour éloigner deux cartes, c'est la margin, ou mieux le gap de Flexbox. Confondre les deux explique la plupart des « pourquoi mon fond ne couvre pas cette zone ? ».</p>
+<h3>box-sizing, la règle qui évite les calculs</h3>
+<p>Sans <code>border-box</code>, une boîte de 200 pixels avec 20 pixels de padding de chaque côté mesure en réalité 240 pixels : les mises en page débordent sans qu'on comprenne pourquoi. Avec <code>border-box</code>, la largeur annoncée inclut padding et bordure, comme on s'y attend naturellement. C'est pour cela qu'on le met sur tous les éléments, dès la première ligne de la feuille de style.</p>
+<pre><code>* { box-sizing: border-box; }
+
+.bouton {
+  padding: 0.9rem 1.6rem; /* grande zone facile à toucher */
+  border: 3px solid #161613;
+}</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Coller le texte aux bords :</strong> sans padding, le contenu touche la bordure et paraît étouffé. Donne de l'air.</li>
+<li><strong>Centrer avec des marges calculées à la main :</strong> max-width plus margin auto centre proprement, à toutes les tailles d'écran.</li>
+<li><strong>Oublier border-box :</strong> les largeurs débordent et les colonnes ne tiennent plus côte à côte.</li>
+<li><strong>Des espacements au hasard :</strong> choisis une échelle simple, par exemple 0.5, 1, 1.5 et 3 rem, et tiens-t'y.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Chaque élément est une boîte : contenu, padding, bordure, margin.</li>
+<li>Le padding agrandit la boîte et sa zone cliquable ; la margin sépare les boîtes.</li>
+<li>border-box rend les largeurs prévisibles.</li>
+<li>max-width et margin auto centrent et rendent le texte lisible.</li>
+<li>Des espacements réguliers font l'essentiel du design.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Ton bouton est difficile à toucher sur téléphone. Padding ou margin ?</summary><p>Padding : il agrandit la zone cliquable du bouton lui-même. La margin ne ferait que l'éloigner de ses voisins sans le rendre plus facile à viser.</p></details>
+<details><summary>Deux cartes de 50 % ne tiennent pas côte à côte. Quelle cause probable ?</summary><p>Sans border-box, leur padding et leurs bordures s'ajoutent aux 50 %, le total dépasse 100 % et la deuxième carte passe à la ligne. La règle * { box-sizing: border-box; } corrige cela.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_box_model/Introduction_to_the_CSS_box_model">MDN — Introduction au modèle de boîte CSS</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-6">

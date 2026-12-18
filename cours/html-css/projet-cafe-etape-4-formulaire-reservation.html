@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="projet-cafe-etape-4-formulaire-reservation">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Projet guidé · Le site d’un café</p>
       <h1>Étape 4 · Étape 4 · Le formulaire de réservation, pas à pas</h1>
-      <p class="meta">≈ 30 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 1 h · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Construire un formulaire de réservation complet, champ par champ</li><li>Utiliser les bons types de champs : date, heure, nombre, téléphone</li><li>Styliser le formulaire et vérifier le site sur téléphone</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/formulaire.svg" alt="Le formulaire de réservation, champ par champ, avec ses étiquettes." width="800" height="450"><figcaption>Le formulaire de réservation, champ par champ, avec ses étiquettes.</figcaption></figure>
       <div class="lesson-body">
 
 <p>Dernière étape : le formulaire de réservation. On le construit champ par champ, comme un vrai site de commerce. Ajoute cette section dans le <code>&lt;main&gt;</code>, après les horaires.</p>
@@ -101,6 +102,38 @@
 <h2>5. Vérification finale</h2>
 <p>Réduis la fenêtre à la largeur d’un téléphone : le menu passe à la ligne, les cartes s’empilent, le formulaire reste lisible. Clique chaque lien de navigation. Ton site de café est complet.</p>
 <p>Une limite honnête : pour l’instant, le formulaire n’envoie les réservations nulle part. Pour recevoir de vraies demandes, il faudra brancher un service de formulaires ou un petit serveur — ce sera l’objet d’un prochain cours. En attendant, tu sais construire la partie visible, proprement.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Demander juste ce qu'il faut</h3>
+<p>Chaque champ d'un formulaire est une petite friction : le visiteur doit comprendre, taper, vérifier. Sur téléphone, taper est lent, et chaque question en trop fait abandonner une partie des réservations. La règle : ne demande que ce dont le café a réellement besoin pour préparer la table. Nom, téléphone pour confirmer, jour, heure, nombre de personnes. Tout le reste, adresse, e-mail, préférences détaillées, peut attendre l'appel de confirmation.</p>
+<h3>Les bons types de champs changent tout sur mobile</h3>
+<p>Un champ date ouvre un calendrier, un champ heure un sélecteur d'heure, un champ téléphone le clavier numérique. Le visiteur tape moins, se trompe moins, et les données arrivent dans un format régulier, facile à traiter. C'est un exemple parfait de HTML bien choisi : le navigateur fait le travail, gratuitement, à condition de lui dire la nature de chaque information.</p>
+<h3>Et après l'envoi ?</h3>
+<p>Un formulaire statique, comme celui de ce projet, ne peut pas à lui seul transmettre la réservation : il faut un destinataire, un service de formulaires ou un petit serveur qui reçoit, vérifie et transmet, par exemple par e-mail ou message. En attendant ce prochain cours, retiens l'ordre des choses : d'abord une interface claire et validée côté navigateur, ensuite le branchement qui reçoit les données, avec une revérification côté serveur, car la validation du navigateur se contourne.</p>
+<pre><code>&lt;label for="date"&gt;Jour de la réservation&lt;/label&gt;
+&lt;input id="date" name="date" type="date" required&gt;
+
+&lt;label for="heure"&gt;Heure d’arrivée&lt;/label&gt;
+&lt;input id="heure" name="heure" type="time" required&gt;</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Trop de champs :</strong> chaque question en trop coûte des réservations. Garde l'essentiel.</li>
+<li><strong>Tout en type text :</strong> date, heure, téléphone et nombre ont leurs types, avec sélecteurs et claviers adaptés.</li>
+<li><strong>Étiquettes absentes ou non reliées :</strong> for et id doivent correspondre, sinon le formulaire est pénible et inaccessible.</li>
+<li><strong>Croire que le formulaire envoie tout seul :</strong> sans service ou serveur derrière, les données ne partent nulle part.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Un formulaire de réservation demande l'essentiel, rien de plus.</li>
+<li>Les types spécialisés offrent sélecteurs, claviers adaptés et validation.</li>
+<li>Étiquettes reliées et champs nommés sont indispensables.</li>
+<li>Recevoir les données demandera un service ou un serveur, revérification comprise.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Pourquoi type="tel" plutôt que type="text" pour le téléphone ?</summary><p>Parce que le téléphone affiche alors le clavier numérique, plus rapide et moins source d'erreurs, et le navigateur comprend la nature de l'information demandée.</p></details>
+<details><summary>Ton formulaire est parfait à l'écran. Le café reçoit-il les réservations ?</summary><p>Pas encore. Il manque le destinataire : un service de formulaires ou un serveur qui reçoit les envois et les transmet au café. L'interface est prête, le branchement viendra dans un prochain cours.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Forms">MDN — Les formulaires web</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-12">

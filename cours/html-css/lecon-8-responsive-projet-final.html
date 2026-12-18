@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="lecon-8-responsive-projet-final">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 3 · Projet final</p>
       <h1>Leçon 8 · Responsive et projet final : ta page personnelle</h1>
-      <p class="meta">≈ 40 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 1 h 15 · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Adapter ta page aux téléphones avec les media queries</li><li>Rendre les images fluides</li><li>Assembler tout le cours dans une page personnelle complète</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/responsive.svg" alt="Responsive : la même page s’adapte de l’ordinateur au téléphone." width="800" height="450"><figcaption>Responsive : la même page s’adapte de l’ordinateur au téléphone.</figcaption></figure>
       <div class="lesson-body">
 
 <p>La plupart de tes visiteurs viendront d’un téléphone. Une page <strong>responsive</strong> s’adapte à la largeur de l’écran au lieu d’obliger à zoomer.</p>
@@ -68,6 +69,40 @@
 </ol>
 <p>Quand elle te plaît, mets-la en ligne gratuitement avec GitHub Pages ou un hébergeur statique : tu auras une vraie adresse à partager. C’est exactement comme ça que ce site de cours est publié.</p>
 <p>Et ensuite ? Le cours JavaScript, pour rendre tes pages interactives. Tu as maintenant la base sur laquelle tout le web repose.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Penser téléphone d'abord</h3>
+<p>La majorité des visites d'un commerce à Conakry viennent d'un téléphone, souvent en pleine rue, avec une connexion moyenne. Concevoir d'abord pour ce petit écran force l'essentiel : un titre clair, un bouton d'action visible, des informations dans le bon ordre. Ensuite seulement, on enrichit pour les grands écrans. L'inverse, réduire un site d'ordinateur jusqu'à le faire tenir sur mobile, produit presque toujours des pages illisibles et des boutons impossibles à toucher.</p>
+<h3>Les points de rupture se choisissent au contenu</h3>
+<p>Une media query ne se place pas à la taille d'un modèle de téléphone précis, qui changera l'an prochain, mais à l'endroit où ton contenu commence à souffrir : le menu qui se serre, les cartes trop étroites, le titre qui déborde. Réduis lentement la fenêtre de ton navigateur et note la largeur où la page devient inconfortable : c'est là que ta media query doit vivre.</p>
+<h3>Tester comme un vrai visiteur</h3>
+<p>Réduire la fenêtre ne suffit pas. Teste sur un vrai téléphone si tu le peux : la taille réelle des doigts, la lumière du soleil, la lenteur du réseau changent tout. Vérifie que chaque bouton se touche sans zoomer, que le texte se lit sans plisser les yeux, et que l'action principale, appeler ou réserver, se trouve en quelques secondes.</p>
+<pre><code>@media (max-width: 640px) {
+  .menu-nav {
+    flex-direction: column; /* menu empilé sur petit écran */
+    align-items: flex-start;
+  }
+  .bouton { width: 100%; text-align: center; }
+}</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Oublier la meta viewport :</strong> sans elle, le téléphone dézoome la page et tout paraît minuscule.</li>
+<li><strong>Des largeurs fixes en pixels partout :</strong> elles débordent sur petit écran. Préfère max-width et des pourcentages.</li>
+<li><strong>Des zones tactiles minuscules :</strong> un lien de quelques pixels est intouchable au doigt ; vise de grandes zones avec du padding.</li>
+<li><strong>Ne tester que sur son ordinateur :</strong> le vrai test se fait sur téléphone, en conditions réelles.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Le responsive adapte la page à la largeur de l'écran, téléphone d'abord.</li>
+<li>Les images fluides ne dépassent jamais leur conteneur.</li>
+<li>Les media queries se placent là où le contenu commence à souffrir.</li>
+<li>Le projet final assemble tout le cours en une page réelle et montrable.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Ta page déborde horizontalement sur téléphone. Premiers suspects ?</summary><p>Une largeur fixe trop grande, une image sans max-width: 100 %, ou l'absence de border-box qui ajoute padding et bordures aux largeurs. Cherche l'élément qui dépasse en réduisant la fenêtre.</p></details>
+<details><summary>Pourquoi concevoir pour le téléphone avant l'ordinateur ?</summary><p>Parce que le petit écran force à hiérarchiser l'essentiel, et qu'agrandir ensuite est facile. L'inverse oblige à compresser, et le résultat mobile est presque toujours illisible.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_media_queries/Using_media_queries">MDN — Utiliser les media queries</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-8">

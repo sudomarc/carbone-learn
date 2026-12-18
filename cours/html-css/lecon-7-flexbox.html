@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="lecon-7-flexbox">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 2 · CSS, l’apparence</p>
       <h1>Leçon 7 · Mettre en page avec Flexbox</h1>
-      <p class="meta">≈ 30 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 1 h · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Aligner des éléments sur une ligne ou une colonne</li><li>Répartir l’espace avec justify-content et gap</li><li>Construire une barre de navigation et une rangée de cartes</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/flexbox.svg" alt="Flexbox répartit les éléments sur une ligne et les fait passer à la ligne quand la place manque." width="800" height="450"><figcaption>Flexbox répartit les éléments sur une ligne et les fait passer à la ligne quand la place manque.</figcaption></figure>
       <div class="lesson-body">
 
 <p>Flexbox range les éléments d’un conteneur sur un axe. On l’active sur le parent, et les enfants s’alignent :</p>
@@ -67,6 +68,40 @@
   flex: 1 1 14rem;
 }</code></pre>
 <p><code>flex: 1 1 14rem</code> dit : chaque carte vise 14rem de large, grandit pour remplir la ligne, et passe à la ligne suivante si nécessaire. Trois cartes deviennent une rangée sur ordinateur et une colonne sur petit téléphone, sans aucun calcul.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Deux axes, toujours</h3>
+<p>Flexbox raisonne sur deux axes : l'axe principal, dans le sens de rangement, et l'axe transversal, perpendiculaire. Par défaut, l'axe principal est horizontal : <code>justify-content</code> répartit donc horizontalement et <code>align-items</code> verticalement. Mais si tu passes en <code>flex-direction: column</code>, les axes tournent : justify-content agit alors verticalement. La plupart des confusions de débutants viennent de là. Avant de régler, demande-toi : « dans quel sens mes éléments sont-ils rangés ? »</p>
+<h3>Le conteneur décide, les enfants obéissent</h3>
+<p>En Flexbox, on ne positionne pas chaque enfant un par un : on donne des règles au parent, et les enfants suivent. C'est un changement de mentalité qui rend les mises en page robustes : ajoute une quatrième carte, retire-en une, la rangée se réorganise seule. Le même principe vaut pour un menu de navigation d'un commerce : un lien de plus ne casse rien.</p>
+<h3>Grandir, rétrécir, passer à la ligne</h3>
+<p>La propriété <code>flex: 1 1 14rem</code> répond à trois questions : l'élément peut-il grandir pour remplir l'espace libre, peut-il rétrécir si la place manque, et quelle est sa taille de départ ? Combinée à <code>flex-wrap: wrap</code> sur le parent, elle produit des rangées qui s'adaptent toutes seules du grand écran au téléphone, sans media query. C'est l'outil parfait pour des cartes de menu, de produits ou de services.</p>
+<pre><code>.entete {
+  display: flex;
+  justify-content: space-between; /* logo à gauche, menu à droite */
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Mettre display flex sur les enfants :</strong> c'est le parent, le conteneur, qui reçoit display: flex.</li>
+<li><strong>Confondre justify et align :</strong> repère d'abord le sens de rangement, les axes suivent.</li>
+<li><strong>Des marges partout au lieu de gap :</strong> gap espace régulièrement, sans marge parasite aux extrémités.</li>
+<li><strong>Oublier flex-wrap :</strong> sans lui, les éléments s'écrasent au lieu de passer à la ligne sur petit écran.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Flexbox range les enfants d'un conteneur sur un axe principal.</li>
+<li>justify-content répartit sur l'axe principal, align-items sur l'autre.</li>
+<li>gap espace proprement, flex-wrap autorise le retour à la ligne.</li>
+<li>flex: 1 1 14rem crée des cartes qui s'adaptent toutes seules.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>En flex-direction: column, que fait justify-content: center ?</summary><p>Il centre les éléments verticalement, car l'axe principal est devenu vertical. C'est le piège classique : justify suit toujours l'axe principal, pas toujours l'horizontale.</p></details>
+<details><summary>Pourquoi gap vaut-il mieux que des marges sur chaque carte ?</summary><p>Gap ne met de l'espace qu'entre les éléments, jamais aux extrémités, et reste régulier quand les cartes passent à la ligne. Les marges créent des décalages aux bords qu'il faut ensuite corriger.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox">MDN — Concepts de base de Flexbox</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-7">

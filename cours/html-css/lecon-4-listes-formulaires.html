@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="lecon-4-listes-formulaires">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 1 · HTML, la structure</p>
       <h1>Leçon 4 · Listes, tableaux et formulaires</h1>
-      <p class="meta">≈ 25 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 55 min · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Créer des listes à puces et numérotées</li><li>Présenter des données dans un tableau</li><li>Construire un formulaire avec des étiquettes accessibles</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/formulaire.svg" alt="Anatomie d’un formulaire : chaque étiquette est reliée à son champ." width="800" height="450"><figcaption>Anatomie d’un formulaire : chaque étiquette est reliée à son champ.</figcaption></figure>
       <div class="lesson-body">
 
 <h2>Les listes</h2>
@@ -76,6 +77,36 @@
   &lt;button type=&quot;submit&quot;&gt;Envoyer&lt;/button&gt;
 &lt;/form&gt;</code></pre>
 <p>Le <code>type</code> compte : <code>type="email"</code> fait vérifier le format par le navigateur et affiche le bon clavier sur téléphone. <code>required</code> empêche l’envoi d’un champ vide. Pour l’instant, ton formulaire n’envoie nulle part — il faudra un serveur ou un service pour recevoir les messages, ce sera un autre cours.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Choisir la bonne structure de données</h3>
+<p>Listes et tableaux ne sont pas des décorations : ils disent comment l'information s'organise. Une liste convient à des éléments de même nature, ingrédients, services, étapes. Un tableau convient quand chaque ligne croise plusieurs colonnes, comme des horaires ou des prix par jour. Si tu hésites, demande-toi : « est-ce que je lirais cela en lignes et colonnes ? » Si oui, tableau ; sinon, liste. Les lecteurs d'écran annoncent ces structures, ce qui aide énormément à comprendre.</p>
+<h3>Le formulaire, une conversation</h3>
+<p>Un bon formulaire pose ses questions dans l'ordre naturel, une par ligne, avec des étiquettes visibles au-dessus des champs, jamais seulement en texte fantôme dans le champ qui disparaît dès qu'on tape. Chaque champ supplémentaire fait abandonner des visiteurs : ne demande que le nécessaire. Pour une réservation de café, nom, téléphone, jour, heure et nombre de personnes suffisent ; l'adresse complète et la date de naissance n'ont rien à y faire.</p>
+<h3>La validation gratuite du navigateur</h3>
+<p>Les types de champs donnent des contrôles sans une ligne de JavaScript : <code>type="email"</code> vérifie le format, <code>type="number"</code> avec min et max borne les valeurs, <code>required</code> bloque l'envoi vide, et le téléphone affiche le clavier adapté. C'est un premier filet de sécurité, pas le seul : le jour où un serveur recevra les données, il devra revérifier, car un visiteur malveillant peut contourner le navigateur.</p>
+<pre><code>&lt;label for="personnes"&gt;Nombre de personnes&lt;/label&gt;
+&lt;input id="personnes" name="personnes"
+       type="number" min="1" max="12" value="2" required&gt;</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Étiquettes non reliées :</strong> sans for et id correspondants, cliquer l'étiquette ne place pas le curseur et le lecteur d'écran ne sait pas quoi annoncer.</li>
+<li><strong>Des champs sans name :</strong> sans attribut name, la valeur du champ ne partira jamais vers le serveur.</li>
+<li><strong>Tout en type text :</strong> date, heure, e-mail et nombre ont leurs types, avec claviers et contrôles adaptés.</li>
+<li><strong>Tableaux de mise en page :</strong> un tableau sert aux données, jamais à aligner des blocs ; c'est le rôle de Flexbox.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Liste pour des éléments de même nature, tableau pour lignes et colonnes.</li>
+<li>Chaque champ a une étiquette reliée par for et id, et un name.</li>
+<li>Les types de champs offrent claviers adaptés et validation gratuite.</li>
+<li>Un formulaire court et clair reçoit plus de réponses qu'un long questionnaire.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Pourquoi l'attribut name est-il indispensable alors que le champ s'affiche sans lui ?</summary><p>Parce que name est l'étiquette sous laquelle la valeur voyage vers le serveur. Sans name, le champ existe à l'écran mais sa réponse n'est jamais envoyée.</p></details>
+<details><summary>La validation du navigateur suffit-elle pour un vrai site ?</summary><p>Non. Elle aide les visiteurs honnêtes, mais elle se contourne. Le serveur qui reçoit les données doit toujours revérifier avant de les utiliser ou de les enregistrer.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/form">MDN — L'élément de formulaire form</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-4">

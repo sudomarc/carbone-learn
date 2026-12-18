@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="lecon-3-textes-liens-images">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 1 · HTML, la structure</p>
       <h1>Leçon 3 · Textes, liens et images</h1>
-      <p class="meta">≈ 25 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 55 min · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Mettre du texte en valeur avec strong et em</li><li>Créer des liens vers d’autres pages et sites</li><li>Afficher des images accessibles avec un texte alternatif</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/liens-images.svg" alt="Un lien dit où l’on va ; une image se décrit avec son texte alternatif." width="800" height="450"><figcaption>Un lien dit où l’on va ; une image se décrit avec son texte alternatif.</figcaption></figure>
       <div class="lesson-body">
 
 <h2>Le texte</h2>
@@ -50,6 +51,36 @@
 <pre><code>&lt;img src=&quot;photo.jpg&quot; alt=&quot;Portrait de l’auteur devant son ordinateur&quot;&gt;</code></pre>
 <p>Le texte alternatif s’affiche si l’image ne charge pas, et il est lu aux personnes malvoyantes. Une image purement décorative prend un <code>alt</code> vide : <code>alt=""</code>. Ne mets jamais le nom du fichier comme texte alternatif, ça n’aide personne.</p>
 <p>Attention au poids : une photo de téléphone peut peser plusieurs mégaoctets et rendre la page lente, surtout avec une connexion mobile. Redimensionne et compresse tes images avant de les publier.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Un lien est une promesse</h3>
+<p>Le texte d'un lien doit annoncer la destination, parce que les visiteurs lisent les liens en diagonale et que les lecteurs d'écran peuvent lister tous les liens d'une page hors contexte. « Voir les horaires du café » tient sa promesse ; « clique ici » ne dit rien. Pense aussi aux liens relatifs : <code>menu.html</code> désigne un fichier voisin, <code>../index.html</code> remonte d'un dossier. Quand tu déplaceras ton site en ligne, les liens relatifs continueront de fonctionner, contrairement aux chemins de ton ordinateur.</p>
+<h3>Les images : le poids invisible</h3>
+<p>Une photo prise au téléphone peut peser plusieurs mégaoctets, soit plus que tout le reste de ta page réuni. Sur une connexion mobile à Conakry, elle peut prendre de longues secondes et coûter des données au visiteur. Avant de publier : redimensionne l'image à la taille d'affichage réelle, compresse-la, et choisis le bon format, JPG pour les photos, PNG pour les logos et captures nettes. Ton site paraîtra instantané, et c'est une qualité que les clients remarquent.</p>
+<h3>Le texte alternatif, un vrai contenu</h3>
+<p>Le <code>alt</code> n'est pas une formalité : c'est le texte que liront les personnes malvoyantes et celui qui s'affichera si l'image échoue. Décris ce que l'image apporte : « Le comptoir du café avec ses pâtisseries du matin » plutôt que « image1.jpg ». Si l'image est purement décorative, un alt vide dit aux lecteurs d'écran de l'ignorer poliment.</p>
+<pre><code>&lt;a href="menu.html"&gt;Voir le menu et les prix&lt;/a&gt;
+&lt;img src="images/comptoir.jpg"
+     alt="Le comptoir du café avec ses pâtisseries du matin"&gt;</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Des liens « clique ici » :</strong> remplace-les par des textes qui décrivent la destination.</li>
+<li><strong>Des images énormes :</strong> redimensionne et compresse avant publication, toujours.</li>
+<li><strong>Un alt absent ou égal au nom du fichier :</strong> écris une vraie description, ou un alt vide si l'image est décorative.</li>
+<li><strong>Des chemins d'image cassés :</strong> vérifie l'orthographe exacte du nom et du dossier, majuscules comprises ; les serveurs y sont sensibles.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>strong et em portent du sens, pas seulement du style.</li>
+<li>Un lien annonce sa destination ; les chemins relatifs survivent à la publication.</li>
+<li>Chaque image a un texte alternatif utile, ou vide si elle est décorative.</li>
+<li>Le poids des images décide de la vitesse réelle de ta page sur mobile.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Ton image s'affiche chez toi mais pas une fois le site en ligne. Causes probables ?</summary><p>Le chemin ou le nom ne correspond pas exactement : majuscule différente, dossier oublié, ou image jamais envoyée sur l'hébergeur. Les serveurs distinguent Photo.jpg et photo.jpg.</p></details>
+<details><summary>Quand faut-il mettre un alt vide ?</summary><p>Quand l'image est purement décorative et n'apporte aucune information : un fond, un motif. Le lecteur d'écran l'ignore alors au lieu d'annoncer un nom de fichier inutile.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/a">MDN — L'élément de lien a</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-3">

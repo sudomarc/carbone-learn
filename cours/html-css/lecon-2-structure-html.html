@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="lecon-2-structure-html">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 1 · HTML, la structure</p>
       <h1>Leçon 2 · La structure d’une page HTML</h1>
-      <p class="meta">≈ 20 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 50 min · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Lire et écrire des balises HTML</li><li>Distinguer l’en-tête (head) du corps (body)</li><li>Structurer une page avec header, main et footer</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/structure-html.svg" alt="L’arbre HTML : head contient les informations invisibles, body contient tout ce qui s’affiche." width="800" height="450"><figcaption>L’arbre HTML : head contient les informations invisibles, body contient tout ce qui s’affiche.</figcaption></figure>
       <div class="lesson-body">
 
 <p>Le HTML est fait de <strong>balises</strong>. Une balise ouvrante, du contenu, une balise fermante :</p>
@@ -73,6 +74,40 @@
   &lt;/footer&gt;
 &lt;/body&gt;</code></pre>
 <p>Retiens aussi la hiérarchie des titres : un seul <code>&lt;h1&gt;</code> par page (le titre principal), puis des <code>&lt;h2&gt;</code> pour les sections, des <code>&lt;h3&gt;</code> pour les sous-sections. On ne choisit pas un titre pour sa taille — la taille, c’est le travail du CSS — mais pour son niveau dans le plan.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Le HTML décrit du sens, pas de l'apparence</h3>
+<p>Quand tu écris <code>&lt;h2&gt;</code>, tu ne dis pas « texte gros et gras », tu dis « ceci est un titre de section ». Cette distinction compte pour trois publics : les moteurs de recherche, qui comprennent le plan de ta page ; les lecteurs d'écran, qui permettent aux personnes malvoyantes de naviguer de titre en titre ; et toi-même dans six mois, qui reliras ton code. Choisir une balise pour sa taille par défaut est donc une erreur de débutant classique : la taille se règle en CSS.</p>
+<h3>L'imbrication : des boîtes dans des boîtes</h3>
+<p>Les balises s'imbriquent comme des poupées : une section contient des paragraphes, un paragraphe contient des liens. La règle d'or : on ferme dans l'ordre inverse de l'ouverture. L'indentation, les espaces en début de ligne, rend cette hiérarchie visible d'un coup d'œil. VS Code peut réindenter automatiquement ton fichier, cherche « Formater le document » dans ses menus.</p>
+<pre><code>&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Nos services&lt;/h2&gt;
+    &lt;p&gt;Nous créons des sites pour les commerces de Conakry.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+<h3>Le head, la carte d'identité de la page</h3>
+<p>Le <code>&lt;head&gt;</code> ne s'affiche pas, mais il décide de beaucoup : le titre de l'onglet, l'encodage des accents, l'adaptation au téléphone, et plus tard la description que Google montrera dans ses résultats. Un head soigné, c'est la différence entre une page qui a l'air professionnelle dans un onglet ou un partage WhatsApp, et une page anonyme.</p>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Plusieurs h1 ou des titres sautés :</strong> un seul h1, puis h2, h3 dans l'ordre, sans passer de h2 à h4.</li>
+<li><strong>Des div partout :</strong> <code>&lt;div&gt;</code> ne dit rien du sens. Préfère header, nav, main, section, article, footer quand ils correspondent.</li>
+<li><strong>Balises croisées :</strong> <code>&lt;p&gt;&lt;strong&gt;texte&lt;/p&gt;&lt;/strong&gt;</code> est faux ; on ferme strong avant p.</li>
+<li><strong>Oublier lang="fr" :</strong> sans lui, les lecteurs d'écran prononcent ton français avec un accent anglais, et les navigateurs proposent de traduire.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Chaque balise porte un sens ; l'apparence viendra du CSS.</li>
+<li>Le squelette : doctype, html, head invisible, body visible.</li>
+<li>Les zones de la page se nomment : header, nav, main, footer.</li>
+<li>Un seul h1, une hiérarchie de titres régulière, une imbrication propre.</li>
+<li>L'indentation rend la structure lisible pour les humains.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Tu veux un petit texte en gras au milieu d'un paragraphe. Titre h3 ou strong ?</summary><p>Strong. Un titre annonce une section dans le plan de la page ; strong marque une importance locale dans le texte. La taille et le gras se règlent ensuite en CSS si besoin.</p></details>
+<details><summary>À quoi sert la balise meta viewport ?</summary><p>Elle dit au navigateur du téléphone d'afficher la page à la largeur réelle de l'écran, au lieu de la dézoomer comme un écran d'ordinateur. Sans elle, le texte paraît minuscule sur mobile.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Web/HTML">MDN — HTML, le langage de balisage hypertexte</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-2">

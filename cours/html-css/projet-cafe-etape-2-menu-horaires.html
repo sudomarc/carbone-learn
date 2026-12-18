@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="projet-cafe-etape-2-menu-horaires">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Projet guidé · Le site d’un café</p>
       <h1>Étape 2 · Étape 2 · Le menu et les horaires</h1>
-      <p class="meta">≈ 25 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 55 min · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Présenter le menu en cartes avec prix</li><li>Afficher les horaires dans un tableau</li><li>Garder un HTML propre et lisible</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/cafe-site.svg" alt="Le menu en cartes et les horaires : le cœur du site du café." width="800" height="450"><figcaption>Le menu en cartes et les horaires : le cœur du site du café.</figcaption></figure>
       <div class="lesson-body">
 
 <p>On continue dans le même fichier. Ajoute ces deux sections dans le <code>&lt;main&gt;</code>, juste après la section d’accueil.</p>
@@ -76,6 +77,38 @@
   &lt;/table&gt;
 &lt;/section&gt;</code></pre>
 <p>Recharge la page et clique sur « Menu » puis « Horaires » dans la navigation : les ancres doivent te faire descendre aux bonnes sections. Si rien ne se passe, vérifie que l’<code>id</code> de la section correspond exactement au lien.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Le menu, le cœur commercial de la page</h3>
+<p>Pour un café, le menu est la section que les visiteurs cherchent en premier, souvent depuis un téléphone, en marchant. Chaque produit doit donc se lire en une seconde : nom clair, description courte qui donne envie, prix visible sans chercher. Évite les descriptions interminables et les prix cachés : un visiteur qui ne trouve pas le prix suppose qu'il est élevé et part ailleurs.</p>
+<h3>Des cartes prêtes pour le style</h3>
+<p>Chaque produit est un <code>article</code> autonome, rangé dans un conteneur <code>cartes</code>. Cette préparation paiera à l'étape 3 : Flexbox alignera les cartes sans toucher au HTML. C'est une habitude de professionnel : structurer en pensant à la présentation future, sans mélanger les deux langages. Si demain le café ajoute dix produits, on copiera le même bloc article, et la mise en page suivra toute seule.</p>
+<h3>Les horaires, une information de confiance</h3>
+<p>Des horaires faux ou absents font perdre des clients qui se déplacent pour rien. Le tableau les présente sans ambiguïté, jour par jour. Sur un vrai site, on ajouterait le numéro de téléphone bien visible à côté, car beaucoup de visiteurs préfèrent appeler pour confirmer avant de se déplacer.</p>
+<pre><code>&lt;article class="carte"&gt;
+  &lt;h3&gt;Jus de gingembre frais&lt;/h3&gt;
+  &lt;p&gt;Pressé chaque matin, servi bien frais.&lt;/p&gt;
+  &lt;p class="prix"&gt;15 000 GNF&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Prix absents ou cachés :</strong> affiche-les clairement, c'est ce que le visiteur cherche.</li>
+<li><strong>Descriptions trop longues :</strong> une phrase courte et appétissante vaut mieux qu'un paragraphe.</li>
+<li><strong>Horaires en texte libre confus :</strong> le tableau jour par jour évite les malentendus.</li>
+<li><strong>Cartes sans conteneur commun :</strong> sans le parent cartes, Flexbox ne pourra pas les aligner à l'étape suivante.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Chaque produit : un article, un nom, une description courte, un prix visible.</li>
+<li>Le conteneur prépare l'alignement Flexbox de l'étape suivante.</li>
+<li>Les horaires en tableau sont clairs et inspirent confiance.</li>
+<li>La structure pensée tôt rend les ajouts futurs faciles.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Le café ajoute un nouveau produit. Que dois-tu modifier dans le CSS ?</summary><p>Rien. Tu copies un bloc article dans le conteneur cartes, tu changes le texte, et Flexbox place la nouvelle carte automatiquement. C'est le bénéfice d'une structure régulière.</p></details>
+<details><summary>Pourquoi un tableau pour les horaires plutôt qu'un paragraphe ?</summary><p>Parce que l'information croise des jours et des heures : lignes et colonnes. Le tableau se lit vite, s'aligne proprement et est annoncé correctement par les lecteurs d'écran.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/table">MDN — L'élément de tableau table</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-10">

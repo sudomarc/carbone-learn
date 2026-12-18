@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="lecon-5-premiers-styles-css">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 2 · CSS, l’apparence</p>
       <h1>Leçon 5 · Premiers styles avec CSS</h1>
-      <p class="meta">≈ 25 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 55 min · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Relier une feuille de style à ta page</li><li>Cibler des éléments avec des sélecteurs et des classes</li><li>Changer couleurs, polices et tailles</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/css-selecteur.svg" alt="Anatomie d’une règle CSS : un sélecteur, des propriétés, des valeurs." width="800" height="450"><figcaption>Anatomie d’une règle CSS : un sélecteur, des propriétés, des valeurs.</figcaption></figure>
       <div class="lesson-body">
 
 <p>Le CSS s’écrit dans un fichier séparé, par exemple <code>styles.css</code>, relié à la page dans le <code>&lt;head&gt;</code> :</p>
@@ -63,6 +64,40 @@ p {
 <li><code>line-height: 1.6</code> aère les lignes et rend le texte beaucoup plus lisible.</li>
 </ul>
 <p>Attention au contraste : un texte gris clair sur fond blanc est illisible pour beaucoup de gens, surtout en plein soleil sur un téléphone. Vise un texte foncé sur fond clair, ou l’inverse, avec un écart franc.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>La cascade, le C de CSS</h3>
+<p>CSS signifie feuilles de style en cascade : plusieurs règles peuvent viser le même élément, et le navigateur arbitre. En simplifiant, une règle plus précise gagne sur une règle générale : une classe bat un nom de balise, et à précision égale, la dernière règle écrite gagne. Comprendre cela évite le piège classique du débutant qui ajoute des règles partout sans comprendre pourquoi rien ne change. Quand un style ne s'applique pas, cherche d'abord quelle règle plus précise l'écrase.</p>
+<h3>Classes réutilisables, comme des uniformes</h3>
+<p>Une classe est un uniforme qu'on peut donner à plusieurs éléments : toutes les cartes, tous les boutons, tous les prix. Tu définis l'apparence une fois, tu l'appliques partout, et le jour où la couleur change, une seule ligne à modifier. C'est l'inverse du style écrit directement dans chaque balise, impossible à maintenir. Nomme tes classes par leur rôle, <code>.carte</code>, <code>.prix</code>, <code>.bouton</code>, pas par leur apparence du moment, <code>.texte-rouge</code>, qui deviendra mensonger le jour où il passe au vert.</p>
+<h3>Les unités qui respectent le visiteur</h3>
+<p>Le <code>rem</code> est relatif à la taille de texte choisie par l'utilisateur dans son navigateur. Quelqu'un qui a réglé une grande police parce qu'il voit mal verra ton site grandir proportionnellement. Le pixel, lui, impose ta taille à tout le monde. Pour les textes et les espacements, préfère donc rem ; garde les pixels pour les bordures fines.</p>
+<pre><code>.prix {
+  color: #1e5c3a;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+/* Une classe, réutilisée sur chaque prix du menu. */</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Accolades ou point-virgule oubliés :</strong> une seule faute peut annuler toute la règle suivante. Relis la ponctuation.</li>
+<li><strong>Oublier le point devant la classe :</strong> <code>important</code> vise une balise, <code>.important</code> vise la classe.</li>
+<li><strong>Styles dans chaque balise :</strong> impossible à maintenir ; regroupe dans la feuille de style avec des classes.</li>
+<li><strong>Contraste faible :</strong> gris clair sur blanc illisible en plein soleil. Teste ton texte dehors, sur un téléphone.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Une règle CSS : un sélecteur, des propriétés, des valeurs.</li>
+<li>La cascade arbitre entre règles concurrentes ; la plus précise gagne.</li>
+<li>Les classes nomment des rôles réutilisables, définis une seule fois.</li>
+<li>Le rem respecte la taille de texte choisie par le visiteur.</li>
+<li>Le contraste décide de la lisibilité réelle, surtout sur mobile.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Ton paragraphe reste noir alors que tu as écrit p { color: green; }. Que suspecter ?</summary><p>Une règle plus précise qui écrase la tienne, par exemple une classe sur ce paragraphe, ou une faute de ponctuation qui invalide la règle, ou encore la feuille de style mal reliée à la page.</p></details>
+<details><summary>Pourquoi nommer une classe .prix plutôt que .texte-vert ?</summary><p>Parce que le rôle ne changera pas, alors que la couleur peut changer. Le jour où les prix passent en noir, .prix reste vrai, .texte-vert devient un mensonge dans le code.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Web/CSS">MDN — CSS, les feuilles de style en cascade</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-5">

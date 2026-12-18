@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="projet-cafe-etape-3-style-css">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Projet guidé · Le site d’un café</p>
       <h1>Étape 3 · Étape 3 · Le style du café en CSS</h1>
-      <p class="meta">≈ 30 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 1 h · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Créer la feuille de style et l’identité visuelle du café</li><li>Aligner l’en-tête et les cartes avec Flexbox</li><li>Styliser le tableau des horaires</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/flexbox.svg" alt="Flexbox aligne l’en-tête et les cartes du menu." width="800" height="450"><figcaption>Flexbox aligne l’en-tête et les cartes du menu.</figcaption></figure>
       <div class="lesson-body">
 
 <p>Crée maintenant le fichier <code>styles.css</code> dans le même dossier. On y va bloc par bloc : après chaque bloc, enregistre et recharge pour voir l’effet.</p>
@@ -103,6 +104,40 @@ th { background: #1e5c3a; color: #f4efe3; }
 
 footer { padding: 1.5rem 1rem; text-align: center; }</code></pre>
 <p>Recharge : le site a maintenant une identité — vert forêt, papier chaud, jaune en accent. Réduis la fenêtre : les cartes passent à la ligne toutes seules grâce à <code>flex-wrap</code>.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Une identité en trois couleurs</h3>
+<p>Le café fictif de l'exemple utilise trois couleurs : un vert profond pour l'identité, un fond papier chaud pour la douceur, un jaune pour l'action. Trois couleurs suffisent à presque tous les sites de commerce. Le piège du débutant est d'en ajouter une par section, jusqu'à obtenir un arc-en-ciel illisible. Choisis une couleur principale, une couleur de fond, une couleur d'accent pour les boutons et les prix, et tiens-toi à ce trio dans tout le site.</p>
+<h3>Styliser bloc par bloc, vérifier à chaque fois</h3>
+<p>La méthode de cette étape, un bloc de CSS puis un rechargement, n'est pas une lenteur : c'est un diagnostic permanent. Si la page casse, tu sais exactement quel bloc vient de causer le problème. Les professionnels travaillent ainsi, par petites touches vérifiées, plutôt qu'en écrivant deux cents lignes d'un coup puis en cherchant l'erreur pendant une heure.</p>
+<h3>Le bouton doit se voir et se toucher</h3>
+<p>Le bouton de réservation est l'action qui rapporte des clients : il doit contraster avec tout le reste et offrir une grande zone tactile. Couleur d'accent, texte gras, padding généreux. Sur un téléphone tenu d'une main dans la rue, un petit lien discret ne sera jamais touché ; un gros bouton jaune, si.</p>
+<pre><code>.bouton {
+  display: inline-block;
+  background: #ffd23f;
+  padding: 0.9rem 1.6rem;
+  border: 3px solid #161613;
+  font-weight: bold;
+}</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Trop de couleurs :</strong> limite-toi à une principale, un fond, un accent.</li>
+<li><strong>Écrire tout le CSS d'un coup :</strong> avance bloc par bloc en rechargeant, pour localiser les erreurs immédiatement.</li>
+<li><strong>Feuille de style non reliée :</strong> si rien ne change, vérifie le lien vers styles.css et l'orthographe du nom de fichier.</li>
+<li><strong>Bouton discret :</strong> l'action principale doit être l'élément le plus visible de la section.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Trois couleurs suffisent : identité, fond, accent.</li>
+<li>On stylise bloc par bloc en vérifiant après chaque bloc.</li>
+<li>Flexbox aligne l'en-tête et les cartes préparées à l'étape 2.</li>
+<li>Le bouton d'action contraste fort et se touche facilement.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Aucun style ne s'applique à ta page. Quelles sont les trois vérifications ?</summary><p>Le lien vers styles.css est-il dans le head, le nom du fichier est-il exactement styles.css, et le fichier est-il enregistré ? Ensuite seulement, cherche une faute de ponctuation dans le CSS.</p></details>
+<details><summary>Pourquoi limiter le site à trois couleurs ?</summary><p>Parce que la cohérence crée la confiance et la lisibilité. Chaque couleur supplémentaire dilue l'identité et rend les actions importantes moins visibles.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_flexible_box_layout">MDN — La disposition en boîtes flexibles</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-11">

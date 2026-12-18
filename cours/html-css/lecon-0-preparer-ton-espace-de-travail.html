@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="lecon-0-preparer-ton-espace-de-travail">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 0 · Partir de zéro</p>
       <h1>Leçon 0 · Préparer ton espace de travail, même si tu n’as jamais touché un ordinateur</h1>
-      <p class="meta">≈ 45 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 1 h · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Comprendre les mots de base : fichier, dossier, navigateur, onglet</li><li>Créer ton dossier de travail et y ranger tes fichiers</li><li>Installer l’éditeur de code gratuit Visual Studio Code</li><li>Ouvrir, modifier, enregistrer et recharger ta première page</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/espace-travail.svg" alt="Ton espace de travail : un dossier pour tes fichiers, un éditeur pour écrire le code, un navigateur pour voir le résultat." width="800" height="450"><figcaption>Ton espace de travail : un dossier pour tes fichiers, un éditeur pour écrire le code, un navigateur pour voir le résultat.</figcaption></figure>
       <div class="lesson-body">
 
 <p>Cette leçon est pour toi si tu n’as <strong>jamais touché un ordinateur</strong>, ou presque. On avance lentement, un geste à la fois. À chaque étape, je te dis ce que tu dois voir à l’écran. Si ce n’est pas ce que tu vois, arrête-toi, relis l’étape, et réessaie : tu ne peux rien casser.</p>
@@ -112,6 +113,39 @@
 <li><strong>J’ai peur de casser l’ordinateur :</strong> écrire des fichiers dans ton dossier ne peut rien casser. Le pire qui puisse arriver, c’est une page moche — et ça se corrige.</li>
 </ul>
 <p>Ton espace de travail est prêt : un dossier, un éditeur, un navigateur, et la boucle écrire-enregistrer-recharger. La leçon suivante t’explique ce que signifient les lignes que tu viens de taper.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Pourquoi un seul dossier change tout</h3>
+<p>Un ordinateur range des milliers de fichiers. Si tes pages sont éparpillées entre le Bureau, Téléchargements et Documents, tu perdras du temps à chaque séance, et tes liens entre fichiers casseront dès que tu déplaceras quelque chose. Un dossier unique, <code>apprendre-le-web</code>, joue le rôle d'un classeur : tout ton cours vit dedans, tu peux le copier sur une clé USB en un geste, et l'éditeur comme le navigateur savent toujours où regarder.</p>
+<h3>Ce qui se passe quand tu enregistres</h3>
+<p>Quand tu tapes dans l'éditeur, le texte n'existe d'abord que dans la mémoire de l'ordinateur, comme une phrase qu'on retient sans l'écrire. Enregistrer, c'est écrire cette phrase sur le disque, où elle restera même si l'ordinateur s'éteint. Le navigateur ne lit que le fichier enregistré, jamais tes modifications en cours : d'où la boucle écrire, enregistrer, recharger.</p>
+<h3>Le nom du fichier est une adresse</h3>
+<p>Le nom <code>index.html</code> n'est pas un hasard : quand on ouvre un dossier comme un site, le navigateur cherche d'abord un fichier nommé index. L'extension <code>.html</code> dit à l'ordinateur quel programme doit l'ouvrir.</p>
+<pre><code>apprendre-le-web/
+  index.html      &lt;!-- ta première page --&gt;
+  notes.txt       &lt;!-- tes notes du cours --&gt;
+  mon-site/
+    index.html    &lt;!-- le site de la leçon 1 --&gt;</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Travailler depuis Téléchargements :</strong> ce dossier se remplit et se vide, tes fichiers s'y perdent. Travaille toujours depuis ton dossier de cours.</li>
+<li><strong>Mettre des espaces et des accents dans les noms :</strong> <code>ma page.html</code> crée des adresses compliquées. Utilise des minuscules, des tirets, aucun accent.</li>
+<li><strong>Télécharger l'éditeur depuis un site inconnu :</strong> seuls les sites officiels sont sûrs. Un faux installateur peut contenir des programmes nuisibles.</li>
+<li><strong>Écrire dans Word :</strong> Word ajoute une mise en forme invisible qui casse le code. Un éditeur de code ou le Bloc-notes, rien d'autre.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Un fichier a un nom et une extension qui dit son type ; un dossier range les fichiers.</li>
+<li>Tout ton travail vit dans un seul dossier, facile à retrouver et à copier.</li>
+<li>L'éditeur écrit le code, le navigateur l'affiche : deux rôles différents.</li>
+<li>Enregistrer écrit sur le disque ; sans enregistrement, le navigateur ne voit rien.</li>
+<li>La boucle de travail : écrire, enregistrer, recharger, regarder.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Tu modifies ton titre, tu recharges la page, rien ne change. Quelles sont les deux vérifications à faire ?</summary><p>D'abord l'enregistrement : le point sur l'onglet de l'éditeur doit avoir disparu après Ctrl + S. Ensuite le rechargement : F5 dans le navigateur. Le navigateur ne lit que le fichier enregistré sur le disque.</p></details>
+<details><summary>Pourquoi le fichier principal d'un site s'appelle-t-il index.html ?</summary><p>Parce que c'est le nom que le navigateur et les hébergeurs cherchent en premier quand on ouvre un dossier ou une adresse de site. C'est une convention universelle du web.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Learn_web_development/Getting_started">MDN — Bien démarrer avec le développement web</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-0">

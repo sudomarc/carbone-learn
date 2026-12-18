@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="projet-cafe-etape-1-structure">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Projet guidé · Le site d’un café</p>
       <h1>Étape 1 · Étape 1 · La structure du site du café</h1>
-      <p class="meta">≈ 25 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 55 min · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Créer le dossier et la page du Café Baobab</li><li>Poser l’en-tête, le menu de navigation et la section d’accueil</li><li>Vérifier le résultat dans le navigateur</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/cafe-site.svg" alt="Le site du Café Baobab que tu construis dans ce projet guidé : voici le résultat visé." width="800" height="450"><figcaption>Le site du Café Baobab que tu construis dans ce projet guidé : voici le résultat visé.</figcaption></figure>
       <div class="lesson-body">
 
 <p>On construit ensemble, pas à pas, le site d’un café fictif : le <strong>Café Baobab</strong>, à Conakry. À la fin des quatre étapes, tu auras un vrai site complet : accueil, menu avec prix, horaires et formulaire de réservation. Suis chaque étape dans l’ordre, tape le code toi-même, et recharge la page après chaque bloc.</p>
@@ -77,6 +78,39 @@
   &lt;p&gt;Café Baobab — Kaloum, Conakry · Exemple fictif du cours CARBONE Learn&lt;/p&gt;
 &lt;/footer&gt;</code></pre>
 <p>Enregistre et ouvre la page. Elle est moche, c’est normal : aucun style pour l’instant. Mais la structure est là, et le bouton « Réserver une table » pointe déjà vers la future section réservation.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Commencer par le contenu, pas par les couleurs</h3>
+<p>Un vrai site de commerce répond d'abord à des questions simples : qu'est-ce que c'est, où, quand est-ce ouvert, comment réserver ? La structure HTML que tu poses à cette étape est la réponse à ces questions, dans l'ordre où un visiteur se les pose. Si la structure est juste, le style viendra facilement. Si elle est confuse, aucune couleur ne sauvera la page. C'est pour cela qu'on écrit tout le HTML avant la première ligne de CSS.</p>
+<h3>Les ancres, la navigation d'une seule page</h3>
+<p>Pour un petit commerce, une seule page bien organisée vaut souvent mieux que cinq pages vides. Les ancres relient le menu aux sections : le lien <code>#menu</code> cherche l'élément portant <code>id="menu"</code> et fait défiler la page jusque-là. L'id doit être unique dans la page et correspondre exactement, lettre pour lettre. Plus tard, le CSS pourra rendre ce défilement doux et garder l'en-tête visible.</p>
+<h3>Nommer les classes comme des rôles</h3>
+<p>Les classes posées dès cette étape, <code>entete</code>, <code>menu-nav</code>, <code>bouton</code>, sont des poignées pour le CSS de l'étape 3. Nomme-les par leur rôle dans la page, en minuscules sans accents. Un code où chaque bloc dit ce qu'il est se relit et se corrige facilement, même des mois plus tard.</p>
+<pre><code>&lt;nav class="menu-nav"&gt;
+  &lt;a href="#menu"&gt;Menu&lt;/a&gt;
+  &lt;a href="#horaires"&gt;Horaires&lt;/a&gt;
+  &lt;a href="#reservation"&gt;Réserver&lt;/a&gt;
+&lt;/nav&gt;
+&lt;!-- Chaque lien vise l'id d'une section plus bas. --&gt;</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Ancre sans section correspondante :</strong> le lien ne fait rien. Vérifie que chaque #quelquechose a son id dans la page.</li>
+<li><strong>Deux éléments avec le même id :</strong> l'id est unique, sinon le navigateur ne sait pas où aller.</li>
+<li><strong>Commencer par le style :</strong> sans contenu structuré, on décore du vide. HTML d'abord, CSS ensuite.</li>
+<li><strong>Un titre d'onglet vague :</strong> « Accueil » ne dit rien ; « Café Baobab — Conakry » identifie le commerce partout où la page est partagée.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>La structure répond aux questions du visiteur, dans son ordre.</li>
+<li>Une seule page bien organisée suffit à un petit commerce.</li>
+<li>Les ancres relient le menu aux sections grâce aux id uniques.</li>
+<li>Les classes nomment des rôles, prêtes pour le CSS.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Le lien Réserver ne fait rien quand on clique. Que vérifier ?</summary><p>Que la section de réservation existe déjà et porte exactement id="reservation", sans accent ni majuscule différente. À cette étape du projet, la section arrive à l'étape 4 : le lien attendra jusque-là.</p></details>
+<details><summary>Pourquoi écrire tout le HTML avant le CSS ?</summary><p>Parce que le style habille une structure : si le contenu et son ordre sont justes, le CSS se pose facilement. Décorer avant de structurer oblige à tout refaire.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/nav">MDN — L'élément de navigation nav</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-9">

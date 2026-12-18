@@ -30,11 +30,12 @@
     <article class="lesson" data-lesson="lecon-1-decouvrir-le-web">
       <p class="eyebrow"><a href="./">HTML et CSS</a> · Module 1 · HTML, la structure</p>
       <h1>Leçon 1 · Découvrir le web et préparer tes outils</h1>
-      <p class="meta">≈ 15 min · exercice et quiz inclus</p>
+      <p class="meta">≈ 1 h 15 · exercice et quiz inclus</p>
       <div class="objectives-box">
         <h2>Dans cette leçon, tu vas apprendre à :</h2>
         <ul><li>Comprendre ce que font HTML, CSS et JavaScript</li><li>Installer un éditeur de code gratuit</li><li>Créer ton premier fichier et l’ouvrir dans le navigateur</li></ul>
       </div>
+      <figure class="lesson-figure"><img src="../../assets/illustrations/roles-web.svg" alt="Les trois langages du web : HTML structure la page, CSS l’habille, JavaScript la fait réagir." width="800" height="450"><figcaption>Les trois langages du web : HTML structure la page, CSS l’habille, JavaScript la fait réagir.</figcaption></figure>
       <div class="lesson-body">
 
 <p>Quand tu ouvres un site, ton navigateur reçoit des fichiers et les transforme en page visible. Trois langages se partagent le travail :</p>
@@ -61,6 +62,36 @@
 &lt;/html&gt;</code></pre>
 <p>Enregistre, puis ouvre le fichier avec ton navigateur (double-clic, ou glisser-déposer dans la fenêtre). Tu dois voir ton titre et ton paragraphe. Bravo : tu viens de créer une page web, sans aucun serveur.</p>
 <p>Le réflexe à prendre dès maintenant : à chaque modification, <strong>enregistre le fichier, puis recharge la page</strong> dans le navigateur. C’est la boucle de travail de tous les développeurs web.</p>
+
+
+<h2>Approfondissement</h2>
+<h3>Ce qui se passe quand tu ouvres un site</h3>
+<p>Quand tu tapes une adresse comme celle d'un journal en ligne de Conakry, ton navigateur envoie une demande à un ordinateur distant, le <strong>serveur</strong>, qui lui renvoie des fichiers : du HTML, du CSS, des images. Le navigateur lit le HTML de haut en bas, construit la page, applique les styles, puis affiche le résultat. Avec une connexion mobile lente, chaque fichier compte : les pages légères respectent leurs visiteurs.</p>
+<h3>Trois langages, trois métiers</h3>
+<p>Imagine la construction d'une maison. Le HTML, ce sont les murs et les pièces : la structure. Le CSS, c'est la peinture, les rideaux et la disposition des meubles : l'apparence. JavaScript, c'est l'électricité et la plomberie : ce qui réagit quand on appuie sur un interrupteur. On peut habiter une maison sans électricité, mais pas sans murs. C'est pour cela que ce cours commence par HTML et CSS : ce sont les fondations de toutes les pages, même les plus avancées.</p>
+<h3>Le navigateur est tolérant, parfois trop</h3>
+<p>Si tu oublies de fermer une balise, le navigateur essaiera quand même d'afficher quelque chose, en devinant ton intention. C'est pratique, mais dangereux pour apprendre : une page peut « marcher » avec du code faux, puis casser sur un autre navigateur. Écris donc du code propre dès le début, balises fermées et bien imbriquées.</p>
+<pre><code>&lt;h1&gt;Un titre&lt;/h1&gt;
+&lt;p&gt;Un paragraphe avec un &lt;strong&gt;mot important&lt;/strong&gt;.&lt;/p&gt;
+&lt;!-- Chaque balise ouverte est refermée, dans le bon ordre. --&gt;</code></pre>
+<h2>Erreurs fréquentes</h2>
+<ul>
+<li><strong>Confondre les rôles :</strong> vouloir changer une couleur en HTML ou ajouter un titre en CSS. Structure en HTML, apparence en CSS.</li>
+<li><strong>Oublier de fermer une balise :</strong> tout le reste de la page hérite alors du style ou du lien, avec des effets bizarres.</li>
+<li><strong>Croire qu'il faut internet pour apprendre :</strong> tes fichiers locaux s'ouvrent sans connexion. Internet ne sert qu'à publier et à consulter la documentation.</li>
+<li><strong>Copier du code sans le lire :</strong> tape-le toi-même, ligne par ligne. C'est en tapant que les doigts et la mémoire apprennent.</li>
+</ul>
+<h2>Résumé de la leçon</h2>
+<ul>
+<li>Le navigateur demande des fichiers à un serveur, puis construit et affiche la page.</li>
+<li>HTML structure, CSS habille, JavaScript fait réagir.</li>
+<li>Le navigateur pardonne beaucoup d'erreurs, mais le code propre évite les surprises.</li>
+<li>On peut apprendre et tester entièrement hors ligne, avec des fichiers locaux.</li>
+</ul>
+<h2>Vérifie ta compréhension</h2>
+<details><summary>Un visiteur clique sur un bouton et un menu s'ouvre. Quel langage a rendu cela possible ?</summary><p>JavaScript, le langage des réactions. Le bouton lui-même est en HTML et son apparence en CSS, mais l'ouverture au clic est un comportement, donc du JavaScript.</p></details>
+<details><summary>Pourquoi une page légère est-elle importante pour un visiteur en Guinée ?</summary><p>Parce que beaucoup de visites se font sur téléphone, avec une connexion mobile parfois lente et des données payantes. Chaque image lourde coûte du temps et de l'argent au visiteur.</p></details>
+<p class="further">Pour aller plus loin : <a href="https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Structuring_content">MDN — Structurer le contenu avec HTML</a>.</p>
 
       </div>
       <section class="exercise" aria-labelledby="exercice-1">
