@@ -49,13 +49,25 @@
     return tx("readwrite", function (store) { store.put(user); return { _value: user }; });
   }
 
+  function toHex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+      return b.toString(16).padStart(2, "0");
+    }).join("");
+  }
+  /* PBKDF2 salé, comme le serveur. L'ancien SHA-256 simple (comptes et
+     sauvegardes d'avant) reste vérifiable et est migré à la connexion. */
   function hashPassword(password, salt) {
+    return crypto.subtle.importKey(
+      "raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]
+    ).then(function (key) {
+      return crypto.subtle.deriveBits(
+        { name: "PBKDF2", salt: new TextEncoder().encode(salt), iterations: 100000, hash: "SHA-256" },
+        key, 256);
+    }).then(toHex);
+  }
+  function legacyHashPassword(password, salt) {
     var data = new TextEncoder().encode(salt + "::" + password);
-    return crypto.subtle.digest("SHA-256", data).then(function (buf) {
-      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
-        return b.toString(16).padStart(2, "0");
-      }).join("");
-    });
+    return crypto.subtle.digest("SHA-256", data).then(toHex);
   }
 
   function randomSalt() {
@@ -114,7 +126,7 @@
       .then(function (data) {
         if (!data || !Array.isArray(data.users)) return;
         return Promise.all(data.users.map(function (seedUser) {
-          if (!seedUser.email) return null;
+          if (!seedUser.email || !seedUser.passwordHash || !seedUser.salt) return null;
           return getUser(seedUser.email).then(function (existing) {
             if (!existing) return putUser(seedUser);
             existing.lessons = merge(existing.lessons || [], seedUser.lessons || []);
@@ -148,10 +160,14 @@
     var headers = { "Content-Type": "application/json" };
     var t = cloudToken();
     if (t) headers.Authorization = "Bearer " + t;
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
     return fetch(API + path, {
       method: options.method || "GET", headers: headers,
+      signal: controller ? controller.signal : undefined,
       body: options.body ? JSON.stringify(options.body) : undefined
     }).then(function (r) {
+      if (timer) clearTimeout(timer);
       return r.json().then(function (data) {
         if (!r.ok) throw new Error(data.error || "Erreur serveur.");
         return data;
@@ -182,7 +198,14 @@
       lessons: readLocal(PROGRESS_KEY), challenges: readLocal(CHALLENGE_KEY),
       notes: notes, favorites: favs
     }}).then(function (data) { applyCloudProgress(data.progress); return true; })
-      .catch(function () { return false; });
+      .catch(function (err) {
+        /* Session expirée (90 jours) : oublier le token pour que les pages
+           proposent une vraie reconnexion au lieu d'échouer en silence. */
+        if (/Non connecté/.test(err.message)) {
+          try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+        }
+        return false;
+      });
   }
 
   window.CARBONE_DB = {
@@ -221,6 +244,7 @@
             name: name.trim(),
             salt: salt,
             passwordHash: hash,
+            hashAlgo: "pbkdf2-100k",
             lessons: readLocal(PROGRESS_KEY),
             challenges: readLocal(CHALLENGE_KEY),
             createdAt: new Date().toISOString(),
@@ -249,7 +273,21 @@
           });
         })
         .catch(function (err) {
-          if (/incorrect|Aucun compte/.test(err.message)) {
+          if (/Aucun compte/.test(err.message)) {
+            /* Compte créé hors-ligne sur cet appareil : le créer maintenant
+               sur le serveur pour que la synchronisation commence vraiment. */
+            return localLogin(email, password).then(function (user) {
+              return apiCall("/api/signup", { method: "POST", body: {
+                name: user.name, email: email, password: password,
+                lessons: readLocal(PROGRESS_KEY), challenges: readLocal(CHALLENGE_KEY)
+              }}).then(function (data) {
+                try { localStorage.setItem(TOKEN_KEY, data.token); } catch (e) {}
+                applyCloudProgress(data.progress);
+                return cloudSync().then(function () { return user; });
+              }).catch(function () { return user; });
+            }).catch(function () { throw err; });
+          }
+          if (/incorrect/.test(err.message)) {
             return localLogin(email, password).catch(function () { throw err; });
           }
           return localLogin(email, password);
@@ -260,11 +298,21 @@
       email = email.trim().toLowerCase();
       return getUser(email).then(function (user) {
         if (!user) throw new Error("Aucun compte avec cet email sur cet appareil. Crée ton compte d’abord.");
-        return hashPassword(password, user.salt).then(function (hash) {
+        var verify = user.hashAlgo === "pbkdf2-100k"
+          ? hashPassword(password, user.salt)
+          : legacyHashPassword(password, user.salt);
+        return verify.then(function (hash) {
           if (hash !== user.passwordHash) throw new Error("Mot de passe incorrect. Réessaie doucement.");
           try { localStorage.setItem(SESSION_KEY, email); } catch (e) {}
           applyToLocal(user);
-          return syncProgress().then(function () { return user; });
+          var upgrade = user.hashAlgo === "pbkdf2-100k" ? Promise.resolve(user)
+            : hashPassword(password, user.salt).then(function (h) {
+                user.passwordHash = h; user.hashAlgo = "pbkdf2-100k";
+                return putUser(user).then(function () { return user; });
+              });
+          return upgrade.then(function () {
+            return syncProgress().then(function () { return user; });
+          });
         });
       });
     },
@@ -304,13 +352,21 @@
       });
     },
 
-    importAccount: function (json) {
+    importAccount: function (json, force) {
       var user;
       try { user = JSON.parse(json); } catch (e) { throw new Error("Ce fichier n’est pas une sauvegarde CARBONE Learn valide."); }
       if (!user.email || !user.passwordHash || !user.salt) {
         throw new Error("Ce fichier n’est pas une sauvegarde CARBONE Learn valide.");
       }
-      return putUser(user).then(function () { return user; });
+      user.email = String(user.email).trim().toLowerCase();
+      return getUser(user.email).then(function (existing) {
+        if (existing && !force) {
+          var err = new Error("Un compte avec cet email existe déjà sur cet appareil.");
+          err.code = "exists";
+          throw err;
+        }
+        return putUser(user).then(function () { return user; });
+      });
     }
   };
 

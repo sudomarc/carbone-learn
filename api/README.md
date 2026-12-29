@@ -1,7 +1,7 @@
 # CARBONE Learn API
 
 Serveur gratuit Cloudflare : Worker `carbone-learn-api` + base D1 `carbone-learn`.
-URL : https://carbone-learn-api.elom-karl-patrick.workers.dev
+L'URL du Worker est celle appelée par `assets/db.js` (constante `API`).
 
 Règle de Patrick : déploiement MANUEL uniquement, jamais automatique.
 Pour mettre à jour : redéployer `worker.js` à la main (dashboard Cloudflare

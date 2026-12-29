@@ -1,11 +1,18 @@
 /* CARBONE Learn — hors-ligne après la première visite.
    Cache versionné : changer VERSION à chaque mise à jour du cours. */
-var VERSION = "carbone-learn-v1-20261218";
+var VERSION = "carbone-learn-v2-20261229";
 var CORE = [
   "./", "index.html", "compte.html", "tableau-de-bord.html", "aide.html",
-  "a-propos.html", "glossaire.html", "attestation.html", "manifest.webmanifest",
+  "a-propos.html", "glossaire.html", "attestation.html", "recherche.html",
+  "verification.html", "manifest.webmanifest",
   "assets/styles.css", "assets/app.js", "assets/db.js", "assets/platform.js",
   "assets/challenges.js", "assets/workshop.js", "assets/favicon.svg",
+  "assets/icon-192.png", "assets/icon-512.png",
+  "assets/illustrations/cafe-site.svg", "assets/illustrations/css-selecteur.svg",
+  "assets/illustrations/espace-travail.svg", "assets/illustrations/flexbox.svg",
+  "assets/illustrations/formulaire.svg", "assets/illustrations/liens-images.svg",
+  "assets/illustrations/modele-boite.svg", "assets/illustrations/responsive.svg",
+  "assets/illustrations/roles-web.svg", "assets/illustrations/structure-html.svg",
   "data/base.json", "cours/html-css/index.html"
 ];
 var LESSONS = [
@@ -41,14 +48,21 @@ self.addEventListener("activate", function (event) {
 
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
+  /* Ne jamais intercepter l'API (autre origine) : ses réponses ne doivent
+     ni être mises en cache, ni être remplacées par index.html hors-ligne. */
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request).then(function (response) {
-      var copy = response.clone();
-      caches.open(VERSION).then(function (cache) { cache.put(event.request, copy); });
+      if (response.ok) {
+        var copy = response.clone();
+        caches.open(VERSION).then(function (cache) { cache.put(event.request, copy); });
+      }
       return response;
     }).catch(function () {
       return caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
-        return cached || caches.match("index.html");
+        if (cached) return cached;
+        if (event.request.mode === "navigate") return caches.match("index.html");
+        return new Response("", { status: 504, statusText: "Hors-ligne" });
       });
     })
   );

@@ -5,8 +5,41 @@
 
 const ALLOWED_ORIGINS = [
   "https://learn.carbone-tech.online",
-  "http://learn.carbone-tech.online",
 ];
+
+/* Listes fermées : la progression acceptée par le serveur ne peut contenir
+   que les vraies étapes et les vrais défis du cours. Sans cela, 13 chaînes
+   quelconques suffisaient à obtenir une attestation vérifiable. */
+const LESSONS = [
+  "lecon-0-preparer-ton-espace-de-travail", "lecon-1-decouvrir-le-web",
+  "lecon-2-structure-html", "lecon-3-textes-liens-images",
+  "lecon-4-listes-formulaires", "lecon-5-premiers-styles-css",
+  "lecon-6-modele-de-boite", "lecon-7-flexbox",
+  "lecon-8-responsive-projet-final", "projet-cafe-etape-1-structure",
+  "projet-cafe-etape-2-menu-horaires", "projet-cafe-etape-3-style-css",
+  "projet-cafe-etape-4-formulaire-reservation",
+];
+const CHALLENGES = [
+  "premiere-page", "titre", "structure", "lien-image", "liste", "formulaire",
+  "css-couleurs", "boite", "flexbox", "responsive", "page-finale",
+  "cafe-structure", "cartes", "cafe-style", "reservation",
+];
+function cleanList(value, allowed) {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.filter((x) => allowed.includes(x)))];
+}
+function cleanNotes(value) {
+  const out = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [k, v] of Object.entries(value)) {
+    if (LESSONS.includes(k) && typeof v === "string") out[k] = v.slice(0, 5000);
+  }
+  return out;
+}
+function validEmail(email) {
+  return typeof email === "string" && email.length <= 254 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
 
 function cors(request) {
   const origin = request.headers.get("Origin") || "";
@@ -84,30 +117,35 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: cors(request) });
 
     try {
+      const length = Number(request.headers.get("Content-Length") || 0);
+      if (length > 65536) return json(request, { error: "Requête trop grande." }, 413);
       if (path === "/api/health") {
-        const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first();
-        return json(request, { ok: true, service: "carbone-learn-api", users: row.n });
+        return json(request, { ok: true, service: "carbone-learn-api" });
       }
 
       if (path === "/api/signup" && request.method === "POST") {
         const { name, email, password, lessons, challenges } = await request.json();
-        if (!name || !email || !password || password.length < 6)
+        const cleanName = typeof name === "string" ? name.trim().slice(0, 80) : "";
+        if (!cleanName || !validEmail(String(email || "").trim().toLowerCase()) ||
+            typeof password !== "string" || password.length < 6 || password.length > 200)
           return json(request, { error: "Nom, email et mot de passe (6 caractères minimum) requis." }, 400);
         const cleanEmail = String(email).trim().toLowerCase();
+        const cleanLessons = cleanList(lessons, LESSONS);
+        const cleanChallenges = cleanList(challenges, CHALLENGES);
         const existing = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(cleanEmail).first();
         if (existing) return json(request, { error: "Un compte existe déjà avec cet email. Connecte-toi." }, 409);
         const salt = randomHex(16);
         const hash = await hashPassword(password, salt);
         const res = await env.DB.prepare(
           "INSERT INTO users (email, name, salt, password_hash) VALUES (?, ?, ?, ?)"
-        ).bind(cleanEmail, String(name).trim(), salt, hash).run();
+        ).bind(cleanEmail, cleanName, salt, hash).run();
         const userId = res.meta.last_row_id;
         await env.DB.prepare(
           "INSERT INTO progress (user_id, lessons, challenges) VALUES (?, ?, ?)"
-        ).bind(userId, JSON.stringify(lessons || []), JSON.stringify(challenges || [])).run();
+        ).bind(userId, JSON.stringify(cleanLessons), JSON.stringify(cleanChallenges)).run();
         const token = await createSession(env, userId);
-        return json(request, { token, user: { name: String(name).trim(), email: cleanEmail },
-          progress: { lessons: lessons || [], challenges: challenges || [], notes: {}, favorites: [] } });
+        return json(request, { token, user: { name: cleanName, email: cleanEmail },
+          progress: { lessons: cleanLessons, challenges: cleanChallenges, notes: {}, favorites: [] } });
       }
 
       if (path === "/api/login" && request.method === "POST") {
@@ -135,10 +173,10 @@ export default {
         const body = await request.json();
         const current = await getProgress(env, user.id);
         const merged = {
-          lessons: merge(current.lessons, body.lessons),
-          challenges: merge(current.challenges, body.challenges),
-          notes: { ...current.notes, ...(body.notes || {}) },
-          favorites: merge(current.favorites, body.favorites),
+          lessons: merge(cleanList(current.lessons, LESSONS), cleanList(body.lessons, LESSONS)),
+          challenges: merge(cleanList(current.challenges, CHALLENGES), cleanList(body.challenges, CHALLENGES)),
+          notes: { ...cleanNotes(current.notes), ...cleanNotes(body.notes) },
+          favorites: merge(cleanList(current.favorites, LESSONS), cleanList(body.favorites, LESSONS)),
         };
         await env.DB.prepare(
           `INSERT INTO progress (user_id, lessons, challenges, notes, favorites, updated_at)
@@ -157,15 +195,21 @@ export default {
         const user = await currentUser(request, env);
         if (!user) return json(request, { error: "Non connecté." }, 401);
         const progress = await getProgress(env, user.id);
-        if (progress.lessons.length < 13)
-          return json(request, { error: "Le cours n’est pas encore terminé (" + progress.lessons.length + "/13 étapes)." }, 400);
+        const doneLessons = cleanList(progress.lessons, LESSONS);
+        if (doneLessons.length < LESSONS.length)
+          return json(request, { error: "Le cours n’est pas encore terminé (" + doneLessons.length + "/" + LESSONS.length + " étapes)." }, 400);
         let row = await env.DB.prepare("SELECT code FROM attestations WHERE user_id = ?").bind(user.id).first();
         if (!row) {
-          const code = "CL-" + randomHex(4).toUpperCase();
-          await env.DB.prepare(
-            "INSERT INTO attestations (code, user_id, course) VALUES (?, ?, 'html-css')"
-          ).bind(code, user.id).run();
-          row = { code };
+          for (let attempt = 0; attempt < 3 && !row; attempt++) {
+            const code = "CL-" + randomHex(8).toUpperCase();
+            try {
+              await env.DB.prepare(
+                "INSERT INTO attestations (code, user_id, course) VALUES (?, ?, 'html-css')"
+              ).bind(code, user.id).run();
+              row = { code };
+            } catch (e) { /* collision de code : on réessaie */ }
+          }
+          if (!row) return json(request, { error: "Erreur serveur. Réessaie dans un moment." }, 500);
         }
         return json(request, { code: row.code, name: user.name, course: "HTML et CSS : créer tes premières pages web" });
       }
@@ -190,7 +234,7 @@ export default {
           return json(request, { error: "Écris ta question en quelques mots." }, 400);
         await env.DB.prepare(
           "INSERT INTO questions (user_id, lesson, question, status) VALUES (?, ?, ?, 'pending')"
-        ).bind(user.id, String(lesson || ""), String(question).trim().slice(0, 1000)).run();
+        ).bind(user.id, LESSONS.includes(lesson) ? lesson : "", String(question).trim().slice(0, 1000)).run();
         return json(request, { ok: true, message: "Question reçue. Elle apparaîtra après modération, avec la réponse." });
       }
 
@@ -207,10 +251,12 @@ export default {
 
       if (path === "/api/waitlist" && request.method === "POST") {
         const { email, course } = await request.json();
-        if (!email || !course) return json(request, { error: "Email et cours requis." }, 400);
+        const cleanEmail = String(email || "").trim().toLowerCase();
+        if (!validEmail(cleanEmail) || typeof course !== "string" || !course.trim() || course.length > 60)
+          return json(request, { error: "Email et cours requis." }, 400);
         await env.DB.prepare(
           "INSERT OR IGNORE INTO waitlist (email, course) VALUES (?, ?)"
-        ).bind(String(email).trim().toLowerCase(), String(course)).run();
+        ).bind(cleanEmail, course.trim()).run();
         return json(request, { ok: true, message: "Tu es sur la liste. On te préviendra quand le cours sera prêt." });
       }
 

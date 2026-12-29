@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mon compte — CARBONE Learn</title>
-  <meta name="description" content="Crée ton compte CARBONE Learn : ta progression est enregistrée directement dans la base de données de ton navigateur, sans serveur séparé.">
-  <link rel="stylesheet" href="assets/styles.css?v=20261218-tests">
+  <meta name="description" content="Crée ton compte CARBONE Learn : ta progression est synchronisée sur le serveur gratuit CARBONE Learn et gardée dans ton navigateur pour le hors-ligne.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e5c3a">
+  <link rel="stylesheet" href="assets/styles.css?v=20261229-review">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231e5c3a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f2f5ec' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -13,7 +15,7 @@
   <header class="topbar">
     <a class="brand" href="./"><span class="mark">C</span><span>CARBONE <strong>Learn</strong></span></a>
     <nav aria-label="Navigation principale">
-      <a href="./#catalogue">Cours</a>
+      <a href="./#cours">Cours</a>
       <a href="cours/html-css/">HTML et CSS</a>
       <a href="compte.html" aria-current="page">Mon compte</a>
       <a href="https://carbone-tech.online">Carbone</a>
@@ -58,7 +60,7 @@
       <section class="section callout">
         <h2>Comment ça marche, honnêtement</h2>
         <p>Ton compte vit sur <strong>le serveur gratuit CARBONE Learn</strong> (Cloudflare) et une copie reste dans ton navigateur pour le hors-ligne. Chaque défi trouvé et chaque leçon terminée se synchronisent automatiquement. Ton mot de passe n’est jamais enregistré en clair : seule son empreinte chiffrée est gardée.</p>
-        <p>Tu changes de téléphone ? Connecte-toi avec ton email et ton mot de passe : ta progression revient. L’export ci-dessous reste ta sauvegarde personnelle, au cas où.</p>
+        <p>Tu changes de téléphone ? Connecte-toi avec ton email et ton mot de passe : ta progression revient. L’export ci-dessous reste ta sauvegarde personnelle, au cas où. <strong>Ne publie jamais ces fichiers</strong> (ni sur GitHub, ni en pièce jointe publique) : ils contiennent l’empreinte de ton mot de passe.</p>
         <div class="workshop-actions">
           <button class="button" id="export-btn" type="button">Exporter ma sauvegarde</button>
           <button class="button" id="export-base-btn" type="button">Télécharger le fichier base à jour</button>
@@ -76,16 +78,17 @@
     <p><a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
   </footer>
 
-  <script src="assets/db.js?v=20261218-compte" defer></script>
-  <script src="assets/app.js?v=20261218-interactif" defer></script>
+  <script src="assets/db.js?v=20261229-review" defer></script>
+  <script src="assets/app.js?v=20261229-review" defer></script>
   <script>
   document.addEventListener("DOMContentLoaded", function () {
     var status = document.getElementById("account-status");
+    function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function refreshStatus() {
       window.CARBONE_DB.me().then(function (user) {
         if (user) {
           status.hidden = false;
-          status.innerHTML = "<h2>Bonjour " + user.name + " 👋</h2><p>Tu es connecté avec <strong>" + user.email + "</strong>. Progression enregistrée dans ta base : <strong>" +
+          status.innerHTML = "<h2>Bonjour " + esc(user.name) + " 👋</h2><p>Tu es connecté avec <strong>" + esc(user.email) + "</strong>. Progression enregistrée dans ta base : <strong>" +
             (user.lessons || []).length + " leçon(s) terminée(s)</strong>, <strong>" + (user.challenges || []).length + " défi(s) trouvé(s)</strong>. Elle se met à jour directement à chaque progrès.</p>" +
             '<p><a class="button primary" href="cours/html-css/">Continuer le cours HTML et CSS</a></p>';
         } else {
@@ -170,7 +173,12 @@
       if (!file) return;
       var fb = document.getElementById("backup-feedback");
       file.text().then(function (text) {
-        return window.CARBONE_DB.importAccount(text);
+        return window.CARBONE_DB.importAccount(text).catch(function (err) {
+          if (err.code === "exists" && confirm("Un compte avec cet email existe déjà sur cet appareil. Le remplacer par la sauvegarde importée ?")) {
+            return window.CARBONE_DB.importAccount(text, true);
+          }
+          throw err;
+        });
       }).then(function (user) {
         fb.className = "challenge-feedback found";
         fb.textContent = "✓ Compte de " + user.name + " importé. Connecte-toi avec ton email et ton mot de passe pour restaurer ta progression.";

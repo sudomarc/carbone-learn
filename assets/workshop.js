@@ -22,8 +22,8 @@
       "<h3>Tests à réussir pour continuer</h3>" +
       '<ul class="test-list"></ul>' +
       '<div class="workshop-grid">' +
-      '<div><label class="workshop-label">Ton code</label>' +
-      '<textarea class="code-editor" spellcheck="false" aria-label="Éditeur de code du défi"></textarea></div>' +
+      '<div><label class="workshop-label" for="code-editor-' + id + '">Ton code</label>' +
+      '<textarea class="code-editor" id="code-editor-' + id + '" spellcheck="false" aria-label="Éditeur de code du défi. Tabulation insère des espaces, Échap sort de l’éditeur."></textarea></div>' +
       '<div><p class="workshop-label">Aperçu en direct</p>' +
       '<iframe class="preview" title="Aperçu de ton code" sandbox="allow-same-origin"></iframe></div>' +
       "</div>" +
@@ -122,6 +122,7 @@
       timer = setTimeout(updatePreview, 300);
     });
     editor.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { editor.blur(); return; }
       if (e.key === "Tab") {
         e.preventDefault();
         editor.setRangeText("  ", editor.selectionStart, editor.selectionEnd, "end");

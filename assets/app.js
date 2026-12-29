@@ -9,9 +9,14 @@
   }
   var toggle = document.getElementById("theme-toggle");
   if (toggle) {
+    var syncToggle = function () {
+      toggle.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark" ? "true" : "false");
+    };
+    syncToggle();
     toggle.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
+      syncToggle();
       try { localStorage.setItem("carbone-learn-theme", next); } catch (e) {}
     });
   }
