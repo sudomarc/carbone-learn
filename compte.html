@@ -58,7 +58,7 @@
       <section class="section callout">
         <h2>Comment ça marche, honnêtement</h2>
         <p>Ton compte vit sur <strong>le serveur gratuit CARBONE Learn</strong> (Cloudflare) et une copie reste dans ton navigateur pour le hors-ligne. Chaque défi trouvé et chaque leçon terminée se synchronisent automatiquement. Ton mot de passe n’est jamais enregistré en clair : seule son empreinte chiffrée est gardée.</p>
-        <p>Tu changes de téléphone ? Connecte-toi avec ton email et ton mot de passe : ta progression revient. L’export ci-dessous reste ta sauvegarde personnelle, au cas où.</p>
+        <p>Tu changes de téléphone ? Connecte-toi avec ton email et ton mot de passe : ta progression revient. L’export ci-dessous reste ta sauvegarde personnelle, au cas où. <strong>Ne publie jamais ces fichiers</strong> (ni sur GitHub, ni en pièce jointe publique) : ils contiennent l’empreinte de ton mot de passe.</p>
         <div class="workshop-actions">
           <button class="button" id="export-btn" type="button">Exporter ma sauvegarde</button>
           <button class="button" id="export-base-btn" type="button">Télécharger le fichier base à jour</button>
@@ -81,11 +81,12 @@
   <script>
   document.addEventListener("DOMContentLoaded", function () {
     var status = document.getElementById("account-status");
+    function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function refreshStatus() {
       window.CARBONE_DB.me().then(function (user) {
         if (user) {
           status.hidden = false;
-          status.innerHTML = "<h2>Bonjour " + user.name + " 👋</h2><p>Tu es connecté avec <strong>" + user.email + "</strong>. Progression enregistrée dans ta base : <strong>" +
+          status.innerHTML = "<h2>Bonjour " + esc(user.name) + " 👋</h2><p>Tu es connecté avec <strong>" + esc(user.email) + "</strong>. Progression enregistrée dans ta base : <strong>" +
             (user.lessons || []).length + " leçon(s) terminée(s)</strong>, <strong>" + (user.challenges || []).length + " défi(s) trouvé(s)</strong>. Elle se met à jour directement à chaque progrès.</p>" +
             '<p><a class="button primary" href="cours/html-css/">Continuer le cours HTML et CSS</a></p>';
         } else {
@@ -170,7 +171,12 @@
       if (!file) return;
       var fb = document.getElementById("backup-feedback");
       file.text().then(function (text) {
-        return window.CARBONE_DB.importAccount(text);
+        return window.CARBONE_DB.importAccount(text).catch(function (err) {
+          if (err.code === "exists" && confirm("Un compte avec cet email existe déjà sur cet appareil. Le remplacer par la sauvegarde importée ?")) {
+            return window.CARBONE_DB.importAccount(text, true);
+          }
+          throw err;
+        });
       }).then(function (user) {
         fb.className = "challenge-feedback found";
         fb.textContent = "✓ Compte de " + user.name + " importé. Connecte-toi avec ton email et ton mot de passe pour restaurer ta progression.";

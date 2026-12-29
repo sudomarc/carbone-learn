@@ -55,7 +55,8 @@
             "<p><em>" + data.note + "</em></p></div>";
         })
         .catch(function (err) {
-          zone.innerHTML = '<div class="callout"><h2>✗ ' + err.message + "</h2></div>";
+          zone.textContent = ""; var d = document.createElement("div"); d.className = "callout";
+          var h = document.createElement("h2"); h.textContent = "✗ " + err.message; d.appendChild(h); zone.appendChild(d);
         });
     }
     document.getElementById("verify-btn").addEventListener("click", check);

@@ -83,15 +83,15 @@
         return '<li class="' + (ok ? "badge-won" : "badge-locked") + '">' + (ok ? "🏅 " : "🔒 ") + b[1] + "</li>";
       }).join("") + "</ul>";
     var notes = P.read("carbone-learn-notes", {}), favs = P.read("carbone-learn-favorites", []);
-    var noteItems = Object.keys(notes).filter(function(k){return notes[k].trim();});
+    var noteItems = Object.keys(notes).filter(function(k){return typeof notes[k] === "string" && notes[k].trim();});
     document.getElementById("dash-notes").innerHTML = "<h2>Mes notes et favoris</h2>" +
       (favs.length ? "<p><strong>Favoris :</strong> " + favs.map(function(f){
           var s = P.steps.filter(function(x){return x[0]===f;})[0];
-          return s ? '<a href="cours/html-css/'+f+'.html">'+s[1]+"</a>" : f; }).join(" · ") + "</p>"
+          return s ? '<a href="cours/html-css/'+f+'.html">'+s[1]+"</a>" : ""; }).filter(Boolean).join(" · ") + "</p>"
         : "<p>Aucun favori pour l’instant. L’étoile ☆ en bas de chaque leçon sert à retrouver une étape vite.</p>") +
       (noteItems.length ? "<ul>" + noteItems.map(function(k){
           var s = P.steps.filter(function(x){return x[0]===k;})[0];
-          return "<li><strong>" + (s ? s[1] : k) + " :</strong> " + notes[k].replace(/</g,"&lt;") + "</li>"; }).join("") + "</ul>"
+          return s ? "<li><strong>" + s[1] + " :</strong> " + String(notes[k]).replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</li>" : ""; }).filter(Boolean).join("") + "</ul>"
         : "<p>Aucune note pour l’instant. Chaque leçon a un champ « Ma note » en bas de page.</p>");
     var rev = P.revision, dayIdx = Math.floor(Date.now() / 86400000);
     var todays = [0,1,2].map(function(i){ return rev[(dayIdx + i) % rev.length]; });

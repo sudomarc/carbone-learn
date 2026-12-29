@@ -142,8 +142,13 @@
       var idx = STEPS.map(function (x) { return x[0]; }).indexOf(slugNow);
       var bar = document.createElement("div");
       bar.className = "lesson-bar";
+      var doneList = done();
+      var firstOpen = STEPS.findIndex(function (st) { return doneList.indexOf(st[0]) === -1; });
       var sommaire = STEPS.map(function (st, i) {
-        var isDone = done().indexOf(st[0]) !== -1;
+        var isDone = doneList.indexOf(st[0]) !== -1;
+        if (firstOpen !== -1 && i > firstOpen) {
+          return "<li>🔒 " + st[1] + "</li>";
+        }
         return '<li><a href="' + st[0] + '.html">' + (isDone ? "✓ " : "") + st[1] + "</a></li>";
       }).join("");
       bar.innerHTML = "<span><strong>Étape " + (idx + 1) + " / " + STEPS.length + "</strong></span>" +

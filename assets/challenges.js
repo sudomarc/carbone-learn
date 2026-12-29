@@ -1,3 +1,17 @@
+/* Pour les tests qui lisent le code : ne regarder que le vrai CSS des
+   balises <style>, commentaires retirés. Sinon un commentaire contenant
+   les bonnes règles faisait passer le défi sans aucun style appliqué. */
+function carboneStyleText(code) {
+  var out = [], re = /<style[^>]*>([\s\S]*?)<\/style>/gi, m;
+  while ((m = re.exec(code || "")) !== null) out.push(m[1]);
+  return out.join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
+}
+function carboneLuminance(rgb) {
+  var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(rgb || "");
+  if (!m || (m[4] !== undefined && parseFloat(m[4]) === 0)) return null;
+  return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255;
+}
+
 window.CARBONE_CHALLENGES = [
 {
   id: "titre", lesson: "lecon-1-decouvrir-le-web.html", title: "Ton premier titre",
@@ -27,9 +41,9 @@ window.CARBONE_CHALLENGES = [
   text: "<p>Un lien se crée avec <code>&lt;a href=\"adresse\"&gt;texte&lt;/a&gt;</code>. Une image avec <code>&lt;img src=\"...\" alt=\"description\"&gt;</code> — le <code>alt</code> décrit l’image à ceux qui ne la voient pas.</p><p><strong>Ta mission :</strong> ajoute un lien vers un site que tu aimes, avec un texte descriptif, et une image avec un vrai texte alternatif.</p>",
   starter: "<h1>Mes liens</h1>\n<!-- Ajoute un lien et une image ici -->",
   tests: [
-    ["Il y a un lien avec une adresse https", d => { const a = d.querySelector("a[href]"); return !!a && /^https:\/\//.test(a.getAttribute("href")); }],
+    ["Il y a un lien avec une adresse https", d => { const a = d.querySelector("a[href]"); return !!a && /^https:\/\/[^\s/]+\.[^\s/]+/.test(a.getAttribute("href")); }],
     ["Le texte du lien est descriptif (pas « cliquez ici »)", d => { const a = d.querySelector("a"); return !!a && a.textContent.trim().length >= 4 && !/cliquez ici/i.test(a.textContent); }],
-    ["Il y a une image avec un alt descriptif", d => { const i = d.querySelector("img"); return !!i && (i.getAttribute("alt") || "").trim().length >= 10; }]
+    ["Il y a une image avec un alt descriptif", d => { const i = d.querySelector("img"); return !!i && !!(i.getAttribute("src") || "").trim() && (i.getAttribute("alt") || "").trim().length >= 10; }]
   ],
   hints: ["Exemple de lien : <a href=\"https://developer.mozilla.org/fr/\">la documentation MDN</a>", "Pour l’image, tu peux utiliser cette adresse : https://picsum.photos/400/250 avec un alt comme « Photo d’illustration de ma page »."],
   solution: "<h1>Mes liens</h1>\n<p>Je m’entraîne avec <a href=\"https://developer.mozilla.org/fr/\">la documentation MDN en français</a>.</p>\n<img src=\"https://picsum.photos/400/250\" alt=\"Photo d’illustration choisie pour ma page personnelle\">"
@@ -50,7 +64,7 @@ window.CARBONE_CHALLENGES = [
   text: "<p>Chaque champ a une étiquette <code>&lt;label for=\"nom\"&gt;</code> reliée par le même nom dans <code>id=\"nom\"</code>. L’attribut <code>required</code> rend le champ obligatoire.</p><p><strong>Ta mission :</strong> complète le formulaire : étiquette et champ nom obligatoire, champ téléphone de type tel, bouton d’envoi.</p>",
   starter: "<form>\n  <!-- Étiquette + champ nom (obligatoire) -->\n  <!-- Étiquette + champ téléphone (type tel) -->\n  <!-- Bouton d’envoi -->\n</form>",
   tests: [
-    ["Il y a un champ nom obligatoire", d => { const i = d.querySelector("input[required]"); return !!i; }],
+    ["Il y a un champ nom obligatoire", d => !!d.querySelector("input[type='text'][required], input:not([type])[required]")],
     ["Une étiquette est reliée à un champ (for = id)", d => [...d.querySelectorAll("label[for]")].some(l => d.getElementById(l.getAttribute("for")))],
     ["Il y a un champ téléphone de type tel", d => !!d.querySelector("input[type='tel']")],
     ["Il y a un bouton d’envoi", d => !!d.querySelector("button[type='submit'], input[type='submit']")]
@@ -63,7 +77,7 @@ window.CARBONE_CHALLENGES = [
   text: "<p>Le CSS vit dans une balise <code>&lt;style&gt;</code> : un sélecteur, puis des propriétés entre accolades.</p><p><strong>Ta mission :</strong> donne au titre une couleur, et au paragraphe une hauteur de ligne de 1.6 pour bien respirer.</p>",
   starter: "<style>\n  /* Écris tes règles ici */\n</style>\n<h1>Ma page en couleurs</h1>\n<p>Ce paragraphe doit devenir facile à lire, avec des lignes bien espacées.</p>",
   tests: [
-    ["Le titre a une couleur personnalisée", (d, w) => { const h = d.querySelector("h1"); return !!h && getComputedStyle(h).color !== "rgb(0, 0, 0)"; }],
+    ["Le titre a une couleur personnalisée et visible", (d, w) => { const h = d.querySelector("h1"); if (!h) return false; const c = getComputedStyle(h).color, l = carboneLuminance(c); return c !== "rgb(0, 0, 0)" && l !== null && l < 0.85; }],
     ["Le paragraphe a un line-height de 1.6", d => { const p = d.querySelector("p"); if (!p) return false; const lh = parseFloat(getComputedStyle(p).lineHeight), fs = parseFloat(getComputedStyle(p).fontSize); return Math.abs(lh / fs - 1.6) < 0.05; }]
   ],
   hints: ["Règle du titre : h1 { color: #1e5c3a; }", "Règle du paragraphe : p { line-height: 1.6; }"],
@@ -109,9 +123,9 @@ window.CARBONE_CHALLENGES = [
   text: "<p>Sur téléphone, une image ne doit jamais dépasser l’écran : <code>max-width: 100%</code>. Et une <code>@media</code> query adapte les styles aux petits écrans.</p><p><strong>Ta mission :</strong> rends l’image fluide et réduis la taille du titre sur les écrans de 640px maximum.</p>",
   starter: "<style>\n  h1 { font-size: 2.5rem; }\n  /* image fluide + media query */\n</style>\n<h1>Le café de quartier</h1>\n<img src=\"https://picsum.photos/800/400\" alt=\"Photo d’illustration du café\">",
   tests: [
-    ["L’image est fluide (max-width 100%)", (d, w, code) => /img\s*{[^}]*max-width\s*:\s*100%/.test(code)],
-    ["Il y a une media query pour petits écrans", (d, w, code) => /@media\s*\(\s*max-width\s*:/.test(code)],
-    ["Dans la media query, le titre rétrécit", (d, w, code) => { const m = code.match(/@media[^{]*{([\s\S]*?)}\s*}/); return !!m && /h1\s*{[^}]*font-size/.test(m[1]); }]
+    ["L’image est fluide (max-width 100%)", (d, w, code) => /img\s*{[^}]*max-width\s*:\s*100%/.test(carboneStyleText(code))],
+    ["Il y a une media query pour petits écrans", (d, w, code) => /@media\s*\(\s*max-width\s*:/.test(carboneStyleText(code))],
+    ["Dans la media query, le titre rétrécit", (d, w, code) => { const m = carboneStyleText(code).match(/@media[^{]*{([\s\S]*?)}\s*}/); return !!m && /h1\s*{[^}]*font-size/.test(m[1]); }]
   ],
   hints: ["Image fluide : img { max-width: 100%; height: auto; }", "Media query : @media (max-width: 640px) { h1 { font-size: 1.8rem; } }"],
   solution: "<style>\n  h1 { font-size: 2.5rem; }\n  img { max-width: 100%; height: auto; }\n  @media (max-width: 640px) {\n    h1 { font-size: 1.8rem; }\n  }\n</style>\n<h1>Le café de quartier</h1>\n<img src=\"https://picsum.photos/800/400\" alt=\"Photo d’illustration du café\">"
@@ -121,7 +135,7 @@ window.CARBONE_CHALLENGES = [
   text: "<p>Le formulaire du café, champ par champ : nom, téléphone, date, nombre de personnes, emplacement.</p><p><strong>Ta mission :</strong> construis le formulaire complet, chaque champ avec son étiquette reliée.</p>",
   starter: "<h2>Réserver une table</h2>\n<form>\n  <!-- nom (text, required) -->\n  <!-- téléphone (tel, required) -->\n  <!-- date (date, required) -->\n  <!-- personnes (number, min 1, max 12) -->\n  <!-- emplacement (select : terrasse / intérieur) -->\n  <!-- bouton Réserver -->\n</form>",
   tests: [
-    ["Champ nom obligatoire avec étiquette reliée", d => { const i = d.querySelector("input[type='text'][required]"); return !!i && !!d.querySelector("label[for='" + i.id + "']"); }],
+    ["Champ nom obligatoire avec étiquette reliée", d => { const i = d.querySelector("input[type='text'][required]"); return !!i && !!i.id && !!d.querySelector("label[for='" + i.id + "']"); }],
     ["Champ téléphone de type tel", d => !!d.querySelector("input[type='tel']")],
     ["Champ date de type date", d => !!d.querySelector("input[type='date']")],
     ["Nombre de personnes borné (min et max)", d => { const i = d.querySelector("input[type='number']"); return !!i && i.hasAttribute("min") && i.hasAttribute("max"); }],
@@ -140,10 +154,10 @@ window.CARBONE_CHALLENGES = [
     ["Un titre h1 avec ton nom", d => { const h = d.querySelector("h1"); return !!h && h.textContent.trim().length >= 3; }],
     ["Une image avec un vrai alt", d => { const i = d.querySelector("img"); return !!i && (i.getAttribute("alt") || "").trim().length >= 10; }],
     ["Une liste d’au moins 3 éléments", d => d.querySelectorAll("li").length >= 3],
-    ["Des cartes ou une rangée en flex", (d, w, code) => /display\s*:\s*flex/.test(code)],
+    ["Des cartes ou une rangée en flex", (d, w, code) => /display\s*:\s*flex/.test(carboneStyleText(code))],
     ["Un formulaire avec étiquette reliée et champ obligatoire", d => !!d.querySelector("form input[required]") && [...d.querySelectorAll("label[for]")].some(l => d.getElementById(l.getAttribute("for")))],
-    ["Des styles personnalisés (couleur ou fond)", (d, w, code) => /(color|background)\s*:/.test(code)],
-    ["Du responsive (media query ou image fluide)", (d, w, code) => /@media/.test(code) || /max-width\s*:\s*100%/.test(code)]
+    ["Des styles personnalisés (couleur ou fond)", (d, w, code) => /(color|background)\s*:/.test(carboneStyleText(code))],
+    ["Du responsive (media query ou image fluide)", (d, w, code) => /@media/.test(carboneStyleText(code)) || /max-width\s*:\s*100%/.test(carboneStyleText(code))]
   ],
   hints: ["Reprends les morceaux des défis précédents : structure, puis image, liste, cartes, formulaire.", "Pour les styles, commence par body { font-family: sans-serif; } h1 { color: #1e5c3a; } img { max-width: 100%; }"],
   solution: "<style>\n  body { font-family: sans-serif; line-height: 1.6; }\n  h1 { color: #1e5c3a; }\n  img { max-width: 100%; height: auto; }\n  .cartes { display: flex; flex-wrap: wrap; gap: 1rem; }\n  .carte { border: 3px solid #161613; padding: 1rem; flex: 1 1 10rem; }\n  @media (max-width: 640px) { h1 { font-size: 1.8rem; } }\n</style>\n<header><h1>Bonjour, je suis Aïcha</h1></header>\n<main>\n  <img src=\"https://picsum.photos/600/300\" alt=\"Photo d’illustration de ma page personnelle\">\n  <h2>Ce que j’apprends</h2>\n  <ul><li>HTML</li><li>CSS</li><li>Publier un site</li></ul>\n  <div class=\"cartes\">\n    <article class=\"carte\"><h3>Projet 1</h3><p>Le site d’un café.</p></article>\n    <article class=\"carte\"><h3>Projet 2</h3><p>Ma page personnelle.</p></article>\n  </div>\n  <form>\n    <label for=\"nom\">Ton nom</label>\n    <input id=\"nom\" name=\"nom\" type=\"text\" required>\n    <button type=\"submit\">Me contacter</button>\n  </form>\n</main>\n<footer><p>Page créée par Aïcha — 2026</p></footer>"
@@ -181,8 +195,8 @@ window.CARBONE_CHALLENGES.push(
   text: "<p>On habille le café : en-tête coloré, bouton visible, texte lisible.</p><p><strong>Ta mission :</strong> donne un fond foncé à l’en-tête avec du texte clair, et une couleur vive au bouton de réservation.</p>",
   starter: "<style>\n  /* header, bouton */\n</style>\n<header><p><strong>Café Baobab</strong></p></header>\n<main><h1>Bienvenue</h1><a class=\"bouton\" href=\"#reservation\">Réserver</a></main>",
   tests: [
-    ["L’en-tête a un fond coloré", d => { const h = d.querySelector("header"); return !!h && getComputedStyle(h).backgroundColor !== "rgba(0, 0, 0, 0)"; }],
-    ["Le texte de l’en-tête est clair sur fond foncé", d => { const h = d.querySelector("header"); return !!h && getComputedStyle(h).color !== "rgb(0, 0, 0)"; }],
+    ["L’en-tête a un fond foncé", d => { const h = d.querySelector("header"); if (!h) return false; const l = carboneLuminance(getComputedStyle(h).backgroundColor); return l !== null && l < 0.5; }],
+    ["Le texte de l’en-tête est clair sur fond foncé", d => { const h = d.querySelector("header"); if (!h) return false; const l = carboneLuminance(getComputedStyle(h).color); return l !== null && l > 0.6; }],
     ["Le bouton a un fond coloré", d => { const b = d.querySelector(".bouton"); return !!b && getComputedStyle(b).backgroundColor !== "rgba(0, 0, 0, 0)"; }]
   ],
   hints: ["En-tête : header { background: #1e5c3a; color: #f4efe3; padding: 1rem; }", "Bouton : .bouton { background: #ffd23f; color: #161613; padding: 0.7rem 1.2rem; }"],
