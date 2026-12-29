@@ -56,7 +56,8 @@ html[data-theme="dark"] .filter.is-active{color:#171814}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr));gap:1.2rem}
 .card{position:relative;border:3px solid var(--ink);background:var(--card);padding:1.3rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.6rem}
 .card:hover{background:var(--forest);color:#f2f5ec}
-.card:hover .meta,.card:hover p{color:#161613}
+.card:hover .meta,.card:hover p{color:#eaf3e2}
+html[data-theme="dark"] .card:hover .meta,html[data-theme="dark"] .card:hover p{color:#161613}
 .card[hidden]{display:none}
 .meta{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:700;color:var(--forest);margin:0}
 .card h3 a{text-decoration:none}

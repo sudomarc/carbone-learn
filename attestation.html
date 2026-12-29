@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1e5c3a">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20261218-tests">
+  <link rel="stylesheet" href="assets/styles.css?v=20261229-review">
 </head>
 <body>
   <header class="topbar">
@@ -31,9 +31,9 @@
     <p><strong>CARBONE Learn</strong> — cours en ligne gratuits, en français.</p>
     <p><a href="a-propos.html">Qui fait CARBONE ?</a> · <a href="aide.html">Aide</a> · <a href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a></p>
   </footer>
-  <script src="assets/db.js?v=20261218-compte" defer></script>
-  <script src="assets/platform.js?v=20261218-plateforme" defer></script>
-  <script src="assets/app.js?v=20261218-interactif" defer></script>
+  <script src="assets/db.js?v=20261229-review" defer></script>
+  <script src="assets/platform.js?v=20261229-review" defer></script>
+  <script src="assets/app.js?v=20261229-review" defer></script>
   <script>
   document.addEventListener("DOMContentLoaded", function () {
     var P = window.CARBONE_PLATFORM, zone = document.getElementById("attestation-zone");
@@ -58,7 +58,7 @@
         "<p><em>Ce document atteste un parcours d’apprentissage terminé. Ce n’est pas un diplôme d’État. La meilleure preuve reste le projet construit, à montrer.</em></p></div>" +
         '<p><button class="button primary" type="button" onclick="window.print()">Imprimer / enregistrer en PDF</button> ' +
         '<a class="button" target="_blank" rel="noopener" href="https://wa.me/?text=' +
-        encodeURIComponent("Je viens de terminer le cours gratuit HTML et CSS de CARBONE Learn, en français, sur téléphone : http://learn.carbone-tech.online/") +
+        encodeURIComponent("Je viens de terminer le cours gratuit HTML et CSS de CARBONE Learn, en français, sur téléphone : https://learn.carbone-tech.online/") +
         '">Partager sur WhatsApp</a></p>';
     }
     if (window.CARBONE_DB && window.CARBONE_DB.isCloudConnected()) {
