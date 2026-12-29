@@ -126,7 +126,7 @@
       .then(function (data) {
         if (!data || !Array.isArray(data.users)) return;
         return Promise.all(data.users.map(function (seedUser) {
-          if (!seedUser.email) return null;
+          if (!seedUser.email || !seedUser.passwordHash || !seedUser.salt) return null;
           return getUser(seedUser.email).then(function (existing) {
             if (!existing) return putUser(seedUser);
             existing.lessons = merge(existing.lessons || [], seedUser.lessons || []);
@@ -160,10 +160,14 @@
     var headers = { "Content-Type": "application/json" };
     var t = cloudToken();
     if (t) headers.Authorization = "Bearer " + t;
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
     return fetch(API + path, {
       method: options.method || "GET", headers: headers,
+      signal: controller ? controller.signal : undefined,
       body: options.body ? JSON.stringify(options.body) : undefined
     }).then(function (r) {
+      if (timer) clearTimeout(timer);
       return r.json().then(function (data) {
         if (!r.ok) throw new Error(data.error || "Erreur serveur.");
         return data;
@@ -194,7 +198,14 @@
       lessons: readLocal(PROGRESS_KEY), challenges: readLocal(CHALLENGE_KEY),
       notes: notes, favorites: favs
     }}).then(function (data) { applyCloudProgress(data.progress); return true; })
-      .catch(function () { return false; });
+      .catch(function (err) {
+        /* Session expirée (90 jours) : oublier le token pour que les pages
+           proposent une vraie reconnexion au lieu d'échouer en silence. */
+        if (/Non connecté/.test(err.message)) {
+          try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+        }
+        return false;
+      });
   }
 
   window.CARBONE_DB = {
@@ -262,7 +273,21 @@
           });
         })
         .catch(function (err) {
-          if (/incorrect|Aucun compte/.test(err.message)) {
+          if (/Aucun compte/.test(err.message)) {
+            /* Compte créé hors-ligne sur cet appareil : le créer maintenant
+               sur le serveur pour que la synchronisation commence vraiment. */
+            return localLogin(email, password).then(function (user) {
+              return apiCall("/api/signup", { method: "POST", body: {
+                name: user.name, email: email, password: password,
+                lessons: readLocal(PROGRESS_KEY), challenges: readLocal(CHALLENGE_KEY)
+              }}).then(function (data) {
+                try { localStorage.setItem(TOKEN_KEY, data.token); } catch (e) {}
+                applyCloudProgress(data.progress);
+                return cloudSync().then(function () { return user; });
+              }).catch(function () { return user; });
+            }).catch(function () { throw err; });
+          }
+          if (/incorrect/.test(err.message)) {
             return localLogin(email, password).catch(function () { throw err; });
           }
           return localLogin(email, password);

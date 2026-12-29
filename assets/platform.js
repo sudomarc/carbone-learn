@@ -43,8 +43,18 @@
     catch (e) { return fallback; }
   }
   function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
-  function done() { return read("carbone-learn-progress-html-css", []); }
-  function challenges() { return read("carbone-learn-atelier", []); }
+  function done() {
+    var list = read("carbone-learn-progress-html-css", []);
+    if (!Array.isArray(list)) return [];
+    return STEPS.map(function (s) { return s[0]; })
+      .filter(function (slug) { return list.indexOf(slug) !== -1; });
+  }
+  function challenges() {
+    var list = read("carbone-learn-atelier", []);
+    if (!Array.isArray(list)) return [];
+    return BADGES.map(function (b) { return b[0]; })
+      .filter(function (id) { return list.indexOf(id) !== -1; });
+  }
   function rootPrefix() {
     var s = document.querySelector('script[src*="assets/platform.js"]');
     return s ? s.getAttribute("src").replace(/assets\/platform\.js.*$/, "") : "";
